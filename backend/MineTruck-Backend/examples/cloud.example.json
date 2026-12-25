@@ -1,0 +1,12 @@
+{
+  "host": "",
+  "instance_id": "",
+  "project_id": "",
+  "device_id": "",
+  "iam_token": "",
+  "ak": "",
+  "sk": "",
+  "security_token": "",
+  "deviceAlias": "DEMO-DEVICE-01",
+  "vehicleId": "TRUCK-01"
+}

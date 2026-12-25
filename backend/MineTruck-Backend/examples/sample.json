@@ -1,0 +1,101 @@
+{
+  "说明": "仅供露天矿山运石车小组讨论的模拟样例。所有数值和时间均为虚构，未接入云端或实车。请勿作为实测结果提交。",
+  "用途": "供车机、后台和指挥中心核对显示。按时间顺序回放，同一 event_id 的 active 表示触发，cleared 表示解除。解除后距离为空。",
+  "字段来源": "properties 中仅选取老师 SmartCockpit 的三个同名属性。示例灯值与单位须同车端确认。外围字段及事件为组内草案，不是 IoTDA 原始报文。",
+  "source": "mock",
+  "vehicle_id": "DEMO-MINE-01",
+  "states": [
+    {
+      "sample_time": "2026-01-01T08:00:00+08:00",
+      "stage": "采场装载",
+      "online": true,
+      "properties": {
+        "Temp": 22,
+        "Humi": 44,
+        "lampSt": "OFF"
+      }
+    },
+    {
+      "sample_time": "2026-01-01T08:00:10+08:00",
+      "stage": "采场装载",
+      "online": true,
+      "properties": {
+        "Temp": 22,
+        "Humi": 45,
+        "lampSt": "ON"
+      }
+    },
+    {
+      "sample_time": "2026-01-01T08:05:00+08:00",
+      "stage": "重载运输",
+      "online": true,
+      "properties": {
+        "Temp": 23,
+        "Humi": 46,
+        "lampSt": "ON"
+      }
+    },
+    {
+      "sample_time": "2026-01-01T08:20:00+08:00",
+      "stage": "破碎站卸料",
+      "online": true,
+      "properties": {
+        "Temp": 24,
+        "Humi": 44,
+        "lampSt": "OFF"
+      }
+    },
+    {
+      "sample_time": "2026-01-01T08:30:00+08:00",
+      "stage": "空载返回",
+      "online": true,
+      "properties": {
+        "Temp": 24,
+        "Humi": 43,
+        "lampSt": "OFF"
+      }
+    },
+    {
+      "sample_time": "2026-01-01T08:36:00+08:00",
+      "stage": null,
+      "online": false,
+      "properties": null
+    }
+  ],
+  "events": [
+    {
+      "event_id": "PED-01",
+      "event_time": "2026-01-01T08:07:00+08:00",
+      "type": "行人接近",
+      "status": "active",
+      "estimated_distance_m": 5.2
+    },
+    {
+      "event_id": "PED-01",
+      "event_time": "2026-01-01T08:07:08+08:00",
+      "type": "行人接近",
+      "status": "cleared",
+      "estimated_distance_m": null
+    },
+    {
+      "event_id": "FAT-01",
+      "event_time": "2026-01-01T08:31:00+08:00",
+      "type": "疲劳驾驶",
+      "status": "active",
+      "estimated_distance_m": null
+    },
+    {
+      "event_id": "FAT-01",
+      "event_time": "2026-01-01T08:31:10+08:00",
+      "type": "疲劳驾驶",
+      "status": "cleared",
+      "estimated_distance_m": null
+    }
+  ],
+  "核对要点": [
+    "08:00:10 灯光由 OFF 变为 ON，这只是模拟回读，未发送命令。",
+    "08:07:00 显示行人接近和估算距离 5.2 米，8 秒后解除。该数值并非报警阈值。",
+    "08:31:00 显示疲劳提醒，不显示距离。10 秒后解除。",
+    "08:36:00 标记离线，最后有效车况时间为 08:30:00。不可把空值显示为零。"
+  ]
+}

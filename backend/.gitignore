@@ -1,0 +1,17 @@
+# 仅发布空模板和纯合成夹具，真实配置放仓库外
+DEVICES-KEY*
+*.csv
+*.jsonl
+!MineTruck-Backend/tests/fixtures/*.jsonl
+cloud.json
+connection.json
+*.private.*
+*private*.json
+*.local
+*.secret
+*.token
+*.sqlite*
+evidence/
+captures/
+device-key*
+accessKeys*

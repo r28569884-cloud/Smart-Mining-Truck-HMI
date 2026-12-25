@@ -1,0 +1,6 @@
+{"action": "light", "lampSt": "ON", "request_id": "DEMO-LIGHT-ON", "sample_time": "2001-01-01T08:00:04.000+08:00", "status": "confirmed", "Light": "ON"}
+{"action": "light", "lampSt": "OFF", "request_id": "DEMO-LIGHT-OFF", "sample_time": "2001-01-01T08:00:07.000+08:00", "status": "confirmed", "Light": "OFF"}
+{"action": "event", "event_id": "DEMO-WALK", "status": "active", "estimated_distance_m": 5.2}
+{"action": "event", "event_id": "DEMO-WALK", "status": "cleared", "estimated_distance_m": null}
+{"action": "status", "state": "offline", "properties": null}
+{"action": "stop", "simulator_stopped": true, "hardware": false}

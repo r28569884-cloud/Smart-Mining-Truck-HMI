@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3*
+*.db
+.env*
+DEVICES-KEY*
+*private*.json
+cloud.json
+*.log
+*.csv
+connection.json
+*.private.*
+
+*.jsonl
+!tests/fixtures/*.jsonl
+evidence/

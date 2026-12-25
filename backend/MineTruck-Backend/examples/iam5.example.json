@@ -1,0 +1,16 @@
+{
+  "Version": "5.0",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iotda:devices:query",
+        "iotda:shadow:query",
+        "iotda:commands:send"
+      ],
+      "Resource": [
+        "iotda:cn-north-4:<account-id>:app:<app-id>"
+      ]
+    }
+  ]
+}

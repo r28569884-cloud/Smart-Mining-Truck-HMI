@@ -1,0 +1,227 @@
+{
+  "source": "test_fixture",
+  "cases": [
+    {
+      "no": 11,
+      "case": "LIGHT-02",
+      "client": "dashboard",
+      "method": "POST",
+      "path": "/api/hmi/command",
+      "request": {
+        "vehicleId": "TRUCK-01",
+        "requestId": "LIGHT-02",
+        "client": "dashboard",
+        "command": {
+          "service_id": "SmartCockpit",
+          "command_name": "Light",
+          "paras": {
+            "Light": "OFF"
+          }
+        }
+      },
+      "http": 200,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "requestId": "LIGHT-02",
+        "client": "dashboard",
+        "target": "OFF",
+        "requestedAt": "2026-12-24T19:04:23.692+08:00",
+        "sentAt": "2026-12-24T19:04:23.696+08:00",
+        "previousSampleTime": "2026-12-24T19:04:23.685+08:00",
+        "cloudAccepted": true,
+        "acceptedObservedAt": "2026-12-24T19:04:23.700+08:00",
+        "deviceAckObservedAt": "2026-12-24T19:04:23.700+08:00",
+        "deviceResultCode": 0,
+        "boardExecutedAt": null,
+        "lastReportTime": "2026-12-24T19:04:24.399+08:00",
+        "observedLamp": "OFF",
+        "confirmedSampleTime": "2026-12-24T19:04:24.399+08:00",
+        "finishedAt": "2026-12-24T19:04:24.401+08:00",
+        "status": "confirmed",
+        "error": null,
+        "message": null,
+        "httpStatus": 200,
+        "replayed": false
+      },
+      "receivedAt": "2026-12-24T19:04:24.413+08:00"
+    },
+    {
+      "no": 14,
+      "case": "LIGHT-04",
+      "client": "dashboard",
+      "method": "POST",
+      "path": "/api/hmi/command",
+      "request": {
+        "vehicleId": "TRUCK-01",
+        "requestId": "LIGHT-04",
+        "client": "dashboard",
+        "command": {
+          "service_id": "SmartCockpit",
+          "command_name": "Light",
+          "paras": {
+            "Light": "ON"
+          }
+        }
+      },
+      "http": 502,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "requestId": "LIGHT-04",
+        "client": "dashboard",
+        "target": "ON",
+        "requestedAt": "2026-12-24T19:04:24.420+08:00",
+        "sentAt": "2026-12-24T19:04:24.422+08:00",
+        "previousSampleTime": "2026-12-24T19:04:24.418+08:00",
+        "cloudAccepted": false,
+        "acceptedObservedAt": null,
+        "deviceAckObservedAt": null,
+        "deviceResultCode": null,
+        "boardExecutedAt": null,
+        "lastReportTime": "2026-12-24T19:04:24.418+08:00",
+        "observedLamp": "OFF",
+        "confirmedSampleTime": null,
+        "finishedAt": "2026-12-24T19:04:24.429+08:00",
+        "status": "rejected",
+        "error": "cloud_rejected",
+        "message": "模拟云端未受理，未向车端下发。",
+        "httpStatus": 502,
+        "replayed": false
+      },
+      "receivedAt": "2026-12-24T19:04:24.432+08:00"
+    },
+    {
+      "no": 17,
+      "case": "模拟上游中断",
+      "client": "android",
+      "method": "GET",
+      "path": "/api/hmi/latest",
+      "request": null,
+      "http": 503,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "online": null,
+        "sampleTime": "2026-12-24T19:04:24.433+08:00",
+        "stale": true,
+        "cached": true,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        },
+        "units": {
+          "Temp": "℃",
+          "Humi": "%RH",
+          "Lumi": "Nits",
+          "carSpd": "km/h",
+          "btrNum": "%",
+          "egnSt": "ON/OFF",
+          "lampSt": "ON/OFF"
+        },
+        "state": "unavailable",
+        "serverTime": "2026-12-24T19:04:24.483+08:00",
+        "ttlSeconds": 60,
+        "verifySeconds": 2.5,
+        "lastCommand": {
+          "deviceId": "DEMO-DEVICE-01",
+          "vehicleId": "TRUCK-01",
+          "requestId": "LIGHT-04",
+          "client": "dashboard",
+          "target": "ON",
+          "requestedAt": "2026-12-24T19:04:24.420+08:00",
+          "sentAt": "2026-12-24T19:04:24.422+08:00",
+          "previousSampleTime": "2026-12-24T19:04:24.418+08:00",
+          "cloudAccepted": false,
+          "acceptedObservedAt": null,
+          "deviceAckObservedAt": null,
+          "deviceResultCode": null,
+          "boardExecutedAt": null,
+          "lastReportTime": "2026-12-24T19:04:24.418+08:00",
+          "observedLamp": "OFF",
+          "confirmedSampleTime": null,
+          "finishedAt": "2026-12-24T19:04:24.429+08:00",
+          "status": "rejected",
+          "error": "cloud_rejected",
+          "message": "模拟云端未受理，未向车端下发。",
+          "httpStatus": 502
+        },
+        "error": "cloud_error"
+      },
+      "receivedAt": "2026-12-24T19:04:24.485+08:00"
+    },
+    {
+      "no": 54,
+      "case": "模拟上游恢复",
+      "client": "dashboard",
+      "method": "GET",
+      "path": "/api/hmi/latest",
+      "request": null,
+      "http": 200,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "online": true,
+        "sampleTime": "2026-12-24T19:04:24.433+08:00",
+        "stale": false,
+        "cached": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        },
+        "units": {
+          "Temp": "℃",
+          "Humi": "%RH",
+          "Lumi": "Nits",
+          "carSpd": "km/h",
+          "btrNum": "%",
+          "egnSt": "ON/OFF",
+          "lampSt": "ON/OFF"
+        },
+        "state": "fresh",
+        "serverTime": "2026-12-24T19:04:24.625+08:00",
+        "ttlSeconds": 60,
+        "verifySeconds": 2.5,
+        "lastCommand": {
+          "deviceId": "DEMO-DEVICE-01",
+          "vehicleId": "TRUCK-01",
+          "requestId": "LIGHT-04",
+          "client": "dashboard",
+          "target": "ON",
+          "requestedAt": "2026-12-24T19:04:24.420+08:00",
+          "sentAt": "2026-12-24T19:04:24.422+08:00",
+          "previousSampleTime": "2026-12-24T19:04:24.418+08:00",
+          "cloudAccepted": false,
+          "acceptedObservedAt": null,
+          "deviceAckObservedAt": null,
+          "deviceResultCode": null,
+          "boardExecutedAt": null,
+          "lastReportTime": "2026-12-24T19:04:24.418+08:00",
+          "observedLamp": "OFF",
+          "confirmedSampleTime": null,
+          "finishedAt": "2026-12-24T19:04:24.429+08:00",
+          "status": "rejected",
+          "error": "cloud_rejected",
+          "message": "模拟云端未受理，未向车端下发。",
+          "httpStatus": 502
+        },
+        "error": null
+      },
+      "receivedAt": "2026-12-24T19:04:24.626+08:00"
+    }
+  ]
+}

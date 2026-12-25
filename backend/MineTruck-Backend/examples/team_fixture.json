@@ -1,0 +1,402 @@
+{
+  "说明": "三组讨论用的虚构回放。请勿当成实车、模型或云端测试证据。时间、编号、状态名与超时策略均为样例。",
+  "格式": "业务字段用驼峰命名。旧组内联调样例.json 可单独回放，其中 vehicle_id、event_id、estimated_distance_m 对应 vehicleId、eventId、estimatedDistanceM。此文件不是直接上报 IoTDA 的整包报文。",
+  "来源": "该文件全部为 test_fixture。实拍为 camera，合成前视为 synthetic_view，切换来源须另开 checkId。通道状态独立于佩戴提示。仿真任务不控制实体车。",
+  "source": "test_fixture",
+  "telemetryCases": [
+    {
+      "case": "在线",
+      "viewAt": "2026-01-01T08:00:01+08:00",
+      "state": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "sampleTime": "2026-01-01T08:00:00+08:00",
+        "online": true,
+        "stale": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        }
+      },
+      "expected": "按上报时间和单位显示"
+    },
+    {
+      "case": "离线有缓存",
+      "viewAt": "2026-01-01T08:09:00+08:00",
+      "state": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "sampleTime": "2026-01-01T08:00:25+08:00",
+        "online": false,
+        "stale": true,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        }
+      },
+      "expected": "保留最后一次更新时间并标过期，禁止把缓存当作新回报"
+    },
+    {
+      "case": "无缓存",
+      "viewAt": "2026-01-01T08:09:01+08:00",
+      "state": {
+        "vehicleId": "TRUCK-01",
+        "deviceId": "DEMO-DEVICE-01",
+        "online": false,
+        "stale": true,
+        "properties": null,
+        "sampleTime": null
+      },
+      "expected": "显示未知，不填零"
+    }
+  ],
+  "lightCases": [
+    {
+      "requestId": "LIGHT-01",
+      "vehicleId": "TRUCK-01",
+      "client": "android",
+      "requestedAt": "2026-01-01T08:00:05+08:00",
+      "command": {
+        "service_id": "SmartCockpit",
+        "command_name": "Light",
+        "paras": {
+          "Light": "ON"
+        }
+      },
+      "cloudAccepted": true,
+      "lastReport": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "sampleTime": "2026-01-01T08:00:07+08:00",
+        "online": true,
+        "stale": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "ON"
+        }
+      },
+      "expected": "confirmed"
+    },
+    {
+      "requestId": "LIGHT-02",
+      "vehicleId": "TRUCK-01",
+      "client": "dashboard",
+      "requestedAt": "2026-01-01T08:00:23+08:00",
+      "command": {
+        "service_id": "SmartCockpit",
+        "command_name": "Light",
+        "paras": {
+          "Light": "OFF"
+        }
+      },
+      "cloudAccepted": true,
+      "lastReport": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "sampleTime": "2026-01-01T08:00:25+08:00",
+        "online": true,
+        "stale": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        }
+      },
+      "expected": "confirmed"
+    },
+    {
+      "requestId": "LIGHT-03",
+      "vehicleId": "TRUCK-01",
+      "client": "android",
+      "requestedAt": "2026-01-01T08:00:40+08:00",
+      "command": {
+        "service_id": "SmartCockpit",
+        "command_name": "Light",
+        "paras": {
+          "Light": "ON"
+        }
+      },
+      "cloudAccepted": true,
+      "lastReport": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "sampleTime": "2026-01-01T08:00:07+08:00",
+        "online": true,
+        "stale": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "ON"
+        }
+      },
+      "expected": "timeout"
+    },
+    {
+      "requestId": "LIGHT-04",
+      "vehicleId": "TRUCK-01",
+      "client": "dashboard",
+      "requestedAt": "2026-01-01T08:00:50+08:00",
+      "command": {
+        "service_id": "SmartCockpit",
+        "command_name": "Light",
+        "paras": {
+          "Light": "ON"
+        }
+      },
+      "cloudAccepted": false,
+      "lastReport": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "sampleTime": "2026-01-01T08:00:25+08:00",
+        "online": true,
+        "stale": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        }
+      },
+      "expected": "rejected"
+    }
+  ],
+  "lightNote": "每例独立。第 3 例中旧 ON 早于本次请求。即便云端受理也应先等待，超过约定时间仍无新回报则超时。正式测试另核实体灯。",
+  "visionEvents": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "checkId": "CHECK-01",
+      "sampleSeq": 3,
+      "source": "test_fixture",
+      "result": "WORN",
+      "capturedAt": "2026-01-01T08:01:04+08:00"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "checkId": "CHECK-02",
+      "sampleSeq": 3,
+      "source": "test_fixture",
+      "result": "SUSPECTED_NO_HELMET",
+      "capturedAt": "2026-01-01T08:01:08+08:00"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "checkId": "CHECK-03",
+      "sampleSeq": 3,
+      "source": "test_fixture",
+      "result": "UNKNOWN",
+      "capturedAt": "2026-01-01T08:01:12+08:00"
+    }
+  ],
+  "visionCheck": "三个独立检查轮次各示范第 3 帧结论。重放相同 checkId 和 sampleSeq 只记录一次。CHECK-03 生效后不得接受 CHECK-02 的迟到结果。",
+  "taskTimeline": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "time": "2026-01-01T08:00:00+08:00",
+      "stage": "装载",
+      "channel": "未知",
+      "driverConfirmed": false
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "time": "2026-01-01T08:01:00+08:00",
+      "stage": "待确认",
+      "channel": "占用",
+      "driverConfirmed": false
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "time": "2026-01-01T08:01:20+08:00",
+      "stage": "待确认",
+      "channel": "清空",
+      "driverConfirmed": false
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "time": "2026-01-01T08:01:30+08:00",
+      "stage": "运输",
+      "channel": "清空",
+      "driverConfirmed": true
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "time": "2026-01-01T08:06:00+08:00",
+      "stage": "卸料",
+      "channel": "清空",
+      "driverConfirmed": true
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "time": "2026-01-01T08:07:00+08:00",
+      "stage": "完成",
+      "channel": "清空",
+      "driverConfirmed": true
+    }
+  ],
+  "riskEvents": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "PED-01",
+      "capturedAt": "2026-01-01T08:02:00+08:00",
+      "source": "test_fixture",
+      "type": "行人横穿",
+      "status": "active",
+      "estimatedDistanceM": 5.2,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "PED-01",
+      "capturedAt": "2026-01-01T08:02:05+08:00",
+      "source": "test_fixture",
+      "type": "行人横穿",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "ROCK-01",
+      "capturedAt": "2026-01-01T08:03:00+08:00",
+      "source": "test_fixture",
+      "type": "落石占道",
+      "status": "active",
+      "estimatedDistanceM": null,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "ROCK-01",
+      "capturedAt": "2026-01-01T08:03:05+08:00",
+      "source": "test_fixture",
+      "type": "落石占道",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "STOP-01",
+      "capturedAt": "2026-01-01T08:04:00+08:00",
+      "source": "test_fixture",
+      "type": "前车停驻",
+      "status": "active",
+      "estimatedDistanceM": 9.6,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "STOP-01",
+      "capturedAt": "2026-01-01T08:04:05+08:00",
+      "source": "test_fixture",
+      "type": "前车停驻",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "FAT-01",
+      "capturedAt": "2026-01-01T08:05:00+08:00",
+      "source": "test_fixture",
+      "type": "疲劳驾驶",
+      "status": "active",
+      "estimatedDistanceM": null,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "FAT-01",
+      "capturedAt": "2026-01-01T08:05:05+08:00",
+      "source": "test_fixture",
+      "type": "疲劳驾驶",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "BAG-01",
+      "capturedAt": "2026-01-01T08:08:00+08:00",
+      "source": "test_fixture",
+      "type": "交班遗留背包",
+      "status": "active",
+      "estimatedDistanceM": null,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "BAG-01",
+      "capturedAt": "2026-01-01T08:08:05+08:00",
+      "source": "test_fixture",
+      "type": "交班遗留背包",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    }
+  ],
+  "riskNote": "同一 eventId 分别出现触发和解除。距离不可信、车内事件及解除时为空。5.2 与 9.6 是虚拟估值，不能用作阈值。"
+}

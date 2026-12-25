@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三组联调台　矿卡状态与仿真任务</title>
+<link rel="stylesheet" href="/static/team.css"><script src="/static/team.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar"><strong>露天矿山运石车　/　三组联调</strong><a href="/">原版车况与六类预警</a><b>v2.0</b></div></header>
+<main class="wrap">
+<section class="hero">
+<div><small id="source">正在核对设备来源</small><h1 id="vehicle">矿卡联调台</h1><p id="device"></p><p id="stamp">等待首条样本</p></div>
+<img alt="联调台运石车插图" src="/static/truck.svg">
+<div class="role"><label>当前客户端角色<select id="who"><option value="android">安卓车机</option><option value="dashboard">三维大屏</option></select></label><p>角色标签仅用于区分请求来源</p></div>
+</section>
+<section class="box">
+<div class="row"><h2>车况与车灯</h2><b id="fresh">查询中</b><button id="read">刷新</button></div>
+<div id="fields"></div>
+<div class="row">
+<button id="on" disabled>开灯 ON</button><button id="off" disabled>关灯 OFF</button>
+<label id="faultBox" hidden>本机故障演练 <select id="fault">
+<option value="normal">正常回读</option><option value="stale">过期缓存</option><option value="offline">离线</option><option value="timeout">无新回报</option><option value="refuse">云端拒绝</option><option value="reject">设备拒绝</option></select></label>
+</div>
+<p id="feedback" role="status">按钮仅在取得有效状态后开放。</p><div id="log"></div>
+</section>
+<section class="box scene">
+<div class="row"><h2>局域网仿真任务</h2><b>仅更新场景，不驱动实车</b></div>
+<p id="task">尚无任务</p>
+<div class="row"><button id="new">创建运单</button><button id="busy">通道占用</button><button id="clear">通道清空</button><button id="depart">司机确认发车</button><button id="unload">到达卸料区</button><button id="done">完成卸料</button></div>
+<h3>安全帽检查与风险事件</h3><p id="checks">测试注入。佩戴提示独立于通道状态。</p>
+<div class="row"><button id="round">新开检查</button>
+<select id="result" aria-label="测试佩戴结论"><option value="WORN">已佩戴</option><option value="SUSPECTED_NO_HELMET">疑似未佩戴</option><option value="UNKNOWN">无法判断</option></select>
+<button id="frame">提交测试帧结果</button><button id="again">重发上一帧</button></div>
+<div class="row"><select id="kind" aria-label="风险事件"><option>行人横穿</option><option>落石占道</option><option>前车停驻</option><option>疲劳驾驶</option><option>交班遗留背包</option></select><button id="risk">触发测试风险</button><button id="resolve">解除所选风险</button></div>
+<p id="riskList"></p><p id="memo" role="status"></p>
+<details><summary>查看最近的场景回执</summary><pre id="timeline"></pre></details>
+</section>
+<footer>同一演示电脑提供服务。测试注入仅用于协议验证，不能证明实车或识别模型效果。</footer>
+</main>
+<dialog id="login"><form id="auth"><h2>连接联调后台</h2><p>仅输入本次后台令牌，勿填云端或设备凭据。</p>
+<input type="password" id="bearer" aria-label="后台令牌" autocomplete="off" required><button>连接</button></form></dialog>
+</body></html>

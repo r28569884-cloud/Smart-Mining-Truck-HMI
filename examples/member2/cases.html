@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>三组联调首交四例</title><style>*{box-sizing:border-box}body{margin:0;color:#162e3b;background:#eef2f2;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;line-height:1.72;font-size:15px}main{max-width:1020px;margin:0 auto 38px}header{display:flex;align-items:center;justify-content:space-between;padding:34px 44px;background:#132f40;color:white;gap:20px}header img{width:34%;max-width:305px;display:block}header p{color:#daeaeb;margin:8px 0 0}header small{color:#ffcc75;font-weight:bold;letter-spacing:.09em;font-size:14px}header a{color:#ffcf7d}h1{font-size:clamp(25px,4vw,36px);line-height:1.35;margin:10px 0}h2{margin:0 0 12px;line-height:1.5;font-size:21px}h2 b{font-size:14px;font-family:Consolas,monospace;color:#38726a;margin-right:12px}section{background:white;padding:25px 44px;border-bottom:1px solid #d8e1e4}p{margin:5px 0}a{color:#005d77;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}a:hover,a:focus{color:#aa500a}aside{display:flex;flex-wrap:wrap;gap:10px 28px;background:#ffcf79;color:#25323a;padding:15px 44px}aside a{color:#142f3d}table{width:100%;border-collapse:collapse;margin-top:6px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e1e7e8;vertical-align:top}th{font-size:14px;background:#edf3f4;color:#335262}td:first-child{font-weight:bold;min-width:116px}td:last-child{min-width:134px}tr:last-child td{border-bottom:0}.mute,footer{color:#526570;font-size:14px}footer{padding:20px 44px}strong{color:#1f5b55}code,pre{font-family:Consolas,"Microsoft YaHei UI",monospace;font-size:.94em;overflow-wrap:anywhere;word-break:break-word}details{border-bottom:1px solid #d5dfdf;padding:7px 0}summary{cursor:pointer;padding:6px 0}summary strong{margin-left:9px}summary code{font-weight:bold;margin:0 8px}summary em{font-style:normal;font-weight:600;float:right;color:#206255}summary em.fail{color:#9a4d14}.resp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px}pre{white-space:pre-wrap;line-height:1.55;padding:15px;background:#f1f6f6;margin:6px 0}section.warn{background:#fff9ec}section.warn strong{color:#804108}@media(max-width:720px){main{margin:0}header,section,aside,footer{padding:19px}header img,thead{display:none}td,tr{display:block;border:0;padding:0}tr{border-bottom:1px solid #d6dfdf;padding:10px 0}td+td{margin-top:5px}.resp{display:block}summary em{float:none}summary strong{display:block;margin:0}summary code{margin-left:0}body{font-size:14px}}@media print{body{font-size:10pt;background:white}header,section,aside,footer{padding:10px 0;background:white!important;color:#111}header p,header small,a,header a{color:#222}header img{width:130px}tr,section{break-inside:avoid}h1{font-size:19pt}h2{font-size:13pt}td,th{padding:5px}}</style></head><body><main><header><div><small>成员 2　　交给安卓车机与三维大屏　　v2.0</small><h1>同车核对与灯控四例</h1>
+<p>DEMO-DEVICE-01　对应　TRUCK-01</p>
+<p>以下为两个本机 HTTP 客户端的测试记录，来源为 test_fixture。未接入实体车灯、真实手机或第三组大屏。</p></div></header>
+<aside><a href="initial.json">四例 JSON</a><a href="../../docs/member2/interface.md">接口与错误码</a><a href="../../backend/MineTruck-Backend/examples/team_fixture.json">原始公共样例</a><a href="extra.json">关灯与异常记录</a></aside>
+<section><h2>两端先核对同一采样</h2><p>本机演示使用 <code>http://127.0.0.1:5080</code>。跨设备换为后台电脑的私网地址。路径和时限待三组确认。下表和下方响应均取自 v2.0 本机复测。</p>
+<table><thead><tr><th>情形</th><th>客户端应该看到什么</th><th>结果</th></tr></thead><tbody>
+<tr><td>01　在线</td><td>采样有效。温度 21 ℃、湿度 41 %RH、亮度 6 Nits、车速 0 km/h、电量 75%，引擎和车灯关闭。</td><td>fresh</td></tr>
+<tr><td>02　过期</td><td>离线但有缓存。保留同一采样时间和七项旧值，标为过期。无缓存时显示未知。</td><td>stale = true</td></tr>
+<tr><td>03　开灯成功</td><td>LIGHT-01 应答成功，同车的新 ON 回报晚于发令与前一采样。</td><td>200　confirmed</td></tr>
+<tr><td>04　开灯超时</td><td>LIGHT-03 仍能看到旧 ON，但发令后没有更新。等待结束，不能确认。</td><td>504　timeout</td></tr></tbody></table>
+<p class="mute">只传车辆及事件元数据。正式联调要重新生成请求编号和采集时间，记录实体灯与板端日志。</p></section>
+<section><h2>展开查看四次请求与响应</h2><details ><summary><em class="ok">HTTP 200</em><strong>01　在线</strong>　<code>GET /api/hmi/latest</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>无正文</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;online&quot;: true,
+  &quot;sampleTime&quot;: &quot;2026-12-24T19:04:20.186+08:00&quot;,
+  &quot;stale&quot;: false,
+  &quot;cached&quot;: false,
+  &quot;properties&quot;: {
+    &quot;Temp&quot;: 21,
+    &quot;Humi&quot;: 41,
+    &quot;Lumi&quot;: 6,
+    &quot;carSpd&quot;: 0,
+    &quot;btrNum&quot;: 75,
+    &quot;egnSt&quot;: &quot;OFF&quot;,
+    &quot;lampSt&quot;: &quot;OFF&quot;
+  },
+  &quot;units&quot;: {
+    &quot;Temp&quot;: &quot;℃&quot;,
+    &quot;Humi&quot;: &quot;%RH&quot;,
+    &quot;Lumi&quot;: &quot;Nits&quot;,
+    &quot;carSpd&quot;: &quot;km/h&quot;,
+    &quot;btrNum&quot;: &quot;%&quot;,
+    &quot;egnSt&quot;: &quot;ON/OFF&quot;,
+    &quot;lampSt&quot;: &quot;ON/OFF&quot;
+  },
+  &quot;state&quot;: &quot;fresh&quot;,
+  &quot;serverTime&quot;: &quot;2026-12-24T19:04:20.243+08:00&quot;,
+  &quot;ttlSeconds&quot;: 60,
+  &quot;verifySeconds&quot;: 2.5,
+  &quot;lastCommand&quot;: null,
+  &quot;error&quot;: null
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 200</em><strong>02　过期缓存</strong>　<code>GET /api/hmi/latest</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>无正文</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;online&quot;: false,
+  &quot;sampleTime&quot;: &quot;2026-12-24T19:04:20.186+08:00&quot;,
+  &quot;stale&quot;: true,
+  &quot;cached&quot;: true,
+  &quot;properties&quot;: {
+    &quot;Temp&quot;: 21,
+    &quot;Humi&quot;: 41,
+    &quot;Lumi&quot;: 6,
+    &quot;carSpd&quot;: 0,
+    &quot;btrNum&quot;: 75,
+    &quot;egnSt&quot;: &quot;OFF&quot;,
+    &quot;lampSt&quot;: &quot;OFF&quot;
+  },
+  &quot;units&quot;: {
+    &quot;Temp&quot;: &quot;℃&quot;,
+    &quot;Humi&quot;: &quot;%RH&quot;,
+    &quot;Lumi&quot;: &quot;Nits&quot;,
+    &quot;carSpd&quot;: &quot;km/h&quot;,
+    &quot;btrNum&quot;: &quot;%&quot;,
+    &quot;egnSt&quot;: &quot;ON/OFF&quot;,
+    &quot;lampSt&quot;: &quot;ON/OFF&quot;
+  },
+  &quot;state&quot;: &quot;offline&quot;,
+  &quot;serverTime&quot;: &quot;2026-12-24T19:04:20.283+08:00&quot;,
+  &quot;ttlSeconds&quot;: 60,
+  &quot;verifySeconds&quot;: 2.5,
+  &quot;lastCommand&quot;: null,
+  &quot;error&quot;: null
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 200</em><strong>03　安卓角色开灯</strong>　<code>POST /api/hmi/command</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-01&quot;,
+  &quot;client&quot;: &quot;android&quot;,
+  &quot;command&quot;: {
+    &quot;service_id&quot;: &quot;SmartCockpit&quot;,
+    &quot;command_name&quot;: &quot;Light&quot;,
+    &quot;paras&quot;: {
+      &quot;Light&quot;: &quot;ON&quot;
+    }
+  }
+}</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-01&quot;,
+  &quot;client&quot;: &quot;android&quot;,
+  &quot;target&quot;: &quot;ON&quot;,
+  &quot;requestedAt&quot;: &quot;2026-12-24T19:04:20.303+08:00&quot;,
+  &quot;sentAt&quot;: &quot;2026-12-24T19:04:20.313+08:00&quot;,
+  &quot;previousSampleTime&quot;: &quot;2026-12-24T19:04:20.300+08:00&quot;,
+  &quot;cloudAccepted&quot;: true,
+  &quot;acceptedObservedAt&quot;: &quot;2026-12-24T19:04:20.320+08:00&quot;,
+  &quot;deviceAckObservedAt&quot;: &quot;2026-12-24T19:04:20.320+08:00&quot;,
+  &quot;deviceResultCode&quot;: 0,
+  &quot;boardExecutedAt&quot;: null,
+  &quot;lastReportTime&quot;: &quot;2026-12-24T19:04:21.053+08:00&quot;,
+  &quot;observedLamp&quot;: &quot;ON&quot;,
+  &quot;confirmedSampleTime&quot;: &quot;2026-12-24T19:04:21.053+08:00&quot;,
+  &quot;finishedAt&quot;: &quot;2026-12-24T19:04:21.058+08:00&quot;,
+  &quot;status&quot;: &quot;confirmed&quot;,
+  &quot;error&quot;: null,
+  &quot;message&quot;: null,
+  &quot;httpStatus&quot;: 200,
+  &quot;replayed&quot;: false
+}</pre></div></div></details><details ><summary><em class="fail">HTTP 504</em><strong>04　旧 ON 超时</strong>　<code>POST /api/hmi/command</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-03&quot;,
+  &quot;client&quot;: &quot;android&quot;,
+  &quot;command&quot;: {
+    &quot;service_id&quot;: &quot;SmartCockpit&quot;,
+    &quot;command_name&quot;: &quot;Light&quot;,
+    &quot;paras&quot;: {
+      &quot;Light&quot;: &quot;ON&quot;
+    }
+  }
+}</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-03&quot;,
+  &quot;client&quot;: &quot;android&quot;,
+  &quot;target&quot;: &quot;ON&quot;,
+  &quot;requestedAt&quot;: &quot;2026-12-24T19:04:21.147+08:00&quot;,
+  &quot;sentAt&quot;: &quot;2026-12-24T19:04:21.157+08:00&quot;,
+  &quot;previousSampleTime&quot;: &quot;2026-12-24T19:04:21.131+08:00&quot;,
+  &quot;cloudAccepted&quot;: true,
+  &quot;acceptedObservedAt&quot;: &quot;2026-12-24T19:04:21.162+08:00&quot;,
+  &quot;deviceAckObservedAt&quot;: &quot;2026-12-24T19:04:21.162+08:00&quot;,
+  &quot;deviceResultCode&quot;: 0,
+  &quot;boardExecutedAt&quot;: null,
+  &quot;lastReportTime&quot;: &quot;2026-12-24T19:04:21.131+08:00&quot;,
+  &quot;observedLamp&quot;: &quot;ON&quot;,
+  &quot;confirmedSampleTime&quot;: null,
+  &quot;finishedAt&quot;: &quot;2026-12-24T19:04:23.673+08:00&quot;,
+  &quot;status&quot;: &quot;timeout&quot;,
+  &quot;error&quot;: &quot;readback_timeout&quot;,
+  &quot;message&quot;: &quot;尚未读到更新且一致的灯光状态，请先刷新车况。&quot;,
+  &quot;httpStatus&quot;: 504,
+  &quot;replayed&quot;: false
+}</pre></div></div></details></section><section><h2>补充案例</h2><details ><summary><em class="ok">HTTP 200</em><strong>大屏角色关灯</strong>　<code>POST /api/hmi/command</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-02&quot;,
+  &quot;client&quot;: &quot;dashboard&quot;,
+  &quot;command&quot;: {
+    &quot;service_id&quot;: &quot;SmartCockpit&quot;,
+    &quot;command_name&quot;: &quot;Light&quot;,
+    &quot;paras&quot;: {
+      &quot;Light&quot;: &quot;OFF&quot;
+    }
+  }
+}</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-02&quot;,
+  &quot;client&quot;: &quot;dashboard&quot;,
+  &quot;target&quot;: &quot;OFF&quot;,
+  &quot;requestedAt&quot;: &quot;2026-12-24T19:04:23.692+08:00&quot;,
+  &quot;sentAt&quot;: &quot;2026-12-24T19:04:23.696+08:00&quot;,
+  &quot;previousSampleTime&quot;: &quot;2026-12-24T19:04:23.685+08:00&quot;,
+  &quot;cloudAccepted&quot;: true,
+  &quot;acceptedObservedAt&quot;: &quot;2026-12-24T19:04:23.700+08:00&quot;,
+  &quot;deviceAckObservedAt&quot;: &quot;2026-12-24T19:04:23.700+08:00&quot;,
+  &quot;deviceResultCode&quot;: 0,
+  &quot;boardExecutedAt&quot;: null,
+  &quot;lastReportTime&quot;: &quot;2026-12-24T19:04:24.399+08:00&quot;,
+  &quot;observedLamp&quot;: &quot;OFF&quot;,
+  &quot;confirmedSampleTime&quot;: &quot;2026-12-24T19:04:24.399+08:00&quot;,
+  &quot;finishedAt&quot;: &quot;2026-12-24T19:04:24.401+08:00&quot;,
+  &quot;status&quot;: &quot;confirmed&quot;,
+  &quot;error&quot;: null,
+  &quot;message&quot;: null,
+  &quot;httpStatus&quot;: 200,
+  &quot;replayed&quot;: false
+}</pre></div></div></details><details ><summary><em class="fail">HTTP 502</em><strong>云端拒绝演练</strong>　<code>POST /api/hmi/command</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-04&quot;,
+  &quot;client&quot;: &quot;dashboard&quot;,
+  &quot;command&quot;: {
+    &quot;service_id&quot;: &quot;SmartCockpit&quot;,
+    &quot;command_name&quot;: &quot;Light&quot;,
+    &quot;paras&quot;: {
+      &quot;Light&quot;: &quot;ON&quot;
+    }
+  }
+}</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;requestId&quot;: &quot;LIGHT-04&quot;,
+  &quot;client&quot;: &quot;dashboard&quot;,
+  &quot;target&quot;: &quot;ON&quot;,
+  &quot;requestedAt&quot;: &quot;2026-12-24T19:04:24.420+08:00&quot;,
+  &quot;sentAt&quot;: &quot;2026-12-24T19:04:24.422+08:00&quot;,
+  &quot;previousSampleTime&quot;: &quot;2026-12-24T19:04:24.418+08:00&quot;,
+  &quot;cloudAccepted&quot;: false,
+  &quot;acceptedObservedAt&quot;: null,
+  &quot;deviceAckObservedAt&quot;: null,
+  &quot;deviceResultCode&quot;: null,
+  &quot;boardExecutedAt&quot;: null,
+  &quot;lastReportTime&quot;: &quot;2026-12-24T19:04:24.418+08:00&quot;,
+  &quot;observedLamp&quot;: &quot;OFF&quot;,
+  &quot;confirmedSampleTime&quot;: null,
+  &quot;finishedAt&quot;: &quot;2026-12-24T19:04:24.429+08:00&quot;,
+  &quot;status&quot;: &quot;rejected&quot;,
+  &quot;error&quot;: &quot;cloud_rejected&quot;,
+  &quot;message&quot;: &quot;模拟云端未受理，未向车端下发。&quot;,
+  &quot;httpStatus&quot;: 502,
+  &quot;replayed&quot;: false
+}</pre></div></div></details><details ><summary><em class="fail">HTTP 503</em><strong>上游故障注入</strong>　<code>GET /api/hmi/latest</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>无正文</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;online&quot;: null,
+  &quot;sampleTime&quot;: &quot;2026-12-24T19:04:24.433+08:00&quot;,
+  &quot;stale&quot;: true,
+  &quot;cached&quot;: true,
+  &quot;properties&quot;: {
+    &quot;Temp&quot;: 21,
+    &quot;Humi&quot;: 41,
+    &quot;Lumi&quot;: 6,
+    &quot;carSpd&quot;: 0,
+    &quot;btrNum&quot;: 75,
+    &quot;egnSt&quot;: &quot;OFF&quot;,
+    &quot;lampSt&quot;: &quot;OFF&quot;
+  },
+  &quot;units&quot;: {
+    &quot;Temp&quot;: &quot;℃&quot;,
+    &quot;Humi&quot;: &quot;%RH&quot;,
+    &quot;Lumi&quot;: &quot;Nits&quot;,
+    &quot;carSpd&quot;: &quot;km/h&quot;,
+    &quot;btrNum&quot;: &quot;%&quot;,
+    &quot;egnSt&quot;: &quot;ON/OFF&quot;,
+    &quot;lampSt&quot;: &quot;ON/OFF&quot;
+  },
+  &quot;state&quot;: &quot;unavailable&quot;,
+  &quot;serverTime&quot;: &quot;2026-12-24T19:04:24.483+08:00&quot;,
+  &quot;ttlSeconds&quot;: 60,
+  &quot;verifySeconds&quot;: 2.5,
+  &quot;lastCommand&quot;: {
+    &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;requestId&quot;: &quot;LIGHT-04&quot;,
+    &quot;client&quot;: &quot;dashboard&quot;,
+    &quot;target&quot;: &quot;ON&quot;,
+    &quot;requestedAt&quot;: &quot;2026-12-24T19:04:24.420+08:00&quot;,
+    &quot;sentAt&quot;: &quot;2026-12-24T19:04:24.422+08:00&quot;,
+    &quot;previousSampleTime&quot;: &quot;2026-12-24T19:04:24.418+08:00&quot;,
+    &quot;cloudAccepted&quot;: false,
+    &quot;acceptedObservedAt&quot;: null,
+    &quot;deviceAckObservedAt&quot;: null,
+    &quot;deviceResultCode&quot;: null,
+    &quot;boardExecutedAt&quot;: null,
+    &quot;lastReportTime&quot;: &quot;2026-12-24T19:04:24.418+08:00&quot;,
+    &quot;observedLamp&quot;: &quot;OFF&quot;,
+    &quot;confirmedSampleTime&quot;: null,
+    &quot;finishedAt&quot;: &quot;2026-12-24T19:04:24.429+08:00&quot;,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;error&quot;: &quot;cloud_rejected&quot;,
+    &quot;message&quot;: &quot;模拟云端未受理，未向车端下发。&quot;,
+    &quot;httpStatus&quot;: 502
+  },
+  &quot;error&quot;: &quot;cloud_error&quot;
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 200</em><strong>模拟恢复</strong>　<code>GET /api/hmi/latest</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>无正文</pre></div><div>后台响应<pre>{
+  &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;online&quot;: true,
+  &quot;sampleTime&quot;: &quot;2026-12-24T19:04:24.433+08:00&quot;,
+  &quot;stale&quot;: false,
+  &quot;cached&quot;: false,
+  &quot;properties&quot;: {
+    &quot;Temp&quot;: 21,
+    &quot;Humi&quot;: 41,
+    &quot;Lumi&quot;: 6,
+    &quot;carSpd&quot;: 0,
+    &quot;btrNum&quot;: 75,
+    &quot;egnSt&quot;: &quot;OFF&quot;,
+    &quot;lampSt&quot;: &quot;OFF&quot;
+  },
+  &quot;units&quot;: {
+    &quot;Temp&quot;: &quot;℃&quot;,
+    &quot;Humi&quot;: &quot;%RH&quot;,
+    &quot;Lumi&quot;: &quot;Nits&quot;,
+    &quot;carSpd&quot;: &quot;km/h&quot;,
+    &quot;btrNum&quot;: &quot;%&quot;,
+    &quot;egnSt&quot;: &quot;ON/OFF&quot;,
+    &quot;lampSt&quot;: &quot;ON/OFF&quot;
+  },
+  &quot;state&quot;: &quot;fresh&quot;,
+  &quot;serverTime&quot;: &quot;2026-12-24T19:04:24.625+08:00&quot;,
+  &quot;ttlSeconds&quot;: 60,
+  &quot;verifySeconds&quot;: 2.5,
+  &quot;lastCommand&quot;: {
+    &quot;deviceId&quot;: &quot;DEMO-DEVICE-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;requestId&quot;: &quot;LIGHT-04&quot;,
+    &quot;client&quot;: &quot;dashboard&quot;,
+    &quot;target&quot;: &quot;ON&quot;,
+    &quot;requestedAt&quot;: &quot;2026-12-24T19:04:24.420+08:00&quot;,
+    &quot;sentAt&quot;: &quot;2026-12-24T19:04:24.422+08:00&quot;,
+    &quot;previousSampleTime&quot;: &quot;2026-12-24T19:04:24.418+08:00&quot;,
+    &quot;cloudAccepted&quot;: false,
+    &quot;acceptedObservedAt&quot;: null,
+    &quot;deviceAckObservedAt&quot;: null,
+    &quot;deviceResultCode&quot;: null,
+    &quot;boardExecutedAt&quot;: null,
+    &quot;lastReportTime&quot;: &quot;2026-12-24T19:04:24.418+08:00&quot;,
+    &quot;observedLamp&quot;: &quot;OFF&quot;,
+    &quot;confirmedSampleTime&quot;: null,
+    &quot;finishedAt&quot;: &quot;2026-12-24T19:04:24.429+08:00&quot;,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;error&quot;: &quot;cloud_rejected&quot;,
+    &quot;message&quot;: &quot;模拟云端未受理，未向车端下发。&quot;,
+    &quot;httpStatus&quot;: 502
+  },
+  &quot;error&quot;: null
+}</pre></div></div></details></section><section><h2>局域网请求与回执</h2><p>下列位置只记录仿真任务。点击查看实际 JSON，发送新事件时应使用当前运单、检查号和版本。</p><details ><summary><em class="ok">HTTP 201</em><strong>上游异常时创建仿真任务</strong>　<code>POST /api/mine/tasks</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 1,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 1,
+    &quot;stage&quot;: &quot;装载&quot;,
+    &quot;channel&quot;: &quot;未知&quot;,
+    &quot;driverConfirmed&quot;: false,
+    &quot;checkId&quot;: null,
+    &quot;inputSource&quot;: null,
+    &quot;vision&quot;: null,
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;
+  }
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>装载结束，通道占用</strong>　<code>POST /api/mine/tasks/HAUL-01/progress</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;revision&quot;: 1,
+  &quot;stage&quot;: &quot;待确认&quot;,
+  &quot;channel&quot;: &quot;占用&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 2,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 2,
+    &quot;stage&quot;: &quot;待确认&quot;,
+    &quot;channel&quot;: &quot;占用&quot;,
+    &quot;driverConfirmed&quot;: false,
+    &quot;checkId&quot;: &quot;CHECK-01&quot;,
+    &quot;inputSource&quot;: &quot;test_fixture&quot;,
+    &quot;vision&quot;: null,
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.490+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>CHECK-01</strong>　<code>POST /api/mine/vision-events</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;checkId&quot;: &quot;CHECK-01&quot;,
+  &quot;sampleSeq&quot;: 3,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;result&quot;: &quot;WORN&quot;,
+  &quot;capturedAt&quot;: &quot;2026-01-01T08:01:04+08:00&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 3,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 2,
+    &quot;stage&quot;: &quot;待确认&quot;,
+    &quot;channel&quot;: &quot;占用&quot;,
+    &quot;driverConfirmed&quot;: false,
+    &quot;checkId&quot;: &quot;CHECK-01&quot;,
+    &quot;inputSource&quot;: &quot;test_fixture&quot;,
+    &quot;vision&quot;: {
+      &quot;runId&quot;: &quot;DEMO-01&quot;,
+      &quot;taskId&quot;: &quot;HAUL-01&quot;,
+      &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+      &quot;checkId&quot;: &quot;CHECK-01&quot;,
+      &quot;sampleSeq&quot;: 3,
+      &quot;source&quot;: &quot;test_fixture&quot;,
+      &quot;result&quot;: &quot;WORN&quot;,
+      &quot;capturedAt&quot;: &quot;2026-01-01T08:01:04+08:00&quot;
+    },
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.490+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 200</em><strong>重复帧</strong>　<code>POST /api/mine/vision-events</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;checkId&quot;: &quot;CHECK-01&quot;,
+  &quot;sampleSeq&quot;: 3,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;result&quot;: &quot;WORN&quot;,
+  &quot;capturedAt&quot;: &quot;2026-01-01T08:01:04+08:00&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: true,
+  &quot;seq&quot;: 3,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 2,
+    &quot;stage&quot;: &quot;待确认&quot;,
+    &quot;channel&quot;: &quot;占用&quot;,
+    &quot;driverConfirmed&quot;: false,
+    &quot;checkId&quot;: &quot;CHECK-01&quot;,
+    &quot;inputSource&quot;: &quot;test_fixture&quot;,
+    &quot;vision&quot;: {
+      &quot;runId&quot;: &quot;DEMO-01&quot;,
+      &quot;taskId&quot;: &quot;HAUL-01&quot;,
+      &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+      &quot;checkId&quot;: &quot;CHECK-01&quot;,
+      &quot;sampleSeq&quot;: 3,
+      &quot;source&quot;: &quot;test_fixture&quot;,
+      &quot;result&quot;: &quot;WORN&quot;,
+      &quot;capturedAt&quot;: &quot;2026-01-01T08:01:04+08:00&quot;
+    },
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.490+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="fail">HTTP 409</em><strong>戴帽仍占道</strong>　<code>POST /api/mine/tasks/HAUL-01/departure</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;revision&quot;: 2,
+  &quot;driverConfirmed&quot;: true
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: false,
+  &quot;error&quot;: &quot;blocked_channel&quot;,
+  &quot;message&quot;: &quot;通道占用或未知，不能在仿真场景中发车。&quot;
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>开启检查 2</strong>　<code>POST /api/mine/tasks/HAUL-01/checks</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;revision&quot;: 2,
+  &quot;source&quot;: &quot;test_fixture&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 4,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 3,
+    &quot;stage&quot;: &quot;待确认&quot;,
+    &quot;channel&quot;: &quot;占用&quot;,
+    &quot;driverConfirmed&quot;: false,
+    &quot;checkId&quot;: &quot;CHECK-02&quot;,
+    &quot;inputSource&quot;: &quot;test_fixture&quot;,
+    &quot;vision&quot;: null,
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.496+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="fail">HTTP 409</em><strong>拒绝上一轮</strong>　<code>POST /api/mine/vision-events</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;checkId&quot;: &quot;CHECK-02&quot;,
+  &quot;sampleSeq&quot;: 3,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;result&quot;: &quot;SUSPECTED_NO_HELMET&quot;,
+  &quot;capturedAt&quot;: &quot;2026-01-01T08:01:08+08:00&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: false,
+  &quot;error&quot;: &quot;old_check&quot;,
+  &quot;message&quot;: &quot;检查轮次已失效。&quot;
+}</pre></div></div></details><details ><summary><em class="fail">HTTP 400</em><strong>拒绝错车</strong>　<code>POST /api/mine/vision-events</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;vehicleId&quot;: &quot;OTHER&quot;,
+  &quot;checkId&quot;: &quot;CHECK-03&quot;,
+  &quot;sampleSeq&quot;: 3,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;result&quot;: &quot;UNKNOWN&quot;,
+  &quot;capturedAt&quot;: &quot;2026-01-01T08:01:12+08:00&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: false,
+  &quot;error&quot;: &quot;wrong_vehicle&quot;,
+  &quot;message&quot;: &quot;车号与本服务不符。&quot;
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>通道清空，等待确认</strong>　<code>POST /api/mine/tasks/HAUL-01/progress</code></summary>
+<div class="resp"><div>客户端 dashboard 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;revision&quot;: 4,
+  &quot;stage&quot;: &quot;待确认&quot;,
+  &quot;channel&quot;: &quot;清空&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 8,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 5,
+    &quot;stage&quot;: &quot;待确认&quot;,
+    &quot;channel&quot;: &quot;清空&quot;,
+    &quot;driverConfirmed&quot;: false,
+    &quot;checkId&quot;: &quot;CHECK-03&quot;,
+    &quot;inputSource&quot;: &quot;test_fixture&quot;,
+    &quot;vision&quot;: {
+      &quot;runId&quot;: &quot;DEMO-01&quot;,
+      &quot;taskId&quot;: &quot;HAUL-01&quot;,
+      &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+      &quot;checkId&quot;: &quot;CHECK-03&quot;,
+      &quot;sampleSeq&quot;: 3,
+      &quot;source&quot;: &quot;test_fixture&quot;,
+      &quot;result&quot;: &quot;UNKNOWN&quot;,
+      &quot;capturedAt&quot;: &quot;2026-01-01T08:01:12+08:00&quot;
+    },
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.499+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>司机确认仿真发车</strong>　<code>POST /api/mine/tasks/HAUL-01/departure</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;revision&quot;: 5,
+  &quot;driverConfirmed&quot;: true
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 9,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 6,
+    &quot;stage&quot;: &quot;运输&quot;,
+    &quot;channel&quot;: &quot;清空&quot;,
+    &quot;driverConfirmed&quot;: true,
+    &quot;checkId&quot;: null,
+    &quot;inputSource&quot;: null,
+    &quot;vision&quot;: null,
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.499+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>风险 PED-01 active</strong>　<code>POST /api/mine/hazard-events</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;eventId&quot;: &quot;PED-01&quot;,
+  &quot;capturedAt&quot;: &quot;2026-01-01T08:02:00+08:00&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;type&quot;: &quot;行人横穿&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;estimatedDistanceM&quot;: 5.2,
+  &quot;riskLevel&quot;: &quot;warning&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 10,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 6,
+    &quot;stage&quot;: &quot;运输&quot;,
+    &quot;channel&quot;: &quot;清空&quot;,
+    &quot;driverConfirmed&quot;: true,
+    &quot;checkId&quot;: null,
+    &quot;inputSource&quot;: null,
+    &quot;vision&quot;: null,
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.499+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details><details ><summary><em class="ok">HTTP 201</em><strong>风险 PED-01 cleared</strong>　<code>POST /api/mine/hazard-events</code></summary>
+<div class="resp"><div>客户端 android 的请求<pre>{
+  &quot;runId&quot;: &quot;DEMO-01&quot;,
+  &quot;taskId&quot;: &quot;HAUL-01&quot;,
+  &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+  &quot;eventId&quot;: &quot;PED-01&quot;,
+  &quot;capturedAt&quot;: &quot;2026-01-01T08:02:05+08:00&quot;,
+  &quot;source&quot;: &quot;test_fixture&quot;,
+  &quot;type&quot;: &quot;行人横穿&quot;,
+  &quot;status&quot;: &quot;cleared&quot;,
+  &quot;estimatedDistanceM&quot;: null,
+  &quot;riskLevel&quot;: &quot;none&quot;
+}</pre></div><div>后台响应<pre>{
+  &quot;accepted&quot;: true,
+  &quot;replayed&quot;: false,
+  &quot;seq&quot;: 11,
+  &quot;simulationOnly&quot;: true,
+  &quot;task&quot;: {
+    &quot;runId&quot;: &quot;DEMO-01&quot;,
+    &quot;taskId&quot;: &quot;HAUL-01&quot;,
+    &quot;vehicleId&quot;: &quot;TRUCK-01&quot;,
+    &quot;revision&quot;: 6,
+    &quot;stage&quot;: &quot;运输&quot;,
+    &quot;channel&quot;: &quot;清空&quot;,
+    &quot;driverConfirmed&quot;: true,
+    &quot;checkId&quot;: null,
+    &quot;inputSource&quot;: null,
+    &quot;vision&quot;: null,
+    &quot;loadZone&quot;: &quot;采场&quot;,
+    &quot;unloadZone&quot;: &quot;破碎站&quot;,
+    &quot;openedAt&quot;: &quot;2026-12-24T19:04:24.499+08:00&quot;,
+    &quot;checkSeconds&quot;: 45
+  }
+}</pre></div></div></details></section><footer>独立查阅时可直接打开此页。本页仅使用模拟数据。可通过后台 examples/replay_team.py 在本机复测。</footer></main></body></html>

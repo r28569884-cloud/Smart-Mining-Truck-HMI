@@ -1,0 +1,186 @@
+{
+  "version": "2.0",
+  "source": "test_fixture",
+  "description": "三组首交四例，取自两个本机客户端的独立 HTTP 复测。云端受理和设备应答均为模拟。响应时间为本机时间。",
+  "baseUrl": "http://127.0.0.1:5080",
+  "cases": [
+    {
+      "no": 1,
+      "case": "在线",
+      "client": "android",
+      "method": "GET",
+      "path": "/api/hmi/latest",
+      "request": null,
+      "http": 200,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "online": true,
+        "sampleTime": "2026-12-24T19:04:20.186+08:00",
+        "stale": false,
+        "cached": false,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        },
+        "units": {
+          "Temp": "℃",
+          "Humi": "%RH",
+          "Lumi": "Nits",
+          "carSpd": "km/h",
+          "btrNum": "%",
+          "egnSt": "ON/OFF",
+          "lampSt": "ON/OFF"
+        },
+        "state": "fresh",
+        "serverTime": "2026-12-24T19:04:20.243+08:00",
+        "ttlSeconds": 60,
+        "verifySeconds": 2.5,
+        "lastCommand": null,
+        "error": null
+      },
+      "receivedAt": "2026-12-24T19:04:20.247+08:00"
+    },
+    {
+      "no": 4,
+      "case": "离线有缓存",
+      "client": "dashboard",
+      "method": "GET",
+      "path": "/api/hmi/latest",
+      "request": null,
+      "http": 200,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "online": false,
+        "sampleTime": "2026-12-24T19:04:20.186+08:00",
+        "stale": true,
+        "cached": true,
+        "properties": {
+          "Temp": 21,
+          "Humi": 41,
+          "Lumi": 6,
+          "carSpd": 0,
+          "btrNum": 75,
+          "egnSt": "OFF",
+          "lampSt": "OFF"
+        },
+        "units": {
+          "Temp": "℃",
+          "Humi": "%RH",
+          "Lumi": "Nits",
+          "carSpd": "km/h",
+          "btrNum": "%",
+          "egnSt": "ON/OFF",
+          "lampSt": "ON/OFF"
+        },
+        "state": "offline",
+        "serverTime": "2026-12-24T19:04:20.283+08:00",
+        "ttlSeconds": 60,
+        "verifySeconds": 2.5,
+        "lastCommand": null,
+        "error": null
+      },
+      "receivedAt": "2026-12-24T19:04:20.284+08:00"
+    },
+    {
+      "no": 6,
+      "case": "LIGHT-01",
+      "client": "android",
+      "method": "POST",
+      "path": "/api/hmi/command",
+      "request": {
+        "vehicleId": "TRUCK-01",
+        "requestId": "LIGHT-01",
+        "client": "android",
+        "command": {
+          "service_id": "SmartCockpit",
+          "command_name": "Light",
+          "paras": {
+            "Light": "ON"
+          }
+        }
+      },
+      "http": 200,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "requestId": "LIGHT-01",
+        "client": "android",
+        "target": "ON",
+        "requestedAt": "2026-12-24T19:04:20.303+08:00",
+        "sentAt": "2026-12-24T19:04:20.313+08:00",
+        "previousSampleTime": "2026-12-24T19:04:20.300+08:00",
+        "cloudAccepted": true,
+        "acceptedObservedAt": "2026-12-24T19:04:20.320+08:00",
+        "deviceAckObservedAt": "2026-12-24T19:04:20.320+08:00",
+        "deviceResultCode": 0,
+        "boardExecutedAt": null,
+        "lastReportTime": "2026-12-24T19:04:21.053+08:00",
+        "observedLamp": "ON",
+        "confirmedSampleTime": "2026-12-24T19:04:21.053+08:00",
+        "finishedAt": "2026-12-24T19:04:21.058+08:00",
+        "status": "confirmed",
+        "error": null,
+        "message": null,
+        "httpStatus": 200,
+        "replayed": false
+      },
+      "receivedAt": "2026-12-24T19:04:21.076+08:00"
+    },
+    {
+      "no": 9,
+      "case": "LIGHT-03",
+      "client": "android",
+      "method": "POST",
+      "path": "/api/hmi/command",
+      "request": {
+        "vehicleId": "TRUCK-01",
+        "requestId": "LIGHT-03",
+        "client": "android",
+        "command": {
+          "service_id": "SmartCockpit",
+          "command_name": "Light",
+          "paras": {
+            "Light": "ON"
+          }
+        }
+      },
+      "http": 504,
+      "response": {
+        "deviceId": "DEMO-DEVICE-01",
+        "vehicleId": "TRUCK-01",
+        "source": "test_fixture",
+        "requestId": "LIGHT-03",
+        "client": "android",
+        "target": "ON",
+        "requestedAt": "2026-12-24T19:04:21.147+08:00",
+        "sentAt": "2026-12-24T19:04:21.157+08:00",
+        "previousSampleTime": "2026-12-24T19:04:21.131+08:00",
+        "cloudAccepted": true,
+        "acceptedObservedAt": "2026-12-24T19:04:21.162+08:00",
+        "deviceAckObservedAt": "2026-12-24T19:04:21.162+08:00",
+        "deviceResultCode": 0,
+        "boardExecutedAt": null,
+        "lastReportTime": "2026-12-24T19:04:21.131+08:00",
+        "observedLamp": "ON",
+        "confirmedSampleTime": null,
+        "finishedAt": "2026-12-24T19:04:23.673+08:00",
+        "status": "timeout",
+        "error": "readback_timeout",
+        "message": "尚未读到更新且一致的灯光状态，请先刷新车况。",
+        "httpStatus": 504,
+        "replayed": false
+      },
+      "receivedAt": "2026-12-24T19:04:23.681+08:00"
+    }
+  ]
+}

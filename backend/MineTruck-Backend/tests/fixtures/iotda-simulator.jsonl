@@ -1,0 +1,4 @@
+{"source": "python_simulator", "node": "DEMO-DEVICE-01", "event": "shadow_verified", "time": "2001-01-01T08:00:01.100+08:00", "event_time": "20010101T000001Z", "Temp": 18, "Humi": 52, "lampSt": "OFF", "trigger": "sample_1"}
+{"source": "python_simulator", "node": "DEMO-DEVICE-01", "event": "shadow_verified", "time": "2001-01-01T08:00:02.100+08:00", "event_time": "20010101T000002Z", "Temp": 19, "Humi": 51, "lampSt": "OFF", "trigger": "sample_2"}
+{"source": "python_simulator", "node": "DEMO-DEVICE-01", "event": "shadow_verified", "time": "2001-01-01T08:00:04.100+08:00", "event_time": "20010101T000004Z", "Temp": 20, "Humi": 50, "lampSt": "ON", "trigger": "command"}
+{"source": "python_simulator", "node": "DEMO-DEVICE-01", "event": "shadow_verified", "time": "2001-01-01T08:00:07.100+08:00", "event_time": "20010101T000007Z", "Temp": 20, "Humi": 49, "lampSt": "OFF", "trigger": "command"}

@@ -1,0 +1,66 @@
+{
+  "source": "synthetic_fixture",
+  "samples": [
+    {
+      "sample_time": "2001-01-01T08:00:01.000+08:00",
+      "device_checked": "2001-01-01T08:00:01.100+08:00",
+      "Temp": 18,
+      "Humi": 52,
+      "lampSt": "OFF",
+      "trigger": "sample_1"
+    },
+    {
+      "sample_time": "2001-01-01T08:00:02.000+08:00",
+      "device_checked": "2001-01-01T08:00:02.100+08:00",
+      "Temp": 19,
+      "Humi": 51,
+      "lampSt": "OFF",
+      "trigger": "sample_2"
+    },
+    {
+      "sample_time": "2001-01-01T08:00:04.000+08:00",
+      "device_checked": "2001-01-01T08:00:04.100+08:00",
+      "Temp": 20,
+      "Humi": 50,
+      "lampSt": "ON",
+      "trigger": "command"
+    },
+    {
+      "sample_time": "2001-01-01T08:00:07.000+08:00",
+      "device_checked": "2001-01-01T08:00:07.100+08:00",
+      "Temp": 20,
+      "Humi": 49,
+      "lampSt": "OFF",
+      "trigger": "command"
+    }
+  ],
+  "commands": [
+    {
+      "request_id": "DEMO-LIGHT-ON",
+      "sample_time": "2001-01-01T08:00:04.000+08:00",
+      "status": "confirmed",
+      "Light": "ON",
+      "requested_at": "2001-01-01T08:00:03.000+08:00",
+      "finished_at": "2001-01-01T08:00:04.200+08:00",
+      "elapsed_ms": 1200,
+      "http_status": 200,
+      "result_code": 0
+    },
+    {
+      "request_id": "DEMO-LIGHT-OFF",
+      "sample_time": "2001-01-01T08:00:07.000+08:00",
+      "status": "confirmed",
+      "Light": "OFF",
+      "requested_at": "2001-01-01T08:00:06.000+08:00",
+      "finished_at": "2001-01-01T08:00:07.500+08:00",
+      "elapsed_ms": 1500,
+      "http_status": 200,
+      "result_code": 0
+    }
+  ],
+  "final_status": {
+    "action": "status",
+    "state": "offline",
+    "properties": null
+  }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>矿区运石车 · 联调台</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/truck.svg">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#ffc45f"/><path d="M5 26 15 10l5 8 4-6 10 14h-6l-4-6-4 6-5-8-5 8Z" fill="#142330"/></svg>矿区运石车<span>联调台</span></div>
+  <div class="tools"><a id="teamLink" href="/team" hidden>三组联调</a><span id="source">连接中</span><button class="ghost" id="help">接口说明 ↗</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="notice" role="alert" hidden></div>
+ <section class="layout">
+  <article class="vehicle" id="vehicle">
+   <div class="flex"><div class="eyebrow">车辆状态</div><div class="badge" id="connection">读取中</div></div>
+   <h1 id="name">—</h1>
+   <div class="metrics">
+    <div><span>温度</span><b id="temp">—</b><small>℃</small></div>
+    <div><span>相对湿度</span><b id="humi">—</b><small>%</small></div>
+   </div>
+   <div class="lights"><span id="lamp">车灯状态未知</span>
+    <button id="toggle" class="yellow" disabled>等待车况</button>
+   </div>
+   <div class="truck" aria-hidden="true"></div>
+   <div class="stamp" id="stamp">正在读取采样时间</div>
+  </article>
+  <article class="box settings">
+   <div class="flex"><h2 id="settingsTitle">模拟车况</h2><button class="link" id="refresh">↻ 刷新</button></div>
+   <div id="mockBox" hidden>
+    <div class="label">作业阶段</div>
+    <div class="stages" id="stages"></div>
+    <div class="config">
+     <label for="fault">回读测试</label>
+     <select id="fault">
+      <option value="normal">正常回读</option><option value="timeout">模拟回读超时</option>
+      <option value="reject">模拟设备拒绝</option><option value="refuse">模拟云端拒绝</option><option value="stale">模拟数据过期</option>
+     </select>
+    </div>
+    <div class="config"><span>设备连接</span><button role="switch" id="connect" aria-checked="false">模拟离线</button></div>
+   </div>
+   <div id="cloudBox" hidden>
+    <p>华北-北京四 · SmartCockpit</p>
+    <p>车况来自华为云设备影子。灯控会向已连接的设备发送命令。请先确认设备处于安全的静止测试环境。</p>
+    <p>安全预警单独存储在本机后台。</p>
+   </div>
+   <p id="message" role="status">正在连接后台…</p>
+  </article>
+  <article class="box alerts">
+   <div class="flex"><h2>安全预警 <em id="count">0</em></h2><span class="label" id="sync">等待同步</span></div>
+   <div id="active"></div>
+   <form id="alertForm" hidden>
+    <div class="label">模拟触发</div>
+    <div class="entry">
+     <select id="kind" aria-label="预警类型"></select>
+     <label class="measure"><input type="number" id="distance" aria-label="估算距离（米）" min="0" max="100000" step="0.1" value="5.2" placeholder="选填"><span>米</span></label>
+     <button class="primary" type="submit">触发预警</button>
+    </div>
+   </form>
+  </article>
+  <article class="box records">
+   <div class="flex"><h2>联调记录</h2><div class="tabs"><button id="tabEvent" aria-pressed="true">预警</button><button id="tabLight" aria-pressed="false">灯控</button></div></div>
+   <div id="history"></div>
+  </article>
+ </section>
+ <footer><span id="footer">Flask · API v1</span><a id="report" href="/report" hidden>查看离线回读示例 ↗</a><span id="updated"></span></footer>
+</main>
+<dialog id="docs">
+ <div class="flex"><h2>车机与大屏接口</h2><button class="ghost close">关闭</button></div>
+ <p>当前服务地址 <code id="base"></code></p>
+ <p>联调页和两个客户端共用同一车号。写入请求请使用 JSON。点击下方只读接口可查看实时响应。</p>
+ <div id="examples"></div><pre id="json" hidden></pre>
+ <p>详情见项目内的《接口与启动说明》。手机上的 127.0.0.1 指向手机本身，跨设备时需单独启动局域网服务。</p>
+</dialog>
+<dialog id="auth">
+ <h2>联调台登录</h2>
+ <form id="login"><p>输入本组后台令牌。请勿填写华为云密钥或设备密钥。</p>
+ <input type="password" autocomplete="off" id="password" placeholder="MINE_API_TOKEN" aria-label="后台令牌" required>
+ <button class="primary">连接</button><p id="authError"></p></form>
+</dialog>
+</body>
+</html>
