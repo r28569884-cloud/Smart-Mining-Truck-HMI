@@ -1,0 +1,11 @@
+模型,ONNX文件,classId,标签名,中文含义,训练来源映射,test集P,test集R,test集mAP50,test集mAP50-95
+helmet11,helmet11.onnx,0,helmet,安全帽,工人头盔数据集 helmet,0.9255,0.8531,0.917,0.5794
+helmet11,helmet11.onnx,1,head,裸头/未戴,工人头盔数据集 head,0.9175,0.841,0.9047,0.5661
+helmet11,helmet11.onnx,2,person,人员,工人头盔数据集 person,1.0,0.0,0.0247,0.0125
+road_user11,road_user11.onnx,0,pedestrian,行人,马路 Person/person + ADAS pedestrian,0.6298,0.2658,0.3429,0.1701
+road_user11,road_user11.onnx,1,bicycle,自行车,马路 bicycle,0.7603,0.6556,0.7062,0.4716
+road_user11,road_user11.onnx,2,motorcycle,摩托车,马路 motorcycle/scooter + 汽车 motorbike,0.8443,0.789,0.8683,0.5824
+road_user11,road_user11.onnx,3,vehicle,车辆,马路 car/Bus/truck + 汽车 car/bus/truck/van/threewheel + ADAS vehicle,0.8177,0.7918,0.841,0.6732
+road_user11,road_user11.onnx,4,animal,动物,马路 sheep + ADAS animal,1.0,0.0,0.0234,0.0079
+road_hazard11,road_hazard11.onnx,0,roadblock,路障（实际样本全部为交通锥 traffic_cone）,马路 traffic_cone；无落石样本,0.8682,0.79,0.8436,0.5782
+road_hazard11,road_hazard11.onnx,1,pothole,坑洞,马路 pothole + ADAS pothole,0.637,0.3463,0.4284,0.1847

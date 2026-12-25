@@ -1,0 +1,10 @@
+# 由 split_dataset.py 生成（seed=42, ratios=[0.7, 0.15, 0.15], schema=helmet）
+path: <work>/helmet_split
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: helmet
+  1: head
+  2: person

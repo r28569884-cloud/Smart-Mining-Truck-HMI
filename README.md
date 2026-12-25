@@ -4,19 +4,21 @@
 
 [第二组技术文档](docs/) · [接口说明](docs/member2/interface.md) · [模拟样例](examples/) · [上传指南](CONTRIBUTING.md) · [下载本组仓库 ZIP](https://github.com/r28569884-cloud/Smart-Mining-Truck-HMI/archive/refs/heads/main.zip)
 
+**成员 1 接入车外识别**　打开 [v3.0 安卓接入页](models/exterior/android/) 下载三个 ONNX，核对类别编号、输入输出及预警规则。模型已完成电脑端验证，安卓真机联调待完成。
+
 ## 成员分工与交付
 
 | 负责人 | 工作目录 | 仓库现有内容 | 后续补充 |
 | --- | --- | --- | --- |
 | 成员 1 · 安卓车机 | [Android](android/) | 车机交付说明 | 首页设计、工程、APK、接口和模型集成实测 |
 | 成员 2 · 华为云与后台 | [后台工程](backend/) | v2.0 后台、IoTDA 模拟器、配置模板及离线测试 | 实车回读、换机验证及问题复测 |
-| 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型说明](models/exterior/) | v2.0 规则引擎、训练及导出脚本、模型对照与事件样例 | 真实数据训练评估、两点测距和四类预警实测 |
+| 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型下载与接入](models/exterior/android/) | v3.0 三个 YOLO11n 模型、训练评估、预警参考代码与事件样例 | 新类别预警适配、安卓联调、两点测距和四类预警实测 |
 | 成员 4 · 车内安全预警 | [训练与评估](training/interior/) · [模型说明](models/interior/) | 疲劳与遗留物品交付说明 | 训练评估、模型导出、正常与异常片段对照 |
 
 ## 本组自测
 
 1. **车况与灯控**　下载后解压，打开 [离线案例](examples/member2/cases.html)，先核对在线、离线缓存、开灯确认和超时。按[后台启动说明](backend/)运行本机模拟，无需云账号或实车。
-2. **车外预警**　按[车外识别说明](training/exterior/)复测规则，使用[事件样例](training/exterior/examples/)核对安全帽、行人、落石和前车风险。合成试训只能说明流程跑通。
+2. **车外预警**　按[车外识别说明](training/exterior/)复测规则，使用[事件样例](training/exterior/examples/)核对安全帽、行人、落石和前车风险。落石样例仅供接口回放，当前路障模型的训练样本是交通锥。
 3. **安卓集成**　用[接口样例](examples/)核对数据刷新、异常显示、风险触发和解除。接入实际模型后，分别保留车内外测试记录。
 
 在各自目录的 README 中写明版本、复现步骤、验证结果和待办。组长汇总[联调记录](docs/)。本地模拟、安卓真机和实车结果分开记录。

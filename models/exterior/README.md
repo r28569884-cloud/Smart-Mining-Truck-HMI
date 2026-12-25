@@ -1,5 +1,7 @@
 # 成员 3 · 车外模型
 
+**安卓端从这里开始**　[下载三个 v3.0 ONNX、查看类别和阈值、核对预警规则](android/)。接入时请保留旧版模型用于对照。
+
 本目录放置车外目标检测与安全帽检测 ONNX。共 5 个文件：
 - **课程交接包已有模型（2 个）**：`adas9.onnx`、`helmet3.onnx`，与 `CarInfo-Offline-1.1.apk` 的 `assets/` 同名文件哈希一致，**不是成员 3 训练的**；
 - **成员 3 用四包真实数据自训模型（3 个，v3.0，2026-12-25）**：`helmet11.onnx`、`road_user11.onnx`、`road_hazard11.onnx`，训练/评估记录在 [../../training/exterior/](../../training/exterior/)。原生 `best.pt` 按仓库要求保留在本机，未上传。

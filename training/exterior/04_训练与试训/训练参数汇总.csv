@@ -1,0 +1,4 @@
+模型,预训练权重,data.yaml,epochs,patience,batch,imgsz,device,workers,optimizer,lr0,lrf,cos_lr,close_mosaic,seed,deterministic,amp,pretrained
+helmet11,yolo11n.pt,data_yaml/helmet_split_data.yaml,25,12,32,320,0,4,auto,0.01,0.01,True,10,0,True,True,True
+road_user11,yolo11n.pt,data_yaml/road_user_split_data.yaml,18,8,32,320,0,4,auto,0.01,0.01,True,10,0,True,True,True
+road_hazard11,yolo11n.pt,data_yaml/road_hazard_split_data.yaml,20,8,32,320,0,0,auto,0.01,0.01,True,10,0,True,True,True

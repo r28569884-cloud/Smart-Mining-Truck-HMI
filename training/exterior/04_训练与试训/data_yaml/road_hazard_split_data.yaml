@@ -1,0 +1,9 @@
+# 由 split_dataset.py 生成（seed=42, ratios=[0.7, 0.15, 0.15], schema=road_hazard）
+path: <work>/road_hazard_split
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: roadblock
+  1: pothole

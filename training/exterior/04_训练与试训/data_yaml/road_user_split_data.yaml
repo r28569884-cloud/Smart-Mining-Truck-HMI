@@ -1,0 +1,12 @@
+# 由 split_dataset.py 生成（seed=42, ratios=[0.7, 0.15, 0.15], schema=road_user）
+path: <work>/road_user_split
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: pedestrian
+  1: bicycle
+  2: motorcycle
+  3: vehicle
+  4: animal
