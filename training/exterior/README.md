@@ -1,5 +1,7 @@
 # 成员 3 · 车外识别与测距（训练与评估）
 
+**v3.1 接入更新**　原模型权重保持 v3.0。新增 [AdasMonitorV30](code/carout/monitor.py)、[安卓预警模块](../../models/exterior/android/java/) 和 [合成回放测试](../../models/exterior/android/samples/)。使用 `events_by_model(users, hazards, width, height, ts_ms)` 获取去重后的道路事件，空列表表示未检出，`None` 表示本次没有运行该模型。旧版逐帧 `update` 接口保留作对照，不用于重复播报。安全帽连续采样调用 `HelmetCycle`。下方为成员 3 原始训练交付记录。
+
 [安卓模型下载与接入](../../models/exterior/android/) · [类别编号和逐类指标](../../models/exterior/android/classes.csv) · [训练参数汇总](04_训练与试训/训练参数汇总.csv) · [训练数据配置](04_训练与试训/data_yaml/) · [依赖版本记录](01_环境验证/requirements_torch_env_soft.txt) · [已知问题和复测分工](06_文档/车外模型联调清单.md)
 
 训练参数汇总中的 `data.yaml` 列指向对应的配置模板。复现时请将模板里的 `<work>` 改为自己的数据工作目录，按实际位置指定预训练权重。依赖列表记录了训练机的软件包版本，安卓接入只需要模型与调用说明。

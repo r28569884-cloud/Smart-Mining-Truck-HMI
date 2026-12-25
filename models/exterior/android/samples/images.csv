@@ -1,0 +1,14 @@
+image,road_user11,road_hazard11,helmet11
+01-pedestrian.png,pedestrian 0.727,roadblock 0.847,helmet 0.848
+02-bicycle.png,bicycle 0.931,,
+03-motorcycle.png,motorcycle 0.948,,helmet 0.470 | helmet 0.400 | helmet 0.300
+04-vehicle.png,vehicle 0.934,,
+05-roadblock.png,,roadblock 0.924,
+06-pothole.png,,pothole 0.373 | pothole 0.333,
+07-helmet.png,pedestrian 0.328 | pedestrian 0.320,roadblock 0.866,helmet 0.872
+08-head.png,pedestrian 0.473 | pedestrian 0.358,roadblock 0.845,
+09-empty.png,,,
+10-worker.png,motorcycle 0.507,,head 0.774
+11-worker.png,pedestrian 0.855,,head 0.722
+12-motorcycle-far.png,motorcycle 0.919,,helmet 0.306
+13-animal.png,pedestrian 0.424,,

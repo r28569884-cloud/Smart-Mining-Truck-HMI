@@ -3,7 +3,8 @@
 - AdasMonitorV11：按 CarInfo-Offline-1.1.apk 中 classes2.dex 的
   Lcom/chongqing/carinfo/dms/AdasMonitor; 字节码逐条移植（当前版本行为）。
   包含两处已知缺陷（见 README 与回归报告），仅用于复现旧版测试结果，不要用于新功能。
-- AdasMonitorV20：修复两处已知缺陷的版本，供三组联调与后续 H5/HMI 共用。
+- AdasMonitorV20：修复两处已知缺陷，用旧九类模型做对照。
+- AdasMonitorV30：配套 road_user11 / road_hazard11 的逐帧告警和事件状态。
 
 常量来源（2026-12-25 反编译核对，均为 APK 内联字面量）：
   F_RATIO=0.8, H_PERSON=1.65, H_ANIMAL=0.6, H_VEHICLE=1.5
@@ -17,6 +18,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 from .types import Alarm, Detection, f32
 
@@ -26,6 +28,20 @@ ADAS_NAMES = [
 ]
 ADAS_CN = ["行人", "坑洞", "车辆", "动物", "减速带", "左弯道", "右弯道", "桥梁", "店招"]
 ADAS_RISK = [3, 2, 2, 3, 1, 1, 1, 1, 0]
+# 先用实际模型的类别表解码。两个模型的同一编号可表示不同目标。
+# 顺序同时定义一次采样内多类事件的返回顺序。
+ROAD_USERS = {
+    "pedestrian": ("行人", 3),
+    "bicycle": ("自行车", 2),
+    "motorcycle": ("摩托车", 2),
+    "vehicle": ("车辆", 2),
+    "animal": ("动物", 3),
+}
+ROAD_HAZARDS = {
+    "roadblock": ("交通锥", 2),
+    "pothole": ("坑洞", 2),
+}
+ROAD_V3 = {**ROAD_USERS, **ROAD_HAZARDS}
 HELMET_NAMES = ["helmet", "head", "person"]
 HEIGHTS = {"pedestrian": 1.65, "animal": 0.6, "vehicle": 1.5}
 
@@ -50,6 +66,8 @@ VOICE_OF_LABEL = {
 
 
 def _cn_of(label: str) -> str:
+    if label in ROAD_V3:
+        return ROAD_V3[label][0]
     return ADAS_CN[ADAS_NAMES.index(label)] if label in ADAS_NAMES else label
 
 
@@ -102,7 +120,7 @@ class AdasMonitorV11:
         f = f32(f32(img_w) * f32(F_RATIO))
         return f32(f32(hr * f) / det.h())
 
-    def nearest_person_or_animal(self, dets, img_w: int):
+    def nearest_person_or_animal(self, dets, img_w: int, img_h: int | None = None):
         """V11 原版：未按标签过滤（缺陷 #1 根因）。"""
         best = None
         best_d = f32(3.4028234663852886e38)
@@ -220,7 +238,7 @@ class AdasMonitorV11:
                     msg = cn + " · 前方提示"
                 alarms.append(Alarm("车外风险", msg, level, voice))
             if range_on:
-                p = self.nearest_person_or_animal(adas_dets, img_w)
+                p = self.nearest_person_or_animal(adas_dets, img_w, img_h)
                 if p is not None:
                     d = self.range_by_height(p, img_w)
                     if d > 0:
@@ -284,7 +302,7 @@ class AdasMonitorV20(AdasMonitorV11):
         self._last_h = None
         self._last_t = None
 
-    def nearest_person_or_animal(self, dets, img_w: int):
+    def nearest_person_or_animal(self, dets, img_w: int, img_h: int | None = None):
         only = [d for d in dets if d.label in ("pedestrian", "animal")]
         return super().nearest_person_or_animal(only, img_w)
 
@@ -337,3 +355,142 @@ class AdasMonitorV20(AdasMonitorV11):
                                   risk_on, range_on, helmet_on, False, ts_ms)
         return super().update(adas_dets, helmet_dets, img_w, img_h,
                               risk_on, range_on, helmet_on, ttc_on, ts_ms)
+
+
+@dataclass
+class _Track:
+    hits: int = 0
+    misses: int = 0
+    peak: int = 0
+    event_id: str = ""
+    last_ms: int = -1
+
+
+class AdasMonitorV30(AdasMonitorV20):
+    """电脑端与安卓对照用。每路相机使用一个实例，切换任务或镜头时 reset。
+
+    update 沿用逐帧提示接口，events 独立处理车外风险的去重、升级和解除。
+    单帧未检出或标签不受支持均不能推断车辆可以通行。
+    安全帽的连续帧确认由 carout.helmet 单独处理。
+    """
+
+    VERSION = "carout-3.0"
+    CONF_MIN = 0.30
+    HIT_FRAMES = 2
+    MISS_FRAMES = 3
+    GAP_MS = 1000
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._tracks = {label: _Track() for label in ROAD_V3}
+
+    def reset(self) -> None:
+        super().reset()
+        self._tracks = {label: _Track() for label in ROAD_V3}
+
+    @classmethod
+    def _valid_box(cls, det: Detection, img_h: int, img_w: int | None = None) -> bool:
+        if det is None or not cls.CONF_MIN <= det.confidence <= 1.0:
+            return False
+        if not all(math.isfinite(x) and abs(x) <= 3.4028234663852886e38
+                   for x in (det.x1, det.y1, det.x2, det.y2)):
+            return False
+        visible_h = min(img_h, det.y2) - max(0, det.y1)
+        if visible_h <= 0 or det.x2 <= max(0, det.x1):
+            return False
+        if img_w is None:
+            return True
+        visible_w = min(img_w, det.x2) - max(0, det.x1)
+        # 纯色帧出现过几乎覆盖全图的摩托车假框。只排除此类极端框。
+        return visible_w > 0 and not (
+            det.label == "motorcycle" and visible_w >= 0.98 * img_w and visible_h >= 0.98 * img_h
+        )
+
+    def risk_of(self, det: Detection, img_h: int, img_w: int | None = None) -> int:
+        if not self._valid_box(det, img_h, img_w) or det.label not in ROAD_V3:
+            return 0
+        base = ROAD_V3[det.label][1]
+        return min(3, base + int(f32(det.y2) > f32(2.0 * img_h / 3.0)))
+
+    @classmethod
+    def distinct_hazards(cls, users, hazards, img_w, img_h):
+        """同帧行人与交通锥框几乎重合时保留行人，避免红衣行人触发双重提示。"""
+        if users is None or hazards is None:
+            return hazards
+        people = [d for d in users if cls._valid_box(d, img_h, img_w) and d.label == "pedestrian"]
+        return [d for d in hazards if cls._valid_box(d, img_h, img_w) and not (
+            d.label == "roadblock" and any(iou(p, d) >= 0.80 for p in people))]
+
+    def nearest_person_or_animal(self, dets, img_w: int, img_h: int | None = None):
+        # 上下贴边时框高不可靠，保留风险提示、跳过高度估距。
+        if img_h is not None:
+            dets = [d for d in dets if 0 < d.y1 and d.y2 < img_h]
+        return super().nearest_person_or_animal(dets, img_w)
+
+    def update(self, adas_dets, helmet_dets, img_w: int, img_h: int,
+               risk_on: bool, range_on: bool, helmet_on: bool, ttc_on: bool,
+               ts_ms: int):
+        def filtered(dets):
+            if dets is None:
+                return None
+            return [d for d in dets if self._valid_box(d, img_h, img_w)]
+
+        road = filtered(adas_dets)
+        return super().update(self.distinct_hazards(road, road, img_w, img_h), filtered(helmet_dets), img_w, img_h,
+                              risk_on, range_on, helmet_on, ttc_on, ts_ms)
+
+    def events(self, dets, img_w: int, img_h: int, ts_ms: int) -> list[dict]:
+        """每个采样时刻合并道路和路障框调用一次。传 None 表示未推理，[] 表示空帧。
+
+        事件 ID 在本次回放内有效。返回的本地事件用于界面和规则对照，
+        对接后台时须另按任务协议补齐来源、车辆、时间等字段。
+        """
+        boxes = None if dets is None else list(dets)
+        boxes = self.distinct_hazards(boxes, boxes, img_w, img_h)
+        return self._changes(ROAD_V3, boxes, img_w, img_h, ts_ms)
+
+    def events_by_model(self, users, hazards, img_w: int, img_h: int, ts_ms: int) -> list[dict]:
+        """安卓双路接口。各模型独立计时，轮流推理时给跳过的模型传 None。"""
+        users = None if users is None else list(users)
+        hazards = self.distinct_hazards(users, hazards, img_w, img_h)
+        return (self._changes(ROAD_USERS, users, img_w, img_h, ts_ms) +
+                self._changes(ROAD_HAZARDS, hazards, img_w, img_h, ts_ms))
+
+    def _changes(self, labels, dets, img_w, img_h, ts_ms):
+        if dets is None or img_w <= 0 or img_h <= 0 or type(ts_ms) is not int or ts_ms < 0:
+            return []
+        levels = {}
+        for det in dets:
+            if det is not None and det.label in labels:
+                levels[det.label] = max(levels.get(det.label, 0), self.risk_of(det, img_h, img_w))
+
+        changes = []
+        for label in labels:
+            track = self._tracks[label]
+            if ts_ms <= track.last_ms:
+                continue
+            if ts_ms - track.last_ms > self.GAP_MS:
+                track.hits = track.misses = 0
+            track.last_ms = ts_ms
+            level = levels.get(label, 0)
+            if level:
+                track.misses = 0
+                track.hits = min(self.HIT_FRAMES, track.hits + 1)
+                if track.peak == 0 and track.hits >= self.HIT_FRAMES:
+                    track.event_id = f"{label}-{ts_ms}"
+                    state = "active"
+                elif track.peak and level > track.peak:
+                    state = "escalated"
+                else:
+                    continue
+            else:
+                track.hits = 0
+                if not track.peak:
+                    continue
+                track.misses += 1
+                if track.misses < self.MISS_FRAMES:
+                    continue
+                state = "cleared"
+            track.peak = level
+            changes.append({"label": label, "state": state, "level": level, "eventId": track.event_id})
+        return changes

@@ -1,6 +1,10 @@
 # 成员 1 · 车外模型下载与安卓接入
 
-成员 3 的 v3.0 模型已在电脑端验证。**先用独立的测试配置加载新文件，保留旧版 `adas9.onnx` 和 `helmet3.onnx` 供对照。** 安卓真机、现场测距和后台事件联调仍待验证。
+**安卓交接包 v3.1** · 沿用成员 3 的 v3.0 模型，新增预警规则、安卓适配代码和回放素材。仅供离线课堂演示，不连接车辆控制。已完成电脑端模型推理、Java 规则回放和 RC1 接口编译。真机摄像头、音频、现场测距与后台均待联调。
+
+**第一步**　[下载整个仓库 ZIP](https://github.com/r28569884-cloud/Smart-Mining-Truck-HMI/archive/refs/heads/main.zip) 并解压。打开 `models/exterior/android/`，其中 [java](java/) 是要接入的五个类，[samples](samples/) 有 13 张合成图、48 秒回放视频及电脑端输出。
+
+**第二步**　使用下方的[复制脚本与接入示例](#接入车机)。本轮无需训练、云账号或实体小车。先测道路目标，再单独测试安全帽。
 
 ## 下载模型
 
@@ -21,12 +25,64 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\helmet11.onnx, .\road_user11.onnx,
     Format-List Path, Hash
 ```
 
-## 接入顺序
+## 接入车机
 
-1. **先测安全帽。** 在 `AdasController` 的测试配置中指定 `helmet11.onnx`，类别顺序与旧版相同。按[安全帽规则](../../../training/exterior/code/carout/helmet.py)核对连续三个独立采样帧，区分已佩戴、疑似未戴和无法判断。单个检测框不能直接作为放行依据。
-2. **再测道路目标和路障。** 每个模型使用自己的标签数组，按模型和类别编号取标签后再交给规则层。例如类别 1 在道路目标模型中是自行车，在路障模型中是坑洞。不要沿用旧版九类下标。若并行使用旧模型，需合并同一目标的重复提示。
-3. **补齐风险提示。** 现有 [monitor.py](../../../training/exterior/code/carout/monitor.py) 的 `risk_of` 对未列入旧表的标签返回 0。成员 1 和 3 需约定 `bicycle`、`motorcycle`、`roadblock` 的风险级别、显示名称、播报和解除条件，并同步到安卓端。显示检测框后还要核对触发、持续与解除。
-4. **用同一段素材复测。** 按[联调清单](../../../training/exterior/06_文档/车外模型联调清单.md)对照电脑与安卓结果，再与成员 2 核对事件。记录 APK 版本、模型校验值和未完成的项目。
+### 复制文件
+
+打开解压后的 `models/exterior/android/`，在该目录的 PowerShell 中运行。将路径改为包含 `app` 文件夹的车机工程根目录。
+
+```powershell
+.\install.ps1 -ProjectRoot 'D:\Projects\CarInfoPhone' -WhatIf
+.\install.ps1 -ProjectRoot 'D:\Projects\CarInfoPhone'
+```
+
+[脚本](install.ps1)只复制本地模型和 Java 文件，先核对 SHA-256。已有同名文件内容不一致时会停下，请手动比较。脚本不会编辑控制器或构建 APK。若无法运行脚本，按下表手动复制。
+
+| 从解压目录取 | 放进成员 1 工程 |
+| --- | --- |
+| `models/exterior/` 上表中三个以 `11.onnx` 结尾的模型 | `app/src/main/assets/` |
+| `models/exterior/android/java/` 的五个 Java 文件 | `app/src/main/java/com/chongqing/carinfo/dms/` |
+| `samples/` 的图片与视频 | 留在电脑或测试手机上即可，无需打进正式 APK |
+
+保留旧版模型和代码供回退。适配层复用 RC1 的 `YoloDetector`、`Detection`、`DmsMonitor.Alarm`、ONNX Runtime 与原语音资源。包名不同的工程需调整 Java 包名和导入。
+
+### 在 AdasController 接入
+
+1. 给控制器添加字段 `private final ExteriorPipeline exterior;`，在构造器取得 `ctx` 之后初始化 `exterior = new ExteriorPipeline(ctx);`。只有在明确限定单人、固定检查区时才使用 `new ExteriorPipeline(ctx, true)`。
+2. 先在测试分支选一个模式。在 `analyze` 完成画面旋转后，使用以下逻辑替换旧模型调用、旧的 `monitor.update` 和原有逐帧播报。沿用现有线程、会话检查、错误回调以及 `finally` 中的资源释放。避免同时跑两套播报。
+3. 将 `mode` 接到用户的模式选择。关闭检测、换人、切换任务或摄像头时调用 `exterior.reset()` 并清空上一帧界面。停止取帧后在 `release()` 里调用 `exterior.close()`。
+
+```java
+// AdasController.analyze 内，bmp 已转正。每个新采样只调用一次。
+final ExteriorPipeline.Mode mode = ExteriorPipeline.Mode.ROAD;
+final long capturedMs = image.getImageInfo().getTimestamp() / 1_000_000L;
+final ExteriorPipeline.Frame result = exterior.process(bmp, capturedMs, mode);
+final int width = bmp.getWidth(), height = bmp.getHeight();
+updateFps(SystemClock.elapsedRealtime());
+final int currentFps = Math.round(fps);
+main.post(() -> {
+    if (!bound || frameSession != session) return;
+    listener.onFrame(result.boxes, width, height);
+    listener.onAlarms(result.alarms, currentFps, width + " × " + height, result.summary(mode));
+    if (result.cue != null) voice.play(result.cue);
+});
+```
+
+- **模式**　`USERS` 测道路目标，`HAZARDS` 测交通锥和坑洞，`ROAD` 同帧运行两路并合并高度重叠的行人和锥桶，`HELMET` 单独检查安全帽。模式切换会清空旧会话。性能不足时先逐个模型验证。
+- **界面与声音**　`boxes` 供画框，按 `label` 区分模型，切勿跨模型复用编号。若旧版 `OverlayView.cnLabel` 缺少翻译，添加 `bicycle` 自行车、`motorcycle` 摩托车、`roadblock` 交通锥。`alarms` 是当前告警列表，空时清屏。`cue` 只在新告警或升级时给出一个最高级提示。两轮车、车辆和交通锥复用现有通用道路语音 `f_adas_road`，具体名称显示在屏幕。
+- **事件**　`changes` 是本地道路变化，包含 `eventId`、`label`、`state`、`level` 和采样毫秒。标识仅在当次会话有效。它不自动发往后台，接入后台前需补齐任务、车号、来源和实际时间，并约定升级的传输方式。
+- **异常**　推理失败时显示检测不可用，切勿当作安全或伪造解除事件。回放视频应用帧的采样时间，每次从头回放前复位。首次加载会耗时，推理放在工作线程。
+- **先验收**　跳到[回放对照表](samples/)中的 6 至 12 秒。应先出现摩托车 L2，再升级至 L3，目标移出后解除。若直接屏摄会受裁切、反光和帧率影响，建议先用原图或解码帧。
+
+## 预警规则
+
+| 项目 | 本次课堂联调默认值 |
+| --- | --- |
+| 道路风险 | 行人和动物为 L3。自行车、摩托车、车辆、交通锥、坑洞起始为 L2。框底超过画面高度的 2/3 时升到 L3 |
+| 事件变化 | 每类每帧取最高风险。连续 2 个有效采样命中触发 `active`。同一次事件只在升高时发 `escalated`，连续 3 个有效采样未命中发 `cleared`，等级归 0 |
+| 跳帧与误报 | 单模型未运行时传 null，空检测才计未命中。间隔超过 1 秒重新计数。滤除几乎覆盖全画面的摩托车框（宽高各占至少 98%）。同帧行人与交通锥 IoU ≥ 0.80 时优先保留行人提示 |
+| 安全帽 | 连续 3 个独立采样一致才给出已佩戴或疑似未佩戴，证据不足回到无法判断。只有固定单人模式允许仅凭画面上半部单个安全帽框连续确认。结果仅供复核 |
+| 估距与前车 | 行人和动物按框高估算距离，贴上下边或框高不足图宽 4% 时不显示估距。前车以至少 4 个有效框估计 TTC，目标消失、突变或超时后安卓端重置。现场尚未标定 |
 
 ## 推理参数
 

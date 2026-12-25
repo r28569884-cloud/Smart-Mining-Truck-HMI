@@ -4,7 +4,7 @@
 
 [第二组技术文档](docs/) · [接口说明](docs/member2/interface.md) · [模拟样例](examples/) · [上传指南](CONTRIBUTING.md) · [下载本组仓库 ZIP](https://github.com/r28569884-cloud/Smart-Mining-Truck-HMI/archive/refs/heads/main.zip)
 
-**成员 1 接入车外识别**　打开 [v3.0 安卓接入页](models/exterior/android/) 下载三个 ONNX，核对类别编号、输入输出及预警规则。模型已完成电脑端验证，安卓真机联调待完成。
+**成员 1 接入车外识别**　[安卓交接包 v3.1](models/exterior/android/) 包含三个 ONNX 的下载入口、五个 Java 类、复制脚本及接入示例。先用 [48 秒合成回放](models/exterior/android/samples/) 核对预警，安卓真机联调待完成。
 
 ## 成员分工与交付
 
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | 成员 1 · 安卓车机 | [Android](android/) | 车机交付说明 | 首页设计、工程、APK、接口和模型集成实测 |
 | 成员 2 · 华为云与后台 | [后台工程](backend/) | v2.0 后台、IoTDA 模拟器、配置模板及离线测试 | 实车回读、换机验证及问题复测 |
-| 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型下载与接入](models/exterior/android/) | v3.0 三个 YOLO11n 模型、训练评估、预警参考代码与事件样例 | 新类别预警适配、安卓联调、两点测距和四类预警实测 |
+| 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型下载与接入](models/exterior/android/) | 三个 YOLO11n 模型、安卓预警适配与合成回放 | 安卓真机联调、两点测距、动物误判和行人漏检复测 |
 | 成员 4 · 车内安全预警 | [训练与评估](training/interior/) · [模型说明](models/interior/) | 疲劳与遗留物品交付说明 | 训练评估、模型导出、正常与异常片段对照 |
 
 ## 本组自测
