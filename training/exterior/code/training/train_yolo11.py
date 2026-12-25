@@ -1,6 +1,6 @@
 """YOLO11 训练脚本（头盔 / 矿道路侧目标通用）。
 
-用法示例（在 D:\\adaconda\\envs\\torch_env_soft 环境中）：
+用法示例（在 <conda_env> 环境中）：
   python training/train_yolo11.py --data <split目录>/data.yaml --model yolo11n.pt \
       --epochs 100 --imgsz 320 --batch 16 --device 0 --project runs --name helmet_yolo11
 

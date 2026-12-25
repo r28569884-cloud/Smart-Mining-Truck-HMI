@@ -1,0 +1,50 @@
+{
+  "schema": "helmet",
+  "classNames": [
+    "helmet",
+    "head",
+    "person"
+  ],
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "totalImages": 5000,
+  "imagesPerSplit": {
+    "train": 3500,
+    "val": 750,
+    "test": 750
+  },
+  "groupsTotal": 4892,
+  "groupsPerSplit": {
+    "train": 3422,
+    "val": 736,
+    "test": 734
+  },
+  "instancesPerClass": {
+    "train": {
+      "head": 4075,
+      "helmet": 13321,
+      "person": 556
+    },
+    "val": {
+      "helmet": 2751,
+      "person": 118,
+      "head": 886
+    },
+    "test": {
+      "helmet": 2894,
+      "head": 824,
+      "person": 77
+    }
+  },
+  "missingLabel": [],
+  "groupLeakage": [],
+  "checks": {
+    "noGroupAcrossSplits": true,
+    "allSplitsNonEmpty": true
+  },
+  "note": "分组按文件名尾部数字剥离；若文件名规则特殊，请用 --groups-csv 显式指定后重跑。"
+}

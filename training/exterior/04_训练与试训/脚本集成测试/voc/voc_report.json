@@ -1,5 +1,5 @@
 {
-  "src": "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\voc_src",
+  "src": "<用户目录>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\voc_src",
   "schema": "mine_road",
   "classNames": [
     "pedestrian",
@@ -18,7 +18,7 @@
   "xmlTotal": 8,
   "converted": 7,
   "missingImage": [
-    "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\voc_src\\Annotations\\sceneX_missing.xml"
+    "<用户目录>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\voc_src\\Annotations\\sceneX_missing.xml"
   ],
   "emptyLabel": [],
   "unmapped": {

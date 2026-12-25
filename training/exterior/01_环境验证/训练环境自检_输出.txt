@@ -1,6 +1,6 @@
 训练环境自检记录
 时间: 2026-12-25 18:31:58 +08:00
-环境: D:\adaconda\envs\torch_env_soft (conda env torch_env_soft)
+环境: <conda_env> (conda env torch_env_soft)
 Python: Python 3.10.22
 ---- nvidia-smi ----
 NVIDIA GeForce RTX 4050 Laptop GPU / Driver 616.56 / 6141 MiB

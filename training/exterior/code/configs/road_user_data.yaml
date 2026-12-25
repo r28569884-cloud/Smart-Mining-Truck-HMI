@@ -1,0 +1,13 @@
+# 道路目标数据配置模板（YOLO11 / v3.0 road_user11 同口径：5 类）
+# 真实训练时 path 指向 split_dataset.py 输出目录（本次为 <work>/road_user_split）
+path: REPLACE_WITH_SPLIT_OUTPUT_DIR
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: pedestrian
+  1: bicycle
+  2: motorcycle
+  3: vehicle
+  4: animal

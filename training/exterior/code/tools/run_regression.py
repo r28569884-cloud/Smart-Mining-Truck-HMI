@@ -118,7 +118,7 @@ def to_md(rep: dict) -> str:
     lines.append("## 5. 复现方式")
     lines.append("")
     lines.append("```")
-    lines.append("cd code")
+    lines.append("cd 04_成员3交付/code")
     lines.append("python -m unittest discover -s tests -p \"test_*.py\" -v")
     lines.append("python tools/run_regression.py ../03_规则与联调")
     lines.append("```")

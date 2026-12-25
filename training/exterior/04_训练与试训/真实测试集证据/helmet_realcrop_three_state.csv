@@ -1,0 +1,10 @@
+﻿expectedState,sampleSeq,sourceTestImage,cropBox,predState,reason,detections,evidenceFile
+WORN,1,hard_hat_workers2675.png,整图,WORN,固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴,helmet:0.89,OUT-05_realcrop_WORN_1_hard_hat_workers2675.jpg
+WORN,2,hard_hat_workers588.png,整图,WORN,固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴,helmet:0.87,OUT-05_realcrop_WORN_2_hard_hat_workers588.jpg
+WORN,3,hard_hat_workers4337.png,整图,WORN,固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴,helmet:0.86,OUT-05_realcrop_WORN_3_hard_hat_workers4337.jpg
+SUSPECTED_NO_HELMET,1,hard_hat_workers3202.png,"[0, 110, 192, 302]",SUSPECTED_NO_HELMET,检出裸露头部框且无安全帽框（未见人员框，建议复核）,head:0.89,OUT-05_realcrop_SUSPECTED_NO_HELMET_1_hard_hat_workers3202.jpg
+SUSPECTED_NO_HELMET,2,hard_hat_workers264.png,"[48, 74, 252, 278]",SUSPECTED_NO_HELMET,检出裸露头部框且无安全帽框（未见人员框，建议复核）,head:0.88,OUT-05_realcrop_SUSPECTED_NO_HELMET_2_hard_hat_workers264.jpg
+SUSPECTED_NO_HELMET,3,hard_hat_workers229.png,"[79, 41, 202, 164]",SUSPECTED_NO_HELMET,检出裸露头部框且无安全帽框（未见人员框，建议复核）,head:0.86,OUT-05_realcrop_SUSPECTED_NO_HELMET_3_hard_hat_workers229.jpg
+UNKNOWN,1,hard_hat_workers998.png,"[128, 7, 416, 295]",UNKNOWN,检出多个头部/头盔目标，无法确认对应关系,head:0.90;head:0.88;head:0.85,OUT-05_realcrop_UNKNOWN_1_hard_hat_workers998.jpg
+UNKNOWN,2,hard_hat_workers3023.png,"[0, 44, 195, 239]",UNKNOWN,检出多个头部/头盔目标，无法确认对应关系,head:0.89;head:0.87;head:0.84;head:0.72,OUT-05_realcrop_UNKNOWN_2_hard_hat_workers3023.jpg
+UNKNOWN,3,hard_hat_workers4585.png,"[151, 79, 299, 227]",UNKNOWN,检出多个头部/头盔目标，无法确认对应关系,head:0.89;head:0.89;head:0.84,OUT-05_realcrop_UNKNOWN_3_hard_hat_workers4585.jpg

@@ -91,7 +91,7 @@
           "helmet": 5
         }
       },
-      "annotated": "02_模型对照实测\\vis_图11-10_工地安全帽.jpg"
+      "annotated": "training/exterior\\02_模型对照实测\\vis_图11-10_工地安全帽.jpg"
     },
     {
       "image": "图11-8_行人.jpeg",
@@ -150,7 +150,7 @@
           "helmet": 0
         }
       },
-      "annotated": "02_模型对照实测\\vis_图11-8_行人.jpg"
+      "annotated": "training/exterior\\02_模型对照实测\\vis_图11-8_行人.jpg"
     },
     {
       "image": "图11-9_桥梁.jpeg",
@@ -171,7 +171,7 @@
           "helmet": 0
         }
       },
-      "annotated": "02_模型对照实测\\vis_图11-9_桥梁.jpg"
+      "annotated": "training/exterior\\02_模型对照实测\\vis_图11-9_桥梁.jpg"
     },
     {
       "image": "教材_行人参考.jpeg",
@@ -230,7 +230,7 @@
           "helmet": 0
         }
       },
-      "annotated": "02_模型对照实测\\vis_教材_行人参考.jpg"
+      "annotated": "training/exterior\\02_模型对照实测\\vis_教材_行人参考.jpg"
     }
   ]
 }

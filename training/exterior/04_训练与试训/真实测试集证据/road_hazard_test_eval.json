@@ -1,0 +1,52 @@
+{
+  "split": "road_hazard",
+  "onnx": "road_hazard11.onnx",
+  "images": 481,
+  "names": [
+    "roadblock",
+    "pothole"
+  ],
+  "conf_th": 0.3,
+  "matchIoU": 0.5,
+  "perClass": {
+    "roadblock": {
+      "gtBoxes": 968,
+      "matched": 765,
+      "recallAtConf030": 0.7903,
+      "fp": 79
+    },
+    "pothole": {
+      "gtBoxes": 231,
+      "matched": 78,
+      "recallAtConf030": 0.3377,
+      "fp": 33
+    }
+  },
+  "crossClassConfusion": {},
+  "examples": [
+    {
+      "file": "examples\\OUT-07_roadblock_1_hazard_000778.jpg",
+      "class": "roadblock",
+      "sourceImage": "hazard_000778.jpg",
+      "conf": 0.9599
+    },
+    {
+      "file": "examples\\OUT-07_roadblock_2_hazard_001073.jpg",
+      "class": "roadblock",
+      "sourceImage": "hazard_001073.jpg",
+      "conf": 0.9589
+    },
+    {
+      "file": "examples\\OUT-07_pothole_1_hazard_002737.jpg",
+      "class": "pothole",
+      "sourceImage": "hazard_002737.jpg",
+      "conf": 0.9065
+    },
+    {
+      "file": "examples\\OUT-07_pothole_2_hazard_002541.jpg",
+      "class": "pothole",
+      "sourceImage": "hazard_002541.jpg",
+      "conf": 0.7876
+    }
+  ]
+}

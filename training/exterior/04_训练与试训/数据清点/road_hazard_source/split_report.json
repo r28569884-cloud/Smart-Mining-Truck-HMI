@@ -1,0 +1,46 @@
+{
+  "schema": "road_hazard",
+  "classNames": [
+    "roadblock",
+    "pothole"
+  ],
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "totalImages": 3203,
+  "imagesPerSplit": {
+    "train": 2241,
+    "val": 481,
+    "test": 481
+  },
+  "groupsTotal": 2904,
+  "groupsPerSplit": {
+    "train": 2019,
+    "val": 452,
+    "test": 433
+  },
+  "instancesPerClass": {
+    "train": {
+      "roadblock": 4256,
+      "pothole": 1256
+    },
+    "val": {
+      "roadblock": 928,
+      "pothole": 257
+    },
+    "test": {
+      "roadblock": 968,
+      "pothole": 231
+    }
+  },
+  "missingLabel": [],
+  "groupLeakage": [],
+  "checks": {
+    "noGroupAcrossSplits": true,
+    "allSplitsNonEmpty": true
+  },
+  "note": "分组按文件名尾部数字剥离；若文件名规则特殊，请用 --groups-csv 显式指定后重跑。"
+}

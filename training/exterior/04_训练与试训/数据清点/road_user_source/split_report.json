@@ -1,0 +1,58 @@
+{
+  "schema": "road_user",
+  "classNames": [
+    "pedestrian",
+    "bicycle",
+    "motorcycle",
+    "vehicle",
+    "animal"
+  ],
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "totalImages": 12028,
+  "imagesPerSplit": {
+    "train": 8419,
+    "val": 1805,
+    "test": 1804
+  },
+  "groupsTotal": 11239,
+  "groupsPerSplit": {
+    "train": 7868,
+    "val": 1695,
+    "test": 1676
+  },
+  "instancesPerClass": {
+    "train": {
+      "motorcycle": 3697,
+      "pedestrian": 5595,
+      "bicycle": 2076,
+      "vehicle": 7028,
+      "animal": 59
+    },
+    "val": {
+      "motorcycle": 699,
+      "vehicle": 1392,
+      "bicycle": 416,
+      "pedestrian": 1211,
+      "animal": 18
+    },
+    "test": {
+      "vehicle": 1412,
+      "pedestrian": 1549,
+      "bicycle": 421,
+      "motorcycle": 654,
+      "animal": 3
+    }
+  },
+  "missingLabel": [],
+  "groupLeakage": [],
+  "checks": {
+    "noGroupAcrossSplits": true,
+    "allSplitsNonEmpty": true
+  },
+  "note": "分组按文件名尾部数字剥离；若文件名规则特殊，请用 --groups-csv 显式指定后重跑。"
+}

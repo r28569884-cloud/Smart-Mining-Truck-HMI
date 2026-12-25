@@ -1,0 +1,28 @@
+{
+  "source": "工人头盔数据集.zip",
+  "annotationFormat": "Pascal VOC XML",
+  "classNames": [
+    "helmet",
+    "head",
+    "person"
+  ],
+  "xmlTotal": 5000,
+  "converted": 5000,
+  "missingImage": 0,
+  "unmapped": {},
+  "clampedBoxes": 4187,
+  "skippedBoxes": 0,
+  "boxesPerClass": {
+    "helmet": 18966,
+    "head": 5785,
+    "person": 751
+  },
+  "emptyLabel": 0,
+  "nearDuplicateClusters": {
+    "imagesHashed": 5000,
+    "clusters": 4892,
+    "multiClusters": 100,
+    "filesInMultiClusters": 208,
+    "largestCluster": 4
+  }
+}

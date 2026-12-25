@@ -1,0 +1,6 @@
+﻿cycle,sampleSeq,image,expected,state,reason,topConf
+demo_WORN,1,hard_hat_workers2675.png,WORN,WORN,固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴,0.887
+demo_WORN,2,hard_hat_workers588.png,WORN,WORN,固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴,0.874
+demo_WORN,3,hard_hat_workers4337.png,WORN,WORN,固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴,0.864
+demo_WORN,stable,,WORN,WORN,"连续 3 个独立采样帧结论一致（seq=[1, 2, 3]）",
+demo_SUSPECTED_NO_HELMET,stable,,SUSPECTED_NO_HELMET,,等待独立采样帧 0/3,

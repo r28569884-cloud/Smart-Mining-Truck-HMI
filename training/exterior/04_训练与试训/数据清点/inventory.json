@@ -1,0 +1,473 @@
+{
+  "helmet": {
+    "path": "<raw>\\helmet",
+    "images": 5000,
+    "xmls": 5000,
+    "imagesWithoutXml": 0,
+    "xmlWithoutImage": 0,
+    "annotationFormat": "Pascal VOC XML",
+    "classCounts": {
+      "helmet": 18966,
+      "head": 5785,
+      "person": 751
+    },
+    "boxTotal": 25502,
+    "boxesPerImage": {
+      "min": 1,
+      "max": 68,
+      "mean": 5.1
+    },
+    "emptyLabelImages": 0,
+    "invalidBoxes": 0,
+    "boxesBeyondImage": 0,
+    "imageSizes": {
+      "416x415": 2461,
+      "416x416": 2192,
+      "415x416": 324,
+      "415x415": 23
+    },
+    "exactDuplicates": {
+      "groups": 0,
+      "filesInDupGroups": 0,
+      "examples": []
+    },
+    "uniqueByHash": 5000
+  },
+  "vehicle": {
+    "classes": [
+      "car",
+      "threewheel",
+      "bus",
+      "truck",
+      "motorbike",
+      "van"
+    ],
+    "splits": {
+      "train": {
+        "images": 2100,
+        "labelFiles": 2100,
+        "imagesWithoutLabel": 0,
+        "labelsWithoutImage": 0,
+        "classCounts": {
+          "van": 378,
+          "car": 461,
+          "motorbike": 483,
+          "threewheel": 482,
+          "bus": 403,
+          "truck": 478
+        },
+        "boxes": 2685,
+        "emptyLabelFiles": 0,
+        "imageSizesTop": [
+          [
+            "320x240",
+            134
+          ],
+          [
+            "500x375",
+            89
+          ],
+          [
+            "640x480",
+            87
+          ],
+          [
+            "390x280",
+            81
+          ],
+          [
+            "500x333",
+            38
+          ]
+        ]
+      },
+      "valid": {
+        "images": 900,
+        "labelFiles": 900,
+        "imagesWithoutLabel": 0,
+        "labelsWithoutImage": 0,
+        "classCounts": {
+          "car": 201,
+          "van": 170,
+          "motorbike": 216,
+          "bus": 185,
+          "threewheel": 227,
+          "truck": 151
+        },
+        "boxes": 1150,
+        "emptyLabelFiles": 0,
+        "imageSizesTop": [
+          [
+            "320x240",
+            60
+          ],
+          [
+            "500x375",
+            41
+          ],
+          [
+            "390x280",
+            36
+          ],
+          [
+            "640x480",
+            33
+          ],
+          [
+            "500x333",
+            23
+          ]
+        ]
+      }
+    },
+    "totalImages": 3000,
+    "exactDuplicates": {
+      "groups": 55,
+      "examples": [
+        [
+          "train/00077.jpg",
+          "train/car292.jpg"
+        ],
+        [
+          "train/3d-render-autorickshaw-isolated-on-260nw-1396796471.jpg",
+          "train/zz3d-render-autorickshaw-isolated-on-260nw-1396796471.jpg"
+        ],
+        [
+          "train/car276.jpg",
+          "valid/car136.jpg"
+        ],
+        [
+          "train/lorry115.jpeg",
+          "valid/srilankalorry14.jpeg"
+        ],
+        [
+          "train/lorry16.jpeg",
+          "train/srilankatruck163.jpeg",
+          "valid/srilankalorry7.jpeg"
+        ]
+      ]
+    }
+  },
+  "road": {
+    "splits": {
+      "train": {
+        "images": 32511,
+        "annotations": 54480,
+        "imagesWithoutAnnotation": 567,
+        "missingImageFiles": 0,
+        "categories": 37,
+        "classCounts": {
+          "Person": 5958,
+          "traffic_cone": 5358,
+          "car": 3966,
+          "crosswalk": 2985,
+          "red_light": 2631,
+          "Bushes": 2535,
+          "green_light": 2439,
+          "bicycle": 2361,
+          "elevator": 2304,
+          "Bus": 2265,
+          "tree": 2172,
+          "rat": 1950,
+          "scooter": 1821,
+          "motorcycle": 1812,
+          "gun": 1806,
+          "door": 1797,
+          "train": 1776,
+          "yellow_light": 1653,
+          "stop_sign": 1566,
+          "fire_hydrant": 1539,
+          "pothole": 933,
+          "person": 822,
+          "branch": 678,
+          "stairs": 549,
+          "Truck": 246,
+          "traffic light": 162,
+          "handbag": 90,
+          "bench": 72,
+          "backpack": 63,
+          "suitcase": 42,
+          "chair": 39,
+          "sheep": 36,
+          "umbrella": 18,
+          "truck": 18,
+          "boat": 15,
+          "clock": 3
+        },
+        "imageSizesTop": [
+          [
+            "300x300",
+            32511
+          ]
+        ]
+      },
+      "valid": {
+        "images": 4246,
+        "annotations": 7255,
+        "imagesWithoutAnnotation": 57,
+        "missingImageFiles": 0,
+        "categories": 37,
+        "classCounts": {
+          "Person": 1023,
+          "traffic_cone": 557,
+          "car": 463,
+          "Bushes": 437,
+          "elevator": 409,
+          "green_light": 362,
+          "bicycle": 358,
+          "crosswalk": 354,
+          "scooter": 300,
+          "red_light": 293,
+          "Bus": 275,
+          "tree": 275,
+          "gun": 261,
+          "rat": 247,
+          "train": 242,
+          "motorcycle": 238,
+          "fire_hydrant": 220,
+          "stop_sign": 213,
+          "yellow_light": 211,
+          "door": 196,
+          "pothole": 95,
+          "branch": 62,
+          "Truck": 45,
+          "person": 43,
+          "stairs": 39,
+          "traffic light": 8,
+          "handbag": 6,
+          "suitcase": 5,
+          "boat": 4,
+          "backpack": 3,
+          "bench": 3,
+          "truck": 3,
+          "clock": 2,
+          "umbrella": 2,
+          "chair": 1
+        },
+        "imageSizesTop": [
+          [
+            "300x300",
+            4246
+          ]
+        ]
+      },
+      "test": {
+        "images": 2165,
+        "annotations": 3730,
+        "imagesWithoutAnnotation": 36,
+        "missingImageFiles": 0,
+        "categories": 37,
+        "classCounts": {
+          "Person": 388,
+          "car": 305,
+          "motorcycle": 250,
+          "traffic_cone": 237,
+          "Bushes": 221,
+          "elevator": 197,
+          "bicycle": 194,
+          "crosswalk": 186,
+          "green_light": 155,
+          "scooter": 147,
+          "Bus": 139,
+          "red_light": 134,
+          "rat": 129,
+          "gun": 129,
+          "train": 122,
+          "door": 120,
+          "pothole": 109,
+          "yellow_light": 106,
+          "fire_hydrant": 103,
+          "tree": 101,
+          "stop_sign": 74,
+          "branch": 54,
+          "Truck": 49,
+          "person": 33,
+          "stairs": 25,
+          "handbag": 8,
+          "traffic light": 7,
+          "backpack": 4,
+          "clock": 3,
+          "truck": 1
+        },
+        "imageSizesTop": [
+          [
+            "300x300",
+            2165
+          ]
+        ]
+      }
+    },
+    "totalImages": 38922,
+    "exactDuplicates": {
+      "groups": 336,
+      "filesInDupGroups": 682,
+      "crossSplitDuplicates": 133,
+      "examples": [
+        [
+          "train/traffic-light-276-_jpg.rf.fba858031a354cbec05dd9c6554f78ab.jpg",
+          "train/traffic-light-276-_jpg.rf.9f7ce9ec666d7bbc8bcab2d76450026e.jpg"
+        ],
+        [
+          "train/044_jpg.rf.fbf0631a97fd930e56864e5942390d1c.jpg",
+          "train/153_jpg.rf.c0ddc80ebc8c517cef1adb2b905f2f37.jpg"
+        ],
+        [
+          "train/traffic-light-807-_jpg.rf.fce5fc68b428bbbaabc19deba3d1ec5b.jpg",
+          "train/traffic-light-807-_jpg.rf.5eb67db40be92e982798fc9d01e62ed9.jpg"
+        ],
+        [
+          "train/traffic-light-653-_jpg.rf.fe41f0eafc99591317030854ad88e6f2.jpg",
+          "train/traffic-light-653-_jpg.rf.055a8d033e424d5474417ffa49177861.jpg"
+        ],
+        [
+          "train/-C182A49E-641F-4C62-A54F-86397CBD2780-png_jpg.rf.feebeddf07f4f9a7c4d5a48184535412.jpg",
+          "train/-C182A49E-641F-4C62-A54F-86397CBD2780-png_jpg.rf.9e45da94a29e9117a15c91a2afa0251b.jpg"
+        ]
+      ]
+    }
+  },
+  "adas": {
+    "path": "<raw>\\adas",
+    "images": 903,
+    "jsons": 842,
+    "imagesWithoutJson": 62,
+    "jsonWithoutImage": 1,
+    "emptyJson": 0,
+    "invalidShapes": 0,
+    "shapeTypes": {
+      "rectangle": 1144
+    },
+    "annotationFormat": "LabelMe JSON (rectangle)",
+    "classCounts": {
+      "animal": 44,
+      "pedestrian": 88,
+      "pothole": 607,
+      "right_hand_curve": 107,
+      "bridge_ahead": 70,
+      "left_hand_curve": 112,
+      "name_board": 12,
+      "speed_breaker": 96,
+      "vehicle": 8
+    },
+    "boxTotal": 1144,
+    "perFolder": {
+      "animals/10AM-2PM": {
+        "animal": 44,
+        "pedestrian": 7
+      },
+      "name_board/10AM-2PM": {
+        "name_board": 8
+      },
+      "name_board/4AM": {
+        "name_board": 2
+      },
+      "other_vehicle/10AM-2PM": {
+        "vehicle": 8
+      },
+      "pedestrians/10AM-2PM": {
+        "pedestrian": 68
+      },
+      "pedestrians/4AM": {
+        "pedestrian": 3
+      },
+      "pedestrians/6AM": {
+        "pedestrian": 10
+      },
+      "potholes/10AM-2PM": {
+        "pothole": 270
+      },
+      "potholes/4AM": {
+        "pothole": 21
+      },
+      "potholes/6AM": {
+        "pothole": 6
+      },
+      "potholes/normal roads/10AM-2PM": {
+        "pothole": 229
+      },
+      "potholes/normal roads/4AM": {
+        "pothole": 15
+      },
+      "potholes/village_roads/10AM-2PM": {
+        "pothole": 53
+      },
+      "potholes/village_roads/4AM": {
+        "pothole": 6
+      },
+      "potholes/village_roads/6AM": {
+        "pothole": 7
+      },
+      "road_sign/10 AM-2AM": {
+        "right_hand_curve": 32,
+        "bridge_ahead": 18,
+        "left_hand_curve": 39
+      },
+      "road_sign/10AM-2PM/10AM-2PM": {
+        "right_hand_curve": 36,
+        "bridge_ahead": 23,
+        "left_hand_curve": 25
+      },
+      "road_sign/4AM": {
+        "left_hand_curve": 11,
+        "right_hand_curve": 6,
+        "bridge_ahead": 5
+      },
+      "road_sign/4AM/4AM": {
+        "left_hand_curve": 14,
+        "right_hand_curve": 13,
+        "bridge_ahead": 5,
+        "name_board": 2
+      },
+      "road_sign/6AM": {
+        "left_hand_curve": 23,
+        "right_hand_curve": 20,
+        "bridge_ahead": 18
+      },
+      "speed_beaker/10AM-2PM": {
+        "speed_breaker": 58,
+        "bridge_ahead": 1
+      },
+      "speed_breaker/10AM-2PM": {
+        "speed_breaker": 36
+      },
+      "speed_breaker/4AM": {
+        "speed_breaker": 2
+      }
+    },
+    "exactDuplicates": {
+      "groups": 39,
+      "filesInDupGroups": 79,
+      "examples": [
+        [
+          "ADAS\\iphone 12\\iphone 12\\animals\\10AM-2PM\\IMG_3546.jpg",
+          "ADAS\\iphone 12\\iphone 12\\road_sign\\10 AM-2AM\\IMG_3546.jpg"
+        ],
+        [
+          "ADAS\\iphone 12\\iphone 12\\animals\\10AM-2PM\\IMG_3547.jpg",
+          "ADAS\\iphone 12\\iphone 12\\road_sign\\10 AM-2AM\\IMG_3547.jpg"
+        ],
+        [
+          "ADAS\\iphone 12\\iphone 12\\animals\\10AM-2PM\\IMG_3552.jpg",
+          "ADAS\\iphone 12\\iphone 12\\road_sign\\10 AM-2AM\\IMG_3552.jpg"
+        ],
+        [
+          "ADAS\\iphone 12\\iphone 12\\animals\\10AM-2PM\\IMG_3595.jpg",
+          "ADAS\\iphone 12\\iphone 12\\road_sign\\10 AM-2AM\\IMG_3595.jpg"
+        ],
+        [
+          "ADAS\\iphone 12\\iphone 12\\animals\\10AM-2PM\\IMG_3596.jpg",
+          "ADAS\\iphone 12\\iphone 12\\road_sign\\10 AM-2AM\\IMG_3596.jpg"
+        ]
+      ]
+    },
+    "deviceFolders": {
+      "iphone 12": 459,
+      "VIVO Y51A": 444
+    }
+  },
+  "_meta": {
+    "generatedAt": "2026-12-25 21:55:02",
+    "root": "<raw>",
+    "elapsedSec": 56.7
+  }
+}

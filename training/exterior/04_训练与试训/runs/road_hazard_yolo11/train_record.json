@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-25T22:34:50",
+  "args": {
+    "data": "<work>\\road_hazard_split\\data.yaml",
+    "model": "training/exterior\\04_训练与试训\\weights\\yolo11n.pt",
+    "epochs": 20,
+    "imgsz": 320,
+    "batch": 32,
+    "device": "0",
+    "workers": 0,
+    "patience": 8,
+    "seed": 0,
+    "close_mosaic": 10,
+    "cos_lr": true,
+    "project": "<runs>",
+    "name": "road_hazard_yolo11",
+    "exist_ok": true
+  },
+  "python": "3.10.22",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.254",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "trainSeconds": 277.4,
+  "saveDir": "<runs>\\road_hazard_yolo11",
+  "best": "<runs>\\road_hazard_yolo11\\weights\\best.pt",
+  "last": "<runs>\\road_hazard_yolo11\\weights\\last.pt",
+  "valDir": "<runs>\\road_hazard_yolo11_val",
+  "valMetrics": {
+    "metrics/precision(B)": 0.7764178905596315,
+    "metrics/recall(B)": 0.6654725766646241,
+    "metrics/mAP50(B)": 0.7250888991948261,
+    "metrics/mAP50-95(B)": 0.4513471390299423,
+    "fitness": 0.4513471390299423
+  },
+  "dataset": "<work>\\road_hazard_split\\data.yaml"
+}

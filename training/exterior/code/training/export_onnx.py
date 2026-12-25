@@ -64,6 +64,9 @@ def main():
     rec["onnxCheck"] = meta
     with open(os.path.join(os.path.dirname(os.path.abspath(args.out)), "export_record.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=2)
+    stem = os.path.splitext(os.path.basename(args.out))[0]
+    with open(os.path.join(os.path.dirname(os.path.abspath(args.out)), stem + "_export_record.json"), "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=2)
     print(json.dumps(rec, ensure_ascii=False, indent=2))
 
 

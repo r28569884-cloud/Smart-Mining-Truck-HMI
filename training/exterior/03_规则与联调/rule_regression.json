@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T18:38:08",
+  "generatedAt": "2026-12-25T22:53:45",
   "cases": [
     {
       "id": "F1-01",
@@ -233,7 +233,7 @@
   "legacyMatched": 19,
   "fixedMatched": 19,
   "unittest": {
-    "testsRun": 37,
+    "testsRun": 39,
     "failures": 0,
     "errors": 0,
     "skipped": 0,

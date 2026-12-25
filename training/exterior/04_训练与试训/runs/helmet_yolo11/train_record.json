@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-25T22:15:29",
+  "args": {
+    "data": "<work>\\helmet_split\\data.yaml",
+    "model": "training/exterior\\04_训练与试训\\weights\\yolo11n.pt",
+    "epochs": 25,
+    "imgsz": 320,
+    "batch": 32,
+    "device": "0",
+    "workers": 4,
+    "patience": 12,
+    "seed": 0,
+    "close_mosaic": 10,
+    "cos_lr": true,
+    "project": "<runs>",
+    "name": "helmet_yolo11",
+    "exist_ok": true
+  },
+  "python": "3.10.22",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.254",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "trainSeconds": 273.5,
+  "saveDir": "<runs>\\helmet_yolo11",
+  "best": "<runs>\\helmet_yolo11\\weights\\best.pt",
+  "last": "<runs>\\helmet_yolo11\\weights\\last.pt",
+  "valDir": "<runs>\\helmet_yolo11_val",
+  "valMetrics": {
+    "metrics/precision(B)": 0.9408664784229824,
+    "metrics/recall(B)": 0.5466207103292899,
+    "metrics/mAP50(B)": 0.604472614835651,
+    "metrics/mAP50-95(B)": 0.3815977658358188,
+    "fitness": 0.3815977658358188
+  },
+  "dataset": "<work>\\helmet_split\\data.yaml"
+}

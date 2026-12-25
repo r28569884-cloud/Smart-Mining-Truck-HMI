@@ -1,0 +1,56 @@
+{
+  "time": "2026-12-25T22:38:09",
+  "weights": "<runs>\\road_hazard_yolo11\\weights\\best.pt",
+  "weightsSha256": "9ae757a2810938b804e9352152804815640fbe6602ae4e9fcf3efa23f46e73f8",
+  "onnx": "models/exterior\\road_hazard11.onnx",
+  "onnxSha256": "180e78b4079bd130c45f87be78b34472f69540a566e6b156b5688ce3128f5a45",
+  "onnxBytes": 10538098,
+  "imgsz": 320,
+  "opset": 12,
+  "simplify": true,
+  "dynamic": false,
+  "nms": false,
+  "onnxCheck": {
+    "onnxruntime": "1.23.2",
+    "input": {
+      "name": "images",
+      "shape": [
+        1,
+        3,
+        320,
+        320
+      ]
+    },
+    "output": {
+      "name": "output0",
+      "shape": [
+        1,
+        6,
+        2100
+      ]
+    },
+    "metadata": {
+      "date": "2026-12-25T22:38:07.539308+08:00",
+      "description": "Ultralytics YOLO11n model trained on <work>\\road_hazard_split\\data.yaml",
+      "author": "Ultralytics",
+      "version": "8.4.254",
+      "task": "detect",
+      "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "docs": "https://docs.ultralytics.com",
+      "stride": "32",
+      "head": "Detect",
+      "batch": "1",
+      "imgsz": "[320, 320]",
+      "names": "{0: 'roadblock', 1: 'pothole'}",
+      "args": "{'data': None, 'batch': 1, 'fraction': 1.0, 'quantize': None, 'nms': False, 'embed': None, 'dynamic': False, 'simplify': True, 'opset': 12}",
+      "channels": "3",
+      "end2end": "False"
+    },
+    "smokeOutputShape": [
+      1,
+      6,
+      2100
+    ],
+    "smokeOutputFinite": true
+  }
+}

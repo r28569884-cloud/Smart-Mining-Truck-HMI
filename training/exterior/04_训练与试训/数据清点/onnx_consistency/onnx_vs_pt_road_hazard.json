@@ -1,0 +1,13 @@
+{
+  "pt": "<runs>\\road_hazard_yolo11\\weights\\best.pt",
+  "onnx": "models/exterior\\road_hazard11.onnx",
+  "imagesChecked": 80,
+  "conf": 0.3,
+  "matchIoU": 0.5,
+  "ptBoxes": 170,
+  "onnxBoxes": 170,
+  "ptBoxesMatchedByOnnx": 170,
+  "onnxBoxesMatchedByPt": 170,
+  "ptMatchRate": 1.0,
+  "onnxMatchRate": 1.0
+}

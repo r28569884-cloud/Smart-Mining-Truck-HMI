@@ -1,6 +1,6 @@
 {
-  "file": "C:\\Users\\<user>\\Desktop\\成员3_车外识别与测距\\02_三组联调\\三组联调样例.json",
-  "legacyFile": "C:\\Users\\<user>\\Desktop\\成员3_车外识别与测距\\组内联调样例.json",
+  "file": "<交接包根目录>\\02_三组联调\\三组联调样例.json",
+  "legacyFile": "<交接包根目录>\\组内联调样例.json",
   "source": "test_fixture",
   "total": 48,
   "passed": 48,
@@ -534,5 +534,5 @@
     }
   ],
   "note": "样例全部为 test_fixture 模拟数据，本报告只验证业务规则一致性，不能作为实车/模型/云端实测证据。",
-  "generatedAt": "2026-12-25T19:06:59"
+  "generatedAt": "2026-12-25T22:53:45"
 }

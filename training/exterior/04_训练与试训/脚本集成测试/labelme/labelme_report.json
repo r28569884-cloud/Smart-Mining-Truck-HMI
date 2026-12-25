@@ -1,5 +1,5 @@
 {
-  "src": "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src",
+  "src": "<用户目录>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src",
   "schema": "mine_road",
   "classNames": [
     "pedestrian",
@@ -20,10 +20,10 @@
   "converted": 4,
   "nonLabelmeJson": 1,
   "missingImage": [
-    "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src\\lmX_missing.json"
+    "<用户目录>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src\\lmX_missing.json"
   ],
   "missingJsonImages": [
-    "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src\\lmD_orphan.jpg"
+    "<用户目录>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src\\lmD_orphan.jpg"
   ],
   "labelsFromJsonOnly": true,
   "synonymMerged": {

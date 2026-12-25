@@ -1,0 +1,96 @@
+{
+  "split": "road_user",
+  "onnx": "road_user11.onnx",
+  "images": 1804,
+  "names": [
+    "pedestrian",
+    "bicycle",
+    "motorcycle",
+    "vehicle",
+    "animal"
+  ],
+  "conf_th": 0.3,
+  "matchIoU": 0.5,
+  "perClass": {
+    "pedestrian": {
+      "gtBoxes": 1549,
+      "matched": 422,
+      "recallAtConf030": 0.2724,
+      "fp": 206
+    },
+    "bicycle": {
+      "gtBoxes": 421,
+      "matched": 279,
+      "recallAtConf030": 0.6627,
+      "fp": 82
+    },
+    "motorcycle": {
+      "gtBoxes": 654,
+      "matched": 527,
+      "recallAtConf030": 0.8058,
+      "fp": 75
+    },
+    "vehicle": {
+      "gtBoxes": 1412,
+      "matched": 1130,
+      "recallAtConf030": 0.8003,
+      "fp": 275
+    },
+    "animal": {
+      "gtBoxes": 3,
+      "matched": 0,
+      "recallAtConf030": 0.0,
+      "fp": 0
+    }
+  },
+  "crossClassConfusion": {
+    "pedestrian→bicycle": 2,
+    "pedestrian→motorcycle": 1,
+    "motorcycle→pedestrian": 1,
+    "pedestrian→vehicle": 1,
+    "bicycle→motorcycle": 6,
+    "bicycle→pedestrian": 2,
+    "motorcycle→bicycle": 1,
+    "vehicle→motorcycle": 1,
+    "motorcycle→vehicle": 1,
+    "animal→pedestrian": 1
+  },
+  "examples": [
+    {
+      "file": "examples\\OUT-02_motorcycle_1_roaduser_001715.jpg",
+      "class": "motorcycle",
+      "sourceImage": "roaduser_001715.jpg",
+      "conf": 0.9764
+    },
+    {
+      "file": "examples\\OUT-02_motorcycle_2_roaduser_001657.jpg",
+      "class": "motorcycle",
+      "sourceImage": "roaduser_001657.jpg",
+      "conf": 0.9678
+    },
+    {
+      "file": "examples\\OUT-02_bicycle_1_roaduser_009713.jpg",
+      "class": "bicycle",
+      "sourceImage": "roaduser_009713.jpg",
+      "conf": 0.9518
+    },
+    {
+      "file": "examples\\OUT-02_bicycle_2_roaduser_001135.jpg",
+      "class": "bicycle",
+      "sourceImage": "roaduser_001135.jpg",
+      "conf": 0.9419
+    },
+    {
+      "file": "examples\\OUT-02_pedestrian_1_roaduser_003981.jpg",
+      "class": "pedestrian",
+      "sourceImage": "roaduser_003981.jpg",
+      "conf": 0.9492
+    },
+    {
+      "file": "examples\\OUT-02_pedestrian_2_roaduser_003981.jpg",
+      "class": "pedestrian",
+      "sourceImage": "roaduser_003981.jpg",
+      "conf": 0.9431
+    }
+  ]
+}

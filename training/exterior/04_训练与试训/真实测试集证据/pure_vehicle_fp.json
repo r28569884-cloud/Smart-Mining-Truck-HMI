@@ -1,0 +1,35 @@
+{
+  "images": 708,
+  "source": "汽车数据集 valid 中仅标注 vehicle 的 708 张图（该数据集只标车辆，未标人不等于画面无人；不构成确认无人的纯车辆反例集）",
+  "road_user11": {
+    "imagesWithAnyNonVehicle": 5,
+    "imagesWithPedestrian": 4,
+    "nonVehicleDetectionsByClass": {
+      "motorcycle": 1,
+      "pedestrian": 4
+    }
+  },
+  "adas9": {
+    "imagesWithAnyNonVehicle": 22,
+    "imagesWithPedestrian": 2,
+    "nonVehicleDetectionsByClass": {
+      "pothole": 15,
+      "speed_breaker": 8,
+      "pedestrian": 2
+    },
+    "reviewNote": "adas9 另有 2 张报 pedestrian（pureveh_0478/0481），未逐张复核；同样受未标人影响不能当误报率"
+  },
+  "manualReview": {
+    "flaggedByRoadUser11": [
+      "pureveh_0309.jpg",
+      "pureveh_0446.jpg",
+      "pureveh_0466.jpg",
+      "pureveh_0475.jpg",
+      "pureveh_0660.jpg"
+    ],
+    "reviewed": 5,
+    "withRealPeopleOrRiderVisible": 5,
+    "confirmedFalsePositiveImages": 0,
+    "note": "逐张人工查看：0309 为三轮摩托载人、0446 右侧有行人、0466 台阶上有人、0475 两人自拍、0660 右侧驾驶室内有人；均为数据集中未标注的真实人员/骑行者，不是误报。由于 708 张中没有人工确认无人的负样本，不能计算误报率，也不能据此判定 OUT-03 纯车辆反例通过；需另补真正空路/无人的纯车辆画面。"
+  }
+}

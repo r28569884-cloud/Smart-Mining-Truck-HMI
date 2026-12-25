@@ -1,5 +1,5 @@
 # 由 split_dataset.py 生成（seed=42, ratios=[0.5, 0.25, 0.25], schema=mine_road）
-path: C:/Users/<user>/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.sessions/38461970818151170/agents/m_0cwrsd1n2wK/conv_test/lm_split
+path: <split_output_dir>
 train: images/train
 val: images/val
 test: images/test

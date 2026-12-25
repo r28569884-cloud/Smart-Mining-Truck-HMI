@@ -1,13 +1,14 @@
 r"""生成交付用图表（matplotlib，需在有 matplotlib 的环境运行，例如 base anaconda）。
 
 用法：
-  D:\adaconda\python.exe -X utf8 code\tools\make_charts.py
+  <base_python>\python.exe -X utf8 code\tools\make_charts.py
 
-输出到 05_图表/：
+输出到 04_成员3交付/05_图表/：
   01_行人测距曲线与误差.png      规则引擎 d=H*0.8*图宽/框高 的分级界线与框高误差传播
   02_TTC分级仿真_V11与V20对比.png 用真实规则引擎跑“接近→静止/远离”，对比旧版卡死在 L3 与修复版解除
-  03_合成小样本试训曲线.png       仅训练链路自检的 3 轮曲线（非真实精度）
-  04_试训逐类指标.png             仅训练链路自检的逐类 P/R/mAP（非真实精度）
+  03_真实训练曲线.png             三个真实模型 25/18/20 轮损失与验证集总体指标（取自 results.csv）
+  04_真实测试集逐类指标.png       三个真实模型在 test 集的逐类 P/R/mAP50/mAP50-95
+  05_真实数据划分与类别分布.png   三套真实数据划分与各类 train/test 实例数
 """
 from __future__ import annotations
 
@@ -151,86 +152,136 @@ def chart_ttc():
     return p, rec
 
 
-def _read_results_csv():
-    p = os.path.join(ROOT, "04_训练与试训", "runs", "helmet_smoke", "results.csv")
+MODELS = [
+    ("helmet_yolo11", "eval_helmet", "头盔 helmet11（3 类）", ["helmet", "head", "person"]),
+    ("road_user_yolo11", "eval_road_user", "道路目标 road_user11（5 类）", ["pedestrian", "bicycle", "motorcycle", "vehicle", "animal"]),
+    ("road_hazard_yolo11", "eval_road_hazard", "路障/坑洞 road_hazard11（2 类）", ["roadblock", "pothole"]),
+]
+TRAIN_DIR = os.path.join(ROOT, "04_训练与试训")
+
+
+def _read_results_csv(run_name):
+    p = os.path.join(TRAIN_DIR, "runs", run_name, "results.csv")
     rows = []
     with open(p, "r", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            rows.append({k.strip(): float(v) for k, v in r.items() if k and v not in (None, "")})
+        rdr = csv.DictReader(f)
+        for r in rdr:
+            rows.append({k.strip(): float(v) for k, v in r.items() if k and k.strip() and v not in (None, "")})
     return rows
 
 
-def chart_smoke_curves():
-    rows = _read_results_csv()
-    ep = [int(r["epoch"]) for r in rows]
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6))
-    ax = axes[0]
-    ax.plot(ep, [r["train/box_loss"] for r in rows], "o-", label="train box_loss", color="#1f77b4")
-    ax.plot(ep, [r["val/box_loss"] for r in rows], "s--", label="val box_loss", color="#1f77b4", alpha=0.6)
-    ax.plot(ep, [r["train/cls_loss"] for r in rows], "o-", label="train cls_loss", color="#d62728")
-    ax.plot(ep, [r["val/cls_loss"] for r in rows], "s--", label="val cls_loss", color="#d62728", alpha=0.6)
-    ax.set_xticks(ep)
-    ax.set_xlabel("epoch")
-    ax.set_ylabel("loss")
-    ax.set_title("合成小样本 3 轮损失（链路自检，非真实精度）", fontsize=11)
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8.5)
+def chart_real_curves():
+    fig, axes = plt.subplots(3, 2, figsize=(13.5, 11.5))
+    for i, (run, _, title, _) in enumerate(MODELS):
+        rows = _read_results_csv(run)
+        ep = [int(r["epoch"]) for r in rows]
+        ax = axes[i][0]
+        ax.plot(ep, [r["train/box_loss"] for r in rows], "-", label="train box_loss", color="#1f77b4")
+        ax.plot(ep, [r["val/box_loss"] for r in rows], "--", label="val box_loss", color="#1f77b4", alpha=0.6)
+        ax.plot(ep, [r["train/cls_loss"] for r in rows], "-", label="train cls_loss", color="#d62728")
+        ax.plot(ep, [r["val/cls_loss"] for r in rows], "--", label="val cls_loss", color="#d62728", alpha=0.6)
+        ax.plot(ep, [r["train/dfl_loss"] for r in rows], "-", label="train dfl_loss", color="#2ca02c")
+        ax.plot(ep, [r["val/dfl_loss"] for r in rows], "--", label="val dfl_loss", color="#2ca02c", alpha=0.6)
+        ax.set_xlabel("epoch"); ax.set_ylabel("loss"); ax.set_title(title + " · 损失曲线", fontsize=10.5)
+        ax.grid(alpha=0.3); ax.legend(fontsize=7.5, ncol=2)
 
-    ax = axes[1]
-    ax.plot(ep, [r["metrics/precision(B)"] for r in rows], "o-", label="P", color="#2ca02c")
-    ax.plot(ep, [r["metrics/recall(B)"] for r in rows], "s-", label="R", color="#ff7f0e")
-    ax.plot(ep, [r["metrics/mAP50(B)"] for r in rows], "^-", label="mAP50", color="#1f77b4")
-    ax.plot(ep, [r["metrics/mAP50-95(B)"] for r in rows], "v-", label="mAP50-95", color="#9467bd")
-    ax.set_xticks(ep)
-    ax.set_ylim(0, 1.02)
-    ax.set_xlabel("epoch")
-    ax.set_ylabel("指标值")
-    ax.set_title("验证集总体指标（32 训练 / 8 验证，320 输入）", fontsize=11)
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8.5)
-    fig.suptitle("YOLO11n 合成小样本试训（RTX 4050 Laptop，3 轮，19.5 s）——仅证明训练→验证链路可用", fontsize=11.5)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
-    p = os.path.join(OUT, "03_合成小样本试训曲线.png")
-    fig.savefig(p)
-    plt.close(fig)
+        ax = axes[i][1]
+        ax.plot(ep, [r["metrics/precision(B)"] for r in rows], "o-", label="P", color="#2ca02c", ms=3)
+        ax.plot(ep, [r["metrics/recall(B)"] for r in rows], "s-", label="R", color="#ff7f0e", ms=3)
+        ax.plot(ep, [r["metrics/mAP50(B)"] for r in rows], "^-", label="mAP50", color="#1f77b4", ms=3)
+        ax.plot(ep, [r["metrics/mAP50-95(B)"] for r in rows], "v-", label="mAP50-95", color="#9467bd", ms=3)
+        ax.set_ylim(0, 1.02); ax.set_xlabel("epoch"); ax.set_ylabel("指标值")
+        ax.set_title(title + " · 验证集总体指标（真实数据）", fontsize=10.5)
+        ax.grid(alpha=0.3); ax.legend(fontsize=8)
+    fig.suptitle("真实数据 YOLO11n 训练曲线（RTX 4050 Laptop，输入 320，train_yolo11.py 原始 results.csv）", fontsize=12)
+    fig.tight_layout(rect=(0, 0, 1, 0.965))
+    p = os.path.join(OUT, "03_真实训练曲线.png")
+    fig.savefig(p); plt.close(fig)
     return p
 
 
-def chart_smoke_per_class():
-    p = os.path.join(ROOT, "04_训练与试训", "eval_smoke", "per_class_metrics.csv")
-    rows = list(csv.DictReader(open(p, "r", encoding="utf-8-sig")))
-    labels = [r["class"] for r in rows]
-    metrics = [("P", "P"), ("R", "R"), ("mAP50", "mAP50"), ("mAP50-95", "mAP50-95")]
-    x = range(len(labels))
-    width = 0.2
-    fig, ax = plt.subplots(figsize=(8.5, 4.4))
-    colors = ["#2ca02c", "#ff7f0e", "#1f77b4", "#9467bd"]
-    for i, (k, name) in enumerate(metrics):
-        vals = [float(r[k]) for r in rows]
-        bars = ax.bar([xi + (i - 1.5) * width for xi in x], vals, width, label=name, color=colors[i])
+def chart_real_per_class():
+    labels, p_vals, r_vals, ap50, ap5095 = [], [], [], [], []
+    for _, eval_name, _, classes in MODELS:
+        f = os.path.join(TRAIN_DIR, eval_name, "per_class_metrics.csv")
+        rows = {r["class"]: r for r in csv.DictReader(open(f, "r", encoding="utf-8-sig"))}
+        for c in classes:
+            rr = rows[c]
+            labels.append(c)
+            p_vals.append(float(rr["P"])); r_vals.append(float(rr["R"]))
+            ap50.append(float(rr["mAP50"])); ap5095.append(float(rr["mAP50-95"]))
+    x = list(range(len(labels)))
+    fig, ax = plt.subplots(figsize=(13.5, 4.9))
+    w = 0.2
+    for i, (vals, name, color) in enumerate([(p_vals, "P", "#2ca02c"), (r_vals, "R", "#ff7f0e"),
+                                             (ap50, "mAP50", "#1f77b4"), (ap5095, "mAP50-95", "#9467bd")]):
+        bars = ax.bar([xi + (i - 1.5) * w for xi in x], vals, w, label=name, color=color)
         for b, v in zip(bars, vals):
-            ax.text(b.get_x() + b.get_width() / 2, v + 0.015, "%.2f" % v, ha="center", va="bottom", fontsize=8)
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(labels)
-    ax.set_ylim(0, 1.15)
-    ax.set_ylabel("指标值（验证集 8 张，conf 按 Ultralytics 默认口径）")
-    ax.set_title("合成小样本试训逐类指标（3 轮，欠拟合）——非真实数据精度", fontsize=11)
-    ax.grid(alpha=0.3, axis="y")
-    ax.legend(fontsize=8.5, ncol=4, loc="upper left")
+            ax.text(b.get_x() + b.get_width() / 2, v + 0.012, "%.2f" % v, ha="center", va="bottom", fontsize=7)
+    ax.set_xticks(x); ax.set_xticklabels(labels, rotation=20)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("指标值")
+    ax.set_title("三个真实模型在各自 test 集上的逐类指标（Ultralytics val 口径；animal/person 测试框极少，仅作参考）", fontsize=11)
+    ax.grid(alpha=0.3, axis="y"); ax.legend(fontsize=8.5, ncol=4, loc="upper right")
     fig.tight_layout()
-    q = os.path.join(OUT, "04_试训逐类指标.png")
-    fig.savefig(q)
-    plt.close(fig)
-    return q
+    p = os.path.join(OUT, "04_真实测试集逐类指标.png")
+    fig.savefig(p); plt.close(fig)
+    return p
+
+
+def chart_split():
+    names = [("helmet", "helmet_split"), ("road_user", "road_user_split"), ("road_hazard", "road_hazard_split")]
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
+    ax = axes[0]
+    split_imgs = {}
+    split_cls = {}
+    for key, d in names:
+        rep = json.load(open(os.path.join(TRAIN_DIR, "数据清点", key + "_source", "split_report.json"), encoding="utf-8"))
+        split_imgs[key] = rep["imagesPerSplit"]
+        split_cls[key] = rep["instancesPerClass"]
+    keys = [k for k, _ in names]
+    bottom_t = [0] * len(keys); bottom_v = [0] * len(keys); bottom_te = [0] * len(keys)
+    for split, color, bottom in [("train", "#1f77b4", None), ("val", "#ff7f0e", None), ("test", "#2ca02c", None)]:
+        vals = [split_imgs[k][split] for k in keys]
+        b = ax.bar(keys, vals, bottom=[0]*len(keys) if split == "train" else (bottom_t if split == "val" else bottom_v), color=color, label=split)
+        for rect, v, bt in zip(b, vals, [0]*len(keys) if split == "train" else (bottom_t if split == "val" else bottom_v)):
+            ax.text(rect.get_x() + rect.get_width() / 2, bt + v / 2, str(v), ha="center", va="center", fontsize=8, color="white")
+        if split == "train": bottom_t = vals[:]
+        elif split == "val": bottom_v = [a + b for a, b in zip(bottom_t, vals)]
+    ax.set_title("三套真实数据集划分（按 MD5+dHash 近重簇分组，组泄漏 0）", fontsize=10.5)
+    ax.set_ylabel("图片数"); ax.legend(fontsize=8); ax.grid(alpha=0.3, axis="y")
+
+    ax = axes[1]
+    cls = [("helmet", "helmet"), ("helmet", "head"), ("helmet", "person"),
+           ("road_user", "pedestrian"), ("road_user", "bicycle"), ("road_user", "motorcycle"), ("road_user", "vehicle"), ("road_user", "animal"),
+           ("road_hazard", "roadblock"), ("road_hazard", "pothole")]
+    labels = [c for _, c in cls]
+    train_v = [split_cls[k]["train"].get(c, 0) for k, c in cls]
+    test_v = [split_cls[k]["test"].get(c, 0) for k, c in cls]
+    x = list(range(len(labels)))
+    ax.bar([i - 0.2 for i in x], train_v, 0.4, label="train 实例数", color="#1f77b4")
+    ax.bar([i + 0.2 for i in x], test_v, 0.4, label="test 实例数", color="#2ca02c")
+    for i, (a, b) in enumerate(zip(train_v, test_v)):
+        ax.text(i - 0.2, a + 60, str(a), ha="center", fontsize=7)
+        ax.text(i + 0.2, b + 60, str(b), ha="center", fontsize=7)
+    ax.set_xticks(x); ax.set_xticklabels(labels, rotation=25)
+    ax.set_ylabel("标注框实例数")
+    ax.set_title("各类别 train/test 标注框数（animal/person 明显偏少）", fontsize=10.5)
+    ax.grid(alpha=0.3, axis="y"); ax.legend(fontsize=8)
+    fig.tight_layout()
+    p = os.path.join(OUT, "05_真实数据划分与类别分布.png")
+    fig.savefig(p); plt.close(fig)
+    return p
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     p1 = chart_distance()
     p2, rec = chart_ttc()
-    p3 = chart_smoke_curves()
-    p4 = chart_smoke_per_class()
-    for p in (p1, p2, p3, p4):
+    p3 = chart_real_curves()
+    p4 = chart_real_per_class()
+    p5 = chart_split()
+    for p in (p1, p2, p3, p4, p5):
         print("saved", p, os.path.getsize(p))
     print(json.dumps(rec, ensure_ascii=False))
 

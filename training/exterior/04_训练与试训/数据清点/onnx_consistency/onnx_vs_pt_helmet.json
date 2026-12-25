@@ -1,0 +1,13 @@
+{
+  "pt": "<runs>\\helmet_yolo11\\weights\\best.pt",
+  "onnx": "models/exterior\\helmet11.onnx",
+  "imagesChecked": 80,
+  "conf": 0.3,
+  "matchIoU": 0.5,
+  "ptBoxes": 345,
+  "onnxBoxes": 345,
+  "ptBoxesMatchedByOnnx": 342,
+  "onnxBoxesMatchedByPt": 342,
+  "ptMatchRate": 0.9913,
+  "onnxMatchRate": 0.9913
+}

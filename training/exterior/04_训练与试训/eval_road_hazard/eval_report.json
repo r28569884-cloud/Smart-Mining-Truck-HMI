@@ -1,0 +1,43 @@
+{
+  "weights": "<runs>\\road_hazard_yolo11\\weights\\best.pt",
+  "data": "<work>\\road_hazard_split\\data.yaml",
+  "split": "test",
+  "imgsz": 320,
+  "conf_match": 0.3,
+  "match_iou": 0.5,
+  "overall": {
+    "P": 0.7525925998279125,
+    "R": 0.5681444991789819,
+    "mAP50": 0.63603979893461,
+    "mAP50-95": 0.3814333625877731
+  },
+  "perClass": [
+    {
+      "class": "roadblock",
+      "P": 0.8681595475987006,
+      "R": 0.7899686520376176,
+      "mAP50": 0.8436417293025422,
+      "mAP50-95": 0.5781631279452396
+    },
+    {
+      "class": "pothole",
+      "P": 0.6370256520571244,
+      "R": 0.3463203463203463,
+      "mAP50": 0.4284378685666778,
+      "mAP50-95": 0.18470359723030652
+    }
+  ],
+  "misdetections": {
+    "conf": 0.3,
+    "matchIoU": 0.5,
+    "FP": {
+      "roadblock": 80,
+      "pothole": 34
+    },
+    "FN": {
+      "roadblock": 204,
+      "pothole": 151
+    },
+    "rows": 469
+  }
+}

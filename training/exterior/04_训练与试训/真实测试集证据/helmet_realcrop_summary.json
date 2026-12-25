@@ -1,0 +1,23 @@
+{
+  "note": "真实测试图裁剪样例（非合成、非真机连续帧）；整图多人合影为主，SUSPECTED 由单 head 裁剪得到",
+  "demo": {
+    "WORN": {
+      "candidateCount": 64,
+      "usedFrames": 3,
+      "stable": "WORN",
+      "message": "连续 3 个独立采样帧结论一致（seq=[1, 2, 3]）"
+    },
+    "SUSPECTED_NO_HELMET": {
+      "candidateCount": 49,
+      "usedFrames": 3,
+      "stable": "SUSPECTED_NO_HELMET",
+      "message": "连续 3 个独立采样帧结论一致（seq=[1, 2, 3]）"
+    },
+    "UNKNOWN": {
+      "candidateCount": 43,
+      "usedFrames": 3,
+      "stable": "UNKNOWN",
+      "message": "连续 3 个独立采样帧结论一致（seq=[1, 2, 3]）"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+﻿数据集,项目,数值,说明
+工人头盔数据集.zip,图片数,5000,VOC XML 5000 个，一一对应
+工人头盔数据集.zip,标注框数,25502,helmet 18966 / head 5785 / person 751
+工人头盔数据集.zip,图像尺寸/重复,5000,416x416 附近；MD5 重复 0 组
+汽车数据集.zip,图片数,3000,"train 2100 / valid 900；6 类：car, threewheel, bus, truck, motorbike, van"
+汽车数据集.zip,标注框数,3835,YOLO txt；train 2685 / valid 1150
+汽车数据集.zip,重复/泄漏,55,MD5 重复 55 组，含 train-valid 跨集合重复；无矿卡/运石车专用文件名
+马路经典目标.zip,图片数,38922,train 32511 / valid 4246 / test 2165；36 类 COCO；300x300 已脱敏（黑块+椒盐噪声）
+马路经典目标.zip,标注框数,65465,train 54480 / valid 7255 / test 3730
+马路经典目标.zip,无标注图,660,train 567 / valid 57 / test 36
+马路经典目标.zip,重复/泄漏,336,MD5 重复 336 组 682 文件，其中跨 split 133 组
+智能驾驶ADAS.zip,图片数,903,iphone 12 459 / VIVO Y51A 444；json 842（62 张图无 json，1 个 json 无图）
+智能驾驶ADAS.zip,标注框数,1144,9 类：animal/pedestrian/pothole/speed_breaker/left_hand_curve/right_hand_curve/bridge_ahead/name_board/vehicle
+智能驾驶ADAS.zip,重复/冲突,39,MD5 重复 39 组 79 文件，同图在多类别文件夹下标注不同；合并副本标注
+四包合计,落石/路障类别,0,四包均无 rockfall/落石/岩石 标注；仅有 traffic_cone（交通锥）可作临时路障代理
+四包合计,矿卡/运石车专用样本,0,汽车数据集无 mining/dump/tipper 关键词文件名；通用 truck/van 可作车辆类训练

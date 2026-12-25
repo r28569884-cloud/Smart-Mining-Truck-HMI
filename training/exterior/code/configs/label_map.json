@@ -1,11 +1,28 @@
 {
-  "_comment": "原始标签 → 统一类别（大小写不敏感，精确匹配）。四包数据拿到后先打印真实标签表核对本文件；未列出的标签会记入转换报告并跳过，不会静默猜类。",
+  "_comment": "原始标签 → 统一类别（大小写不敏感，精确匹配）。四包数据已清点：helmet 用 VOC；road_user/road_hazard 由 prepare_real_datasets.py 显式映射并出报告；本文件供 split_dataset.py 取类别顺序。",
   "helmet": {
     "names": ["helmet", "head", "person"],
     "aliases": {
       "helmet": ["helmet", "hat", "hardhat", "hard_hat", "safety_helmet", "安全帽", "头盔", "hats"],
       "head": ["head", "no_helmet", "nohelmet", "no-hat", "bare_head", "未戴", "未戴头盔", "头部", "人头"],
       "person": ["person", "people", "worker", "human", "人", "人员", "工人", "行人"]
+    }
+  },
+  "road_user": {
+    "names": ["pedestrian", "bicycle", "motorcycle", "vehicle", "animal"],
+    "aliases": {
+      "pedestrian": ["pedestrian", "person", "people", "human", "行人", "人"],
+      "bicycle": ["bicycle", "bike", "cycle", "自行车", "单车"],
+      "motorcycle": ["motorcycle", "motorbike", "scooter", "motor", "摩托车", "电动车"],
+      "vehicle": ["vehicle", "car", "bus", "truck", "van", "threewheel", "车辆", "汽车", "卡车", "矿卡"],
+      "animal": ["animal", "sheep", "beast", "wildlife", "动物", "野兽", "牲畜", "羊"]
+    }
+  },
+  "road_hazard": {
+    "names": ["roadblock", "pothole"],
+    "aliases": {
+      "roadblock": ["roadblock", "traffic_cone", "roadblock/落石(缺样)", "路障", "锥桶", "锥形桶"],
+      "pothole": ["pothole", "crack", "坑洞", "坑洼", "裂缝"]
     }
   },
   "mine_road": {

@@ -1,0 +1,281 @@
+{
+  "dataset": "roaduser",
+  "classNames": [
+    "pedestrian",
+    "bicycle",
+    "motorcycle",
+    "vehicle",
+    "animal"
+  ],
+  "imagesConverted": 12028,
+  "sourceStats": {
+    "road": {
+      "splits": {
+        "train": {
+          "images": 32511,
+          "annotations": 54480,
+          "unmapped": {
+            "rat": 1950,
+            "red_light": 2631,
+            "yellow_light": 1653,
+            "stairs": 549,
+            "door": 1797,
+            "gun": 1806,
+            "traffic_cone": 5358,
+            "elevator": 2304,
+            "stop_sign": 1566,
+            "tree": 2172,
+            "crosswalk": 2985,
+            "green_light": 2439,
+            "Bushes": 2535,
+            "fire_hydrant": 1539,
+            "train": 1776,
+            "traffic light": 162,
+            "pothole": 933,
+            "branch": 678,
+            "bench": 72,
+            "handbag": 90,
+            "boat": 15,
+            "backpack": 63,
+            "chair": 39,
+            "umbrella": 18,
+            "suitcase": 42,
+            "clock": 3
+          },
+          "boxesPerClass": {
+            "Bus": 2265,
+            "car": 3966,
+            "motorcycle": 1812,
+            "bicycle": 2361,
+            "scooter": 1821,
+            "Truck": 246,
+            "Person": 5958,
+            "person": 822,
+            "sheep": 36,
+            "truck": 18
+          },
+          "skippedBoxes": 0,
+          "keptImages": 8205
+        },
+        "valid": {
+          "images": 4246,
+          "annotations": 7255,
+          "unmapped": {
+            "crosswalk": 354,
+            "gun": 261,
+            "rat": 247,
+            "traffic_cone": 557,
+            "Bushes": 437,
+            "green_light": 362,
+            "red_light": 293,
+            "train": 242,
+            "yellow_light": 211,
+            "elevator": 409,
+            "door": 196,
+            "pothole": 95,
+            "branch": 62,
+            "tree": 275,
+            "stop_sign": 213,
+            "fire_hydrant": 220,
+            "stairs": 39,
+            "backpack": 3,
+            "handbag": 6,
+            "bench": 3,
+            "boat": 4,
+            "traffic light": 8,
+            "clock": 2,
+            "suitcase": 5,
+            "chair": 1,
+            "umbrella": 2
+          },
+          "boxesPerClass": {
+            "car": 463,
+            "person": 43,
+            "scooter": 300,
+            "bicycle": 358,
+            "Person": 1023,
+            "Bus": 275,
+            "motorcycle": 238,
+            "Truck": 45,
+            "truck": 3
+          },
+          "skippedBoxes": 0,
+          "keptImages": 1166
+        },
+        "test": {
+          "images": 2165,
+          "annotations": 3730,
+          "unmapped": {
+            "stop_sign": 74,
+            "yellow_light": 106,
+            "green_light": 155,
+            "train": 122,
+            "door": 120,
+            "rat": 129,
+            "red_light": 134,
+            "elevator": 197,
+            "crosswalk": 186,
+            "pothole": 109,
+            "fire_hydrant": 103,
+            "traffic_cone": 237,
+            "gun": 129,
+            "tree": 101,
+            "Bushes": 221,
+            "stairs": 25,
+            "backpack": 4,
+            "handbag": 8,
+            "branch": 54,
+            "traffic light": 7,
+            "clock": 3
+          },
+          "boxesPerClass": {
+            "bicycle": 194,
+            "motorcycle": 250,
+            "Truck": 49,
+            "scooter": 147,
+            "Bus": 139,
+            "Person": 388,
+            "car": 305,
+            "person": 33,
+            "truck": 1
+          },
+          "skippedBoxes": 0,
+          "keptImages": 612
+        }
+      },
+      "mergedDuplicateFiles": 83,
+      "uniqueImages": 9900,
+      "boxesPerClassMapped": {
+        "vehicle": 7682,
+        "motorcycle": 4568,
+        "bicycle": 2913,
+        "pedestrian": 8267,
+        "animal": 36
+      },
+      "unmappedBoxes": {
+        "rat": 2326,
+        "red_light": 3058,
+        "yellow_light": 1970,
+        "stairs": 613,
+        "door": 2113,
+        "gun": 2196,
+        "traffic_cone": 6152,
+        "elevator": 2910,
+        "stop_sign": 1853,
+        "tree": 2548,
+        "crosswalk": 3525,
+        "green_light": 2956,
+        "Bushes": 3193,
+        "fire_hydrant": 1862,
+        "train": 2140,
+        "traffic light": 177,
+        "pothole": 1137,
+        "branch": 794,
+        "bench": 75,
+        "handbag": 104,
+        "boat": 19,
+        "backpack": 70,
+        "chair": 40,
+        "umbrella": 20,
+        "suitcase": 47,
+        "clock": 8
+      }
+    },
+    "vehicle": {
+      "classes": [
+        "car",
+        "threewheel",
+        "bus",
+        "truck",
+        "motorbike",
+        "van"
+      ],
+      "unmapped": {},
+      "boxesPerClass": {
+        "van": 548,
+        "car": 662,
+        "motorbike": 699,
+        "threewheel": 709,
+        "bus": 588,
+        "truck": 629
+      },
+      "imagesPerSplit": {
+        "train": 2100,
+        "valid": 900
+      },
+      "emptyLabel": 0,
+      "skippedBoxes": 0,
+      "nearDuplicateClustersAll": {
+        "imagesHashed": 2937,
+        "clusters": 2903,
+        "multiClusters": 33,
+        "filesInMultiClusters": 67,
+        "largestCluster": 3
+      },
+      "dedupUniqueImages": 2937,
+      "trainUsedForRoadUser": 2052,
+      "trainExcludedLeakToValid": 12,
+      "pureVehicleCounterexample": 708
+    },
+    "adas": {
+      "imagesTotal": 903,
+      "uniqueImageHashes": 863,
+      "mergedDuplicateImages": 40,
+      "imagesWithoutJson": 62,
+      "jsonWithoutImage": 1,
+      "unmapped": {
+        "pothole": 607,
+        "right_hand_curve": 107,
+        "left_hand_curve": 111,
+        "speed_breaker": 96,
+        "bridge_ahead": 70,
+        "name_board": 12
+      },
+      "boxesPerClass": {
+        "animal": 44,
+        "pedestrian": 88,
+        "vehicle": 8
+      },
+      "skippedShapes": {},
+      "skippedBoxes": 0,
+      "conflictMergedGroups": 39,
+      "keptImages": 76
+    }
+  },
+  "nearDuplicateClusters": {
+    "imagesHashed": 12028,
+    "clusters": 11239,
+    "multiClusters": 579,
+    "filesInMultiClusters": 1368,
+    "largestCluster": 26
+  },
+  "note": "近重聚类=dHash64 汉明距离<=4（pigeonhole 分桶+并查集），同一组只进一个 split",
+  "sourceMapping": {
+    "road": {
+      "Person/person": "pedestrian",
+      "bicycle": "bicycle",
+      "motorcycle/scooter": "motorcycle",
+      "car/Bus/bus/Truck/truck": "vehicle",
+      "sheep": "animal"
+    },
+    "vehicle": {
+      "car/bus/truck/van/threewheel": "vehicle",
+      "motorbike": "motorcycle"
+    },
+    "adas": {
+      "pedestrian": "pedestrian",
+      "animal": "animal",
+      "vehicle": "vehicle"
+    }
+  },
+  "sourceImageCounts": {
+    "road": 9900,
+    "vehicleTrain": 2052,
+    "adas": 76
+  },
+  "knownGaps": [
+    "动物类仅 road sheep(3图)+adas animal(15图，合并重复后)；无矿道野兽实拍",
+    "road 图像经脱敏处理（黑块遮挡+椒盐噪声）",
+    "矿卡/运石车：汽车数据集无矿卡专用样本，按 truck/van 等通用车辆训练"
+  ]
+}

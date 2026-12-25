@@ -1,0 +1,10 @@
+# 路障/坑洞数据配置模板（YOLO11 / v3.0 road_hazard11 同口径：2 类）
+# 注意：roadblock 类的真实样本全部是交通锥 traffic_cone（四包无落石/岩石样本），不能当落石模型
+path: REPLACE_WITH_SPLIT_OUTPUT_DIR
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: roadblock
+  1: pothole

@@ -1,0 +1,114 @@
+{
+  "testImages": 750,
+  "models": {
+    "helmet11": "helmet11.onnx",
+    "helmet3": "helmet3.onnx"
+  },
+  "gtStateCounts": {
+    "UNKNOWN": 656,
+    "WORN": 94
+  },
+  "predStateCounts_helmet11": {
+    "UNKNOWN": 670,
+    "WORN": 79,
+    "SUSPECTED_NO_HELMET": 1
+  },
+  "predStateCounts_helmet3": {
+    "UNKNOWN": 657,
+    "WORN": 88,
+    "SUSPECTED_NO_HELMET": 5
+  },
+  "cleanSingleTargetSubset": {
+    "n": 94,
+    "helmet11_accuracy": 0.6596,
+    "helmet3_accuracy": 0.6596,
+    "note": "单人(≤1 person)+单个头部/头盔框+不贴边；GT 由标注推导"
+  },
+  "confusion_helmet11": {
+    "UNKNOWN->UNKNOWN": 638,
+    "WORN->WORN": 62,
+    "WORN->UNKNOWN": 32,
+    "UNKNOWN->WORN": 17,
+    "UNKNOWN->SUSPECTED_NO_HELMET": 1
+  },
+  "confusion_helmet3": {
+    "UNKNOWN->UNKNOWN": 626,
+    "WORN->WORN": 62,
+    "WORN->SUSPECTED_NO_HELMET": 1,
+    "UNKNOWN->WORN": 26,
+    "WORN->UNKNOWN": 31,
+    "UNKNOWN->SUSPECTED_NO_HELMET": 4
+  },
+  "examples": [
+    {
+      "file": "OUT-05_WORN_hard_hat_workers2675.jpg",
+      "image": "hard_hat_workers2675.png",
+      "gtState": "WORN",
+      "predState": "WORN",
+      "reason": "固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴",
+      "dets": [
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.8869,
+          "box": [
+            136.07,
+            142.94,
+            195.56,
+            218.56
+          ]
+        }
+      ],
+      "size": [
+        416,
+        416
+      ]
+    },
+    {
+      "file": "OUT-05_UNKNOWN_hard_hat_workers1977.jpg",
+      "image": "hard_hat_workers1977.png",
+      "gtState": "UNKNOWN",
+      "predState": "UNKNOWN",
+      "reason": "检出多个头部/头盔目标，无法确认对应关系",
+      "dets": [
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.8773,
+          "box": [
+            358.25,
+            122.74,
+            413.72,
+            189.91
+          ]
+        },
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.8373,
+          "box": [
+            252.39,
+            124.01,
+            296.72,
+            182.73
+          ]
+        },
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.8261,
+          "box": [
+            207.22,
+            120.37,
+            259.75,
+            180.28
+          ]
+        }
+      ],
+      "size": [
+        416,
+        415
+      ]
+    }
+  ]
+}
