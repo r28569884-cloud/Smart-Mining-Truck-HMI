@@ -1,0 +1,24 @@
+# 矿道路侧目标数据配置模板（YOLO11，12 类：在 adas9 的 9 类基础上补 两轮车/路障 等）
+# 类别含义：
+#   pedestrian 行人 | motorcycle 摩托车 | bicycle 自行车 | animal 动物/野兽 | pothole 坑洞
+#   roadblock 路障（落石/锥桶/挡板等，按四包数据实际标签合并）| vehicle 车辆 | speed_breaker 减速带
+#   left_hand_curve 左弯道 | right_hand_curve 右弯道 | bridge_ahead 桥梁 | name_board 店招
+# 若四包数据里没有某些类（如左/右弯道、店招），可按 label_map.json 裁剪后重新编号，保持“编号→名称”一致。
+path: REPLACE_WITH_SPLIT_OUTPUT_DIR
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: pedestrian
+  1: motorcycle
+  2: bicycle
+  3: animal
+  4: pothole
+  5: roadblock
+  6: vehicle
+  7: speed_breaker
+  8: left_hand_curve
+  9: right_hand_curve
+  10: bridge_ahead
+  11: name_board

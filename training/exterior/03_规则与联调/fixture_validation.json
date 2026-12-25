@@ -1,0 +1,538 @@
+{
+  "file": "C:\\Users\\<user>\\Desktop\\成员3_车外识别与测距\\02_三组联调\\三组联调样例.json",
+  "legacyFile": "C:\\Users\\<user>\\Desktop\\成员3_车外识别与测距\\组内联调样例.json",
+  "source": "test_fixture",
+  "total": 48,
+  "passed": 48,
+  "failed": 0,
+  "groups": {
+    "样例元信息": {
+      "total": 2,
+      "pass": 2
+    },
+    "遥测": {
+      "total": 3,
+      "pass": 3
+    },
+    "灯光命令": {
+      "total": 4,
+      "pass": 4
+    },
+    "视觉事件": {
+      "total": 9,
+      "pass": 9
+    },
+    "任务时间线": {
+      "total": 7,
+      "pass": 7
+    },
+    "发车闸门": {
+      "total": 3,
+      "pass": 3
+    },
+    "风险事件": {
+      "total": 13,
+      "pass": 13
+    },
+    "危险区": {
+      "total": 1,
+      "pass": 1
+    },
+    "旧组内样例": {
+      "total": 6,
+      "pass": 6
+    }
+  },
+  "checks": [
+    {
+      "id": "META-01",
+      "group": "样例元信息",
+      "item": "source 标注为 test_fixture",
+      "expected": "test_fixture",
+      "actual": "test_fixture",
+      "pass": true,
+      "note": "全部为测试注入，不得作为实测证据"
+    },
+    {
+      "id": "META-02",
+      "group": "样例元信息",
+      "item": "不是 IoTDA 原始整包报文",
+      "expected": "组内草案格式",
+      "actual": "含 telemetryCases/lightCases/visionEvents/riskEvents",
+      "pass": true,
+      "note": "正式上报前按成员2约定字段映射"
+    },
+    {
+      "id": "TEL-01",
+      "group": "遥测",
+      "item": "在线",
+      "expected": "按上报时间和单位显示",
+      "actual": "online=True stale=False lastUpdate=2026-01-01T08:00:00+08:00 Temp=21 lampSt=OFF",
+      "pass": true,
+      "note": "在线：按上报时间和单位显示"
+    },
+    {
+      "id": "TEL-02",
+      "group": "遥测",
+      "item": "离线有缓存",
+      "expected": "保留最后一次更新时间并标过期，禁止把缓存当作新回报",
+      "actual": "online=False stale=True lastUpdate=2026-01-01T08:00:25+08:00 age=515s",
+      "pass": true,
+      "note": "离线：保留最后一次更新时间 2026-01-01T08:00:25+08:00 并标过期，禁止当作新回报"
+    },
+    {
+      "id": "TEL-03",
+      "group": "遥测",
+      "item": "无缓存",
+      "expected": "显示未知，不填零",
+      "actual": "fields 全为 None, lastUpdate=None",
+      "pass": true,
+      "note": "未知（无缓存，所有字段显示未知，不填零）"
+    },
+    {
+      "id": "LGT-01",
+      "group": "灯光命令",
+      "item": "LIGHT-01(android→ON)",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "pass": true,
+      "note": "新回报 2026-01-01T08:00:07+08:00 晚于请求 2026-01-01T08:00:05+08:00，lampSt=ON 与命令一致"
+    },
+    {
+      "id": "LGT-02",
+      "group": "灯光命令",
+      "item": "LIGHT-02(dashboard→OFF)",
+      "expected": "confirmed",
+      "actual": "confirmed",
+      "pass": true,
+      "note": "新回报 2026-01-01T08:00:25+08:00 晚于请求 2026-01-01T08:00:23+08:00，lampSt=OFF 与命令一致"
+    },
+    {
+      "id": "LGT-03",
+      "group": "灯光命令",
+      "item": "LIGHT-03(android→ON)",
+      "expected": "timeout",
+      "actual": "timeout",
+      "pass": true,
+      "note": "最后回报时间 2026-01-01T08:00:07+08:00 不晚于请求时间 2026-01-01T08:00:40+08:00（旧状态 lampSt=ON 不能当确认），超时"
+    },
+    {
+      "id": "LGT-04",
+      "group": "灯光命令",
+      "item": "LIGHT-04(dashboard→ON)",
+      "expected": "rejected",
+      "actual": "rejected",
+      "pass": true,
+      "note": "云端未受理（cloudAccepted=false），不发送命令，显示状态不变"
+    },
+    {
+      "id": "VIS-01",
+      "group": "视觉事件",
+      "item": "CHECK-01 TRUCK-01 seq=3 → WORN",
+      "expected": "accepted",
+      "actual": "accepted",
+      "pass": true,
+      "note": "source=test_fixture"
+    },
+    {
+      "id": "VIS-02",
+      "group": "视觉事件",
+      "item": "CHECK-02 TRUCK-01 seq=3 → SUSPECTED_NO_HELMET",
+      "expected": "accepted",
+      "actual": "accepted",
+      "pass": true,
+      "note": "source=test_fixture"
+    },
+    {
+      "id": "VIS-03",
+      "group": "视觉事件",
+      "item": "CHECK-03 TRUCK-01 seq=3 → UNKNOWN",
+      "expected": "accepted",
+      "actual": "accepted",
+      "pass": true,
+      "note": "source=test_fixture"
+    },
+    {
+      "id": "VIS-04",
+      "group": "视觉事件",
+      "item": "三个独立检查轮次各只有 1 帧，未达 3 帧稳定上报门槛",
+      "expected": "stable_conclusion=None",
+      "actual": "None",
+      "pass": true,
+      "note": "CHECK-03 仅收到 1 个独立采样帧（需要 3 帧）"
+    },
+    {
+      "id": "VIS-05",
+      "group": "视觉事件",
+      "item": "重放 CHECK-01 seq=3 只记录一次",
+      "expected": "拒绝：重复帧",
+      "actual": "重复帧：同一 checkId+sampleSeq 只记录一次",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "VIS-06",
+      "group": "视觉事件",
+      "item": "CHECK-03 生效后拒收 CHECK-02 的迟到结果",
+      "expected": "拒绝：迟到",
+      "actual": "迟到结果：CHECK-03 已生效，丢弃 CHECK-02 的结果",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "VIS-07",
+      "group": "视觉事件",
+      "item": "当前 CHECK-03 同一轮次切换来源 camera 被拒",
+      "expected": "拒绝：须另开 checkId",
+      "actual": "同一 checkId 不允许切换来源；切换来源须另开检查轮次",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "VIS-08",
+      "group": "视觉事件",
+      "item": "result 非枚举值被拒",
+      "expected": "拒绝：result 非法",
+      "actual": "result 非法：'OK'",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "VIS-09",
+      "group": "视觉事件",
+      "item": "当前生效轮次查询",
+      "expected": "CHECK-03 为当前轮次",
+      "actual": "current=True",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-01",
+      "group": "任务时间线",
+      "item": "08:00:00 装载/未知/司机确认=False",
+      "expected": "阶段顺序与发车条件合法",
+      "actual": "合法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-02",
+      "group": "任务时间线",
+      "item": "08:01:00 待确认/占用/司机确认=False",
+      "expected": "阶段顺序与发车条件合法",
+      "actual": "合法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-03",
+      "group": "任务时间线",
+      "item": "08:01:20 待确认/清空/司机确认=False",
+      "expected": "阶段顺序与发车条件合法",
+      "actual": "合法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-04",
+      "group": "任务时间线",
+      "item": "08:01:30 运输/清空/司机确认=True",
+      "expected": "阶段顺序与发车条件合法",
+      "actual": "合法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-05",
+      "group": "任务时间线",
+      "item": "08:06:00 卸料/清空/司机确认=True",
+      "expected": "阶段顺序与发车条件合法",
+      "actual": "合法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-06",
+      "group": "任务时间线",
+      "item": "08:07:00 完成/清空/司机确认=True",
+      "expected": "阶段顺序与发车条件合法",
+      "actual": "合法",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "TIM-07",
+      "group": "任务时间线",
+      "item": "时间线终态",
+      "expected": "完成/清空/司机确认=True",
+      "actual": "完成/清空/True",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "GATE-01",
+      "group": "发车闸门",
+      "item": "已戴帽但通道占用 → 继续等待",
+      "expected": "不放行",
+      "actual": "通道占用，继续等待（即使已戴帽也不放行）",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "GATE-02",
+      "group": "发车闸门",
+      "item": "通道清空但未司机确认 → 继续等待",
+      "expected": "不放行",
+      "actual": "通道已清空，等待司机确认",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "GATE-03",
+      "group": "发车闸门",
+      "item": "通道清空 + 司机确认 → 进入运输",
+      "expected": "放行并进入运输",
+      "actual": "司机已确认通道安全；通道清空且司机确认，进入运输",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-01",
+      "group": "风险事件",
+      "item": "PED-01 行人横穿 active dist=5.2 lvl=warning",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-02",
+      "group": "风险事件",
+      "item": "PED-01 行人横穿 cleared dist=None lvl=none",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-03",
+      "group": "风险事件",
+      "item": "ROCK-01 落石占道 active dist=None lvl=warning",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-04",
+      "group": "风险事件",
+      "item": "ROCK-01 落石占道 cleared dist=None lvl=none",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-05",
+      "group": "风险事件",
+      "item": "STOP-01 前车停驻 active dist=9.6 lvl=warning",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-06",
+      "group": "风险事件",
+      "item": "STOP-01 前车停驻 cleared dist=None lvl=none",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-07",
+      "group": "风险事件",
+      "item": "FAT-01 疲劳驾驶 active dist=None lvl=warning",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-08",
+      "group": "风险事件",
+      "item": "FAT-01 疲劳驾驶 cleared dist=None lvl=none",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-09",
+      "group": "风险事件",
+      "item": "BAG-01 交班遗留背包 active dist=None lvl=warning",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-10",
+      "group": "风险事件",
+      "item": "BAG-01 交班遗留背包 cleared dist=None lvl=none",
+      "expected": "合法",
+      "actual": "OK",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-11",
+      "group": "风险事件",
+      "item": "样例结束时无残留 active 事件",
+      "expected": "0 条",
+      "actual": "0 条",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "RSK-12",
+      "group": "风险事件",
+      "item": "PED-01 触发 5.2 m，5 秒后解除",
+      "expected": "间隔 5 s",
+      "actual": "间隔 5 s",
+      "pass": true,
+      "note": "5.2 为虚拟估值，不是报警阈值（旧组内样例为 8 秒，属另一份样例）"
+    },
+    {
+      "id": "RSK-13",
+      "group": "风险事件",
+      "item": "FAT-01 疲劳事件不带距离，5 秒后解除",
+      "expected": "dist=None, 间隔 5 s",
+      "actual": "dist=None 间隔 5 s",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "ZONE-01",
+      "group": "危险区",
+      "item": "仅框底边中点进入危险区才报入侵",
+      "expected": "命中 1 个（inside）",
+      "actual": "命中 1 个",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "LEG-01",
+      "group": "旧组内样例",
+      "item": "source 标注为 mock（虚构样例，不得作实测）",
+      "expected": "mock",
+      "actual": "mock",
+      "pass": true,
+      "note": "旧样例为 mock，变量名为 snake_case"
+    },
+    {
+      "id": "LEG-02",
+      "group": "旧组内样例",
+      "item": "08:36 离线：最后有效车况 08:30:00，空值不显示为 0",
+      "expected": "最后有效 2026-01-01T08:30:00+08:00；离线字段为空",
+      "actual": "last_valid=2026-01-01T08:30:00+08:00 offline.props=None",
+      "pass": true,
+      "note": "离线时显示最后更新时间并标过期；空值显示未知占位而非 0"
+    },
+    {
+      "id": "LEG-03",
+      "group": "旧组内样例",
+      "item": "08:00:10 lampSt OFF→ON 为模拟回读，未发送命令",
+      "expected": "states 中无命令字段",
+      "actual": "s0=OFF s1=ON 无命令字段=True",
+      "pass": true,
+      "note": "只是遥测回读，不能当作命令执行证据"
+    },
+    {
+      "id": "LEG-04",
+      "group": "旧组内样例",
+      "item": "PED-01 显示估算距离 5.2 m，8 秒后解除且距离为空",
+      "expected": "5.2 m / 8 s / 解除为空",
+      "actual": "dist=5.2 gap=8s cleared_dist=None",
+      "pass": true,
+      "note": "5.2 是虚拟估值，不是报警阈值"
+    },
+    {
+      "id": "LEG-05",
+      "group": "旧组内样例",
+      "item": "FAT-01 疲劳提醒不带距离，10 秒后解除",
+      "expected": "dist=None / 10 s",
+      "actual": "dist=None gap=10s",
+      "pass": true,
+      "note": "车内事件不显示距离"
+    },
+    {
+      "id": "LEG-06",
+      "group": "旧组内样例",
+      "item": "旧字段可映射：vehicle_id→vehicleId, event_id→eventId, estimated_distance_m→estimatedDistanceM",
+      "expected": "字段齐全",
+      "actual": "vehicle_id=DEMO-MINE-01",
+      "pass": true,
+      "note": "旧样例可单独回放，不要求改文件"
+    }
+  ],
+  "acceptedVisionEvents": 3,
+  "rejectedVisionEvents": 4,
+  "rejectedDetail": [
+    {
+      "event": {
+        "runId": "DEMO-01",
+        "taskId": "HAUL-01",
+        "vehicleId": "TRUCK-01",
+        "checkId": "CHECK-01",
+        "sampleSeq": 3,
+        "source": "test_fixture",
+        "result": "WORN",
+        "capturedAt": "2026-01-01T08:01:04+08:00"
+      },
+      "reason": "重复帧：同一 checkId+sampleSeq 只记录一次"
+    },
+    {
+      "event": {
+        "runId": "DEMO-01",
+        "taskId": "HAUL-01",
+        "vehicleId": "TRUCK-01",
+        "checkId": "CHECK-02",
+        "sampleSeq": 4,
+        "source": "test_fixture",
+        "result": "WORN",
+        "capturedAt": "2026-01-01T08:01:20+08:00"
+      },
+      "reason": "迟到结果：CHECK-03 已生效，丢弃 CHECK-02 的结果"
+    },
+    {
+      "event": {
+        "runId": "DEMO-01",
+        "taskId": "HAUL-01",
+        "vehicleId": "TRUCK-01",
+        "checkId": "CHECK-03",
+        "sampleSeq": 4,
+        "source": "camera",
+        "result": "WORN",
+        "capturedAt": "2026-01-01T08:01:04+08:00"
+      },
+      "reason": "同一 checkId 不允许切换来源；切换来源须另开检查轮次"
+    },
+    {
+      "event": {
+        "runId": "DEMO-01",
+        "taskId": "HAUL-01",
+        "vehicleId": "TRUCK-01",
+        "checkId": "CHECK-01",
+        "sampleSeq": 3,
+        "source": "test_fixture",
+        "result": "OK",
+        "capturedAt": "2026-01-01T08:01:04+08:00"
+      },
+      "reason": "result 非法：'OK'"
+    }
+  ],
+  "note": "样例全部为 test_fixture 模拟数据，本报告只验证业务规则一致性，不能作为实车/模型/云端实测证据。",
+  "generatedAt": "2026-12-25T19:06:59"
+}

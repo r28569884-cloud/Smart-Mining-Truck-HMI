@@ -1,0 +1,48 @@
+{
+  "src": "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src",
+  "schema": "mine_road",
+  "classNames": [
+    "pedestrian",
+    "motorcycle",
+    "bicycle",
+    "animal",
+    "pothole",
+    "roadblock",
+    "vehicle",
+    "speed_breaker",
+    "left_hand_curve",
+    "right_hand_curve",
+    "bridge_ahead",
+    "name_board"
+  ],
+  "imagesInTree": 5,
+  "jsonTotal": 6,
+  "converted": 4,
+  "nonLabelmeJson": 1,
+  "missingImage": [
+    "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src\\lmX_missing.json"
+  ],
+  "missingJsonImages": [
+    "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\labelme_src\\lmD_orphan.jpg"
+  ],
+  "labelsFromJsonOnly": true,
+  "synonymMerged": {
+    "person→pedestrian": 1,
+    "speed_beaker→speed_breaker": 1,
+    "car→vehicle": 1
+  },
+  "unmapped": {
+    "tree": 1
+  },
+  "skippedShapes": {
+    "point": 1
+  },
+  "zeroArea": 0,
+  "boxesPerClass": {
+    "pedestrian": 2,
+    "speed_breaker": 2,
+    "bicycle": 1,
+    "vehicle": 1
+  },
+  "missingJsonCount": 1
+}

@@ -1,0 +1,31 @@
+{
+  "_说明": " 落石占道：该示例不带估算距离（null）；矿区落石/危险区边界需单独复测。 同一 eventId 触发与解除成对；解除帧距离为 null，不填 0。",
+  "method": "POST",
+  "path": "/api/mine/hazard-events",
+  "requests": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "ROCK-01",
+      "capturedAt": "2026-01-01T08:02:10+08:00",
+      "source": "test_fixture",
+      "type": "落石占道",
+      "status": "active",
+      "estimatedDistanceM": null,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "ROCK-01",
+      "capturedAt": "2026-01-01T08:02:15+08:00",
+      "source": "test_fixture",
+      "type": "落石占道",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    }
+  ]
+}

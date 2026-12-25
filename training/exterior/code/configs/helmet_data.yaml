@@ -1,0 +1,12 @@
+# 头盔检测数据配置模板（YOLO11 / helmet3.onnx 同口径：3 类）
+# 用法：把 path 改成 split_dataset.py 的输出目录（例如 D:/mining/data/helmet_split），再传给 train_yolo11.py --data
+# 本文件是模板，不含真实数据路径，直接训练会报 dataset not found。
+path: REPLACE_WITH_SPLIT_OUTPUT_DIR
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: helmet
+  1: head
+  2: person

@@ -1,0 +1,41 @@
+{
+  "fps": 10,
+  "trueTTC_s": 4.0,
+  "approachUntilFrame": 37,
+  "switchAtFrame": 38,
+  "switchBoxHeightRatio": 0.1607,
+  "v11": {
+    "firstL3Frame": 33,
+    "levelAtFrame99": 3,
+    "stuckAtL3": true,
+    "levelSeqSample": {
+      "0": 0,
+      "20": 1,
+      "30": 2,
+      "34": 3,
+      "38": 3,
+      "39": 3,
+      "40": 3,
+      "45": 3,
+      "60": 3,
+      "99": 3
+    }
+  },
+  "v20": {
+    "firstL3Frame": 33,
+    "clearToL0Frame": 38,
+    "levelAtFrame99": 0,
+    "levelSeqSample": {
+      "0": 0,
+      "20": 1,
+      "30": 2,
+      "34": 3,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "45": 0,
+      "60": 0,
+      "99": 0
+    }
+  }
+}

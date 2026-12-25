@@ -1,0 +1,236 @@
+{
+  "models": {
+    "adas": {
+      "path": "adas9.onnx",
+      "sha256": "f52bfd6fa7af8f0f69180e3cf4aef0959a5c206f7f59a7aacf905b577b914121"
+    },
+    "helmet": {
+      "path": "helmet3.onnx",
+      "sha256": "cccaffaa883a6d534a6fcdcee1a17e4281e91359555f0d07923487aec107c94d"
+    }
+  },
+  "params": {
+    "inputSize": 320,
+    "padColor": 114,
+    "confTh": 0.3,
+    "iouTh": 0.45
+  },
+  "records": [
+    {
+      "image": "图11-10_工地安全帽.jpeg",
+      "size": [
+        416,
+        415
+      ],
+      "adasDetections": [],
+      "helmetDetections": [
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.7638,
+          "box": [
+            311.55,
+            195.54,
+            355.47,
+            247.72
+          ]
+        },
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.5005,
+          "box": [
+            131.54,
+            34.92,
+            154.79,
+            52.98
+          ]
+        },
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.4474,
+          "box": [
+            1.25,
+            208.07,
+            49.19,
+            257.26
+          ]
+        },
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.3933,
+          "box": [
+            240.24,
+            156.12,
+            261.4,
+            180.88
+          ]
+        },
+        {
+          "classId": 0,
+          "label": "helmet",
+          "confidence": 0.3392,
+          "box": [
+            131.53,
+            83.34,
+            155.99,
+            114.32
+          ]
+        }
+      ],
+      "alarmsV20": [],
+      "alarmsV11": [],
+      "helmetDecision": {
+        "state": "UNKNOWN",
+        "reason": "目标贴图像边缘，可能被截断或遮挡，请调整取景",
+        "evidence": {
+          "person": 0,
+          "head": 0,
+          "helmet": 5
+        }
+      },
+      "annotated": "02_模型对照实测\\vis_图11-10_工地安全帽.jpg"
+    },
+    {
+      "image": "图11-8_行人.jpeg",
+      "size": [
+        1265,
+        948
+      ],
+      "adasDetections": [
+        {
+          "classId": 0,
+          "label": "pedestrian",
+          "confidence": 0.3083,
+          "box": [
+            341.6,
+            335.28,
+            513.0,
+            735.24
+          ]
+        }
+      ],
+      "helmetDetections": [],
+      "alarmsV20": [
+        {
+          "kinds": "车外风险",
+          "text": "行人 · 危险，请减速避让",
+          "level": 3,
+          "tag": "f_adas_ped"
+        },
+        {
+          "kinds": "行人测距",
+          "text": "行人 约 4m，请立即减速",
+          "level": 3,
+          "tag": "f_ped_close"
+        }
+      ],
+      "alarmsV11": [
+        {
+          "kinds": "车外风险",
+          "text": "行人 · 危险，请减速避让",
+          "level": 3,
+          "tag": "f_adas_ped"
+        },
+        {
+          "kinds": "行人测距",
+          "text": "行人 约 4m，请立即减速",
+          "level": 3,
+          "tag": "f_ped_close"
+        }
+      ],
+      "helmetDecision": {
+        "state": "UNKNOWN",
+        "reason": "画面内无有效目标",
+        "evidence": {
+          "person": 0,
+          "head": 0,
+          "helmet": 0
+        }
+      },
+      "annotated": "02_模型对照实测\\vis_图11-8_行人.jpg"
+    },
+    {
+      "image": "图11-9_桥梁.jpeg",
+      "size": [
+        1265,
+        948
+      ],
+      "adasDetections": [],
+      "helmetDetections": [],
+      "alarmsV20": [],
+      "alarmsV11": [],
+      "helmetDecision": {
+        "state": "UNKNOWN",
+        "reason": "画面内无有效目标",
+        "evidence": {
+          "person": 0,
+          "head": 0,
+          "helmet": 0
+        }
+      },
+      "annotated": "02_模型对照实测\\vis_图11-9_桥梁.jpg"
+    },
+    {
+      "image": "教材_行人参考.jpeg",
+      "size": [
+        1265,
+        948
+      ],
+      "adasDetections": [
+        {
+          "classId": 0,
+          "label": "pedestrian",
+          "confidence": 0.6135,
+          "box": [
+            850.0,
+            401.68,
+            1020.72,
+            842.13
+          ]
+        }
+      ],
+      "helmetDetections": [],
+      "alarmsV20": [
+        {
+          "kinds": "车外风险",
+          "text": "行人 · 危险，请减速避让",
+          "level": 3,
+          "tag": "f_adas_ped"
+        },
+        {
+          "kinds": "行人测距",
+          "text": "行人 约 4m，请立即减速",
+          "level": 3,
+          "tag": "f_ped_close"
+        }
+      ],
+      "alarmsV11": [
+        {
+          "kinds": "车外风险",
+          "text": "行人 · 危险，请减速避让",
+          "level": 3,
+          "tag": "f_adas_ped"
+        },
+        {
+          "kinds": "行人测距",
+          "text": "行人 约 4m，请立即减速",
+          "level": 3,
+          "tag": "f_ped_close"
+        }
+      ],
+      "helmetDecision": {
+        "state": "UNKNOWN",
+        "reason": "画面内无有效目标",
+        "evidence": {
+          "person": 0,
+          "head": 0,
+          "helmet": 0
+        }
+      },
+      "annotated": "02_模型对照实测\\vis_教材_行人参考.jpg"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+﻿image,group,split,label
+sceneA_0001.jpg,sceneA,train,sceneA_0001.txt
+sceneA_0002.jpg,sceneA,train,sceneA_0002.txt
+sceneA_0003.jpg,sceneA,train,sceneA_0003.txt
+sceneB_0001.jpg,sceneB,val,sceneB_0001.txt
+sceneB_0002.jpg,sceneB,val,sceneB_0002.txt
+sceneD_0001.jpg,sceneD,train,sceneD_0001.txt
+sceneE_0001.jpg,sceneE,test,sceneE_0001.txt

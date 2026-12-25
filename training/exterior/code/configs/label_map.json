@@ -1,0 +1,29 @@
+{
+  "_comment": "原始标签 → 统一类别（大小写不敏感，精确匹配）。四包数据拿到后先打印真实标签表核对本文件；未列出的标签会记入转换报告并跳过，不会静默猜类。",
+  "helmet": {
+    "names": ["helmet", "head", "person"],
+    "aliases": {
+      "helmet": ["helmet", "hat", "hardhat", "hard_hat", "safety_helmet", "安全帽", "头盔", "hats"],
+      "head": ["head", "no_helmet", "nohelmet", "no-hat", "bare_head", "未戴", "未戴头盔", "头部", "人头"],
+      "person": ["person", "people", "worker", "human", "人", "人员", "工人", "行人"]
+    }
+  },
+  "mine_road": {
+    "names": ["pedestrian", "motorcycle", "bicycle", "animal", "pothole", "roadblock", "vehicle",
+              "speed_breaker", "left_hand_curve", "right_hand_curve", "bridge_ahead", "name_board"],
+    "aliases": {
+      "pedestrian": ["pedestrian", "person", "people", "human", "行人", "人"],
+      "motorcycle": ["motorcycle", "motorbike", "motor", "scooter", "moto", "摩托车", "电动车", "ebike", "e-bike"],
+      "bicycle": ["bicycle", "bike", "cycle", "自行车", "单车"],
+      "animal": ["animal", "beast", "wildlife", "dog", "cow", "cattle", "horse", "sheep", "goat", "动物", "野兽", "牲畜", "牛", "羊", "狗"],
+      "pothole": ["pothole", "potholes", "crack", "坑洞", "坑洼", "裂缝", "水坑"],
+      "roadblock": ["roadblock", "rock", "rockfall", "rocks", "stone", "falling_rock", "barrier", "cone", "traffic_cone", "obstacle", "debris", "路障", "落石", "石头", "障碍物", "锥桶", "锥形桶"],
+      "vehicle": ["vehicle", "car", "truck", "bus", "van", "mining_truck", "车辆", "汽车", "卡车", "矿卡"],
+      "speed_breaker": ["speed_breaker", "speed_beaker", "speedbump", "speed_bump", "减速带", "减速丘"],
+      "left_hand_curve": ["left_hand_curve", "left_curve", "left_turn", "左弯道", "左转弯"],
+      "right_hand_curve": ["right_hand_curve", "right_curve", "right_turn", "右弯道", "右转弯"],
+      "bridge_ahead": ["bridge_ahead", "bridge", "桥梁", "桥"],
+      "name_board": ["name_board", "signboard", "sign_board", "shop_sign", "店招", "招牌"]
+    }
+  }
+}

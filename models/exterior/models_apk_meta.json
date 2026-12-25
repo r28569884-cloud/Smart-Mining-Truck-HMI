@@ -1,0 +1,138 @@
+{
+  "adas": {
+    "file": "adas9.onnx",
+    "sizeBytes": 12145604,
+    "sha256": "f52bfd6fa7af8f0f69180e3cf4aef0959a5c206f7f59a7aacf905b577b914121",
+    "producer": "pytorch",
+    "graph": "main_graph",
+    "description": "",
+    "customMetadata": {
+      "date": "2026-11-06T17:55:33.439354+08:00",
+      "description": "Ultralytics adas_best model trained on C:\\Users\\Public\\adas_yolo\\ds_all_320\\data.yaml",
+      "author": "Ultralytics",
+      "version": "8.4.115",
+      "task": "detect",
+      "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "docs": "https://docs.ultralytics.com",
+      "stride": "32",
+      "head": "Detect",
+      "batch": "1",
+      "imgsz": "[320, 320]",
+      "names": "{0: 'pedestrian', 1: 'pothole', 2: 'vehicle', 3: 'animal', 4: 'speed_breaker', 5: 'left_hand_curve', 6: 'right_hand_curve', 7: 'bridge_ahead', 8: 'name_board'}",
+      "args": "{'data': None, 'batch': 1, 'fraction': 1.0, 'quantize': None, 'dynamic': False, 'simplify': True, 'opset': 12, 'nms': False}",
+      "channels": "3",
+      "end2end": "False"
+    },
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          13,
+          2100
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "onnxruntime": "1.31.0"
+  },
+  "helmet": {
+    "file": "helmet3.onnx",
+    "sizeBytes": 12140805,
+    "sha256": "cccaffaa883a6d534a6fcdcee1a17e4281e91359555f0d07923487aec107c94d",
+    "producer": "pytorch",
+    "graph": "main_graph",
+    "description": "",
+    "customMetadata": {
+      "date": "2026-11-06T17:55:34.897463+08:00",
+      "description": "Ultralytics helmet_best model trained on C:\\Users\\Public\\helmet_yolo\\ds_1200_416\\data.yaml",
+      "author": "Ultralytics",
+      "version": "8.4.115",
+      "task": "detect",
+      "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "docs": "https://docs.ultralytics.com",
+      "stride": "32",
+      "head": "Detect",
+      "batch": "1",
+      "imgsz": "[320, 320]",
+      "names": "{0: 'helmet', 1: 'head', 2: 'person'}",
+      "args": "{'data': None, 'batch': 1, 'fraction': 1.0, 'quantize': None, 'dynamic': False, 'simplify': True, 'opset': 12, 'nms': False}",
+      "channels": "3",
+      "end2end": "False"
+    },
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          7,
+          2100
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "onnxruntime": "1.31.0"
+  },
+  "apk": {
+    "file": "CarInfo-Offline-1.1.apk",
+    "sizeBytes": 210737178,
+    "sha256": "0d0074ab698083fb80fe024e44fe8fbdb33e5f22f2900ad3d349c9bb8a689b14",
+    "package": "com.chongqing.carinfo.offline",
+    "versionName": "1.1",
+    "versionCode": "2",
+    "minSdk": "30",
+    "targetSdk": "32",
+    "permissions": [
+      "android.permission.CAMERA"
+    ],
+    "activities": 1,
+    "services": 3,
+    "nativeLibs": [
+      "lib/arm64-v8a/libonnxruntime.so",
+      "lib/arm64-v8a/libonnxruntime4j_jni.so"
+    ],
+    "dexCount": 3,
+    "onnxAssets": {
+      "assets/yolov8n.onnx": {
+        "size": 12725040,
+        "sha256": "bff9451e222d2e31cfd6d08334a32af228b440926a3fb4926308be14799b608c"
+      },
+      "assets/helmet3.onnx": {
+        "size": 12140805,
+        "sha256": "cccaffaa883a6d534a6fcdcee1a17e4281e91359555f0d07923487aec107c94d"
+      },
+      "assets/adas9.onnx": {
+        "size": 12145604,
+        "sha256": "f52bfd6fa7af8f0f69180e3cf4aef0959a5c206f7f59a7aacf905b577b914121"
+      },
+      "assets/dms6_best.onnx": {
+        "size": 12142382,
+        "sha256": "1d5111aa0ef47098d2c4f758629da453b220a5873c199428f8f8ad5a0c923458"
+      }
+    }
+  }
+}

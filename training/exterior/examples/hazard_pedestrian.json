@@ -1,0 +1,31 @@
+{
+  "_说明": " 行人横穿：5.2 m 为单目高度估算的虚拟示例值，不是报警阈值（旧组内样例为 8 秒解除、5.2 m，属另一份早期 mock）。 同一 eventId 触发与解除成对；解除帧距离为 null，不填 0。",
+  "method": "POST",
+  "path": "/api/mine/hazard-events",
+  "requests": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "PED-01",
+      "capturedAt": "2026-01-01T08:02:00+08:00",
+      "source": "test_fixture",
+      "type": "行人横穿",
+      "status": "active",
+      "estimatedDistanceM": 5.2,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "PED-01",
+      "capturedAt": "2026-01-01T08:02:05+08:00",
+      "source": "test_fixture",
+      "type": "行人横穿",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+训练环境自检记录
+时间: 2026-12-25 18:31:58 +08:00
+环境: D:\adaconda\envs\torch_env_soft (conda env torch_env_soft)
+Python: Python 3.10.22
+---- nvidia-smi ----
+NVIDIA GeForce RTX 4050 Laptop GPU / Driver 616.56 / 6141 MiB
+---- 自检输出 ----
+Python 3.10.22
+torch 2.14.1+cu126
+torchvision 0.29.1+cu126
+torchaudio 2.11.0+cu126
+ultralytics 8.4.254
+CUDA 构建 12.6
+torch.cuda.is_available() True
+GPU NVIDIA GeForce RTX 4050 Laptop GPU
+GPU 张量计算通过 13
+图像和音频组件导入通过 0.29.1+cu126 2.11.0+cu126
+本次只检查基础训练环境。请另做 YOLO11 小样本试训。
+---- pip 关键包 ----
+numpy                     2.2.6
+opencv-python             5.1.0.95
+pillow                    12.3.0
+torch                     2.14.1+cu126
+torchaudio                2.11.0+cu126
+torchvision               0.29.1+cu126
+ultralytics               8.4.254
+ultralytics-thop          2.2.6

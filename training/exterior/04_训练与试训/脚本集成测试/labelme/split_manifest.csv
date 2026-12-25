@@ -1,0 +1,5 @@
+﻿image,group,split,label
+lmA_0001.jpg,lmA,val,lmA_0001.txt
+lmA_0002.jpg,lmA,val,lmA_0002.txt
+lmB_0001.jpg,lmB,train,lmB_0001.txt
+lmC_0001.jpg,lmC,test,lmC_0001.txt

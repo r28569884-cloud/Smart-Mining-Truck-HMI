@@ -1,0 +1,31 @@
+{
+  "_说明": " 前车停驻：9.6 m 为单目高度估算的虚拟示例值，不是报警阈值。 同一 eventId 触发与解除成对；解除帧距离为 null，不填 0。",
+  "method": "POST",
+  "path": "/api/mine/hazard-events",
+  "requests": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "STOP-01",
+      "capturedAt": "2026-01-01T08:02:20+08:00",
+      "source": "test_fixture",
+      "type": "前车停驻",
+      "status": "active",
+      "estimatedDistanceM": 9.6,
+      "riskLevel": "warning"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "eventId": "STOP-01",
+      "capturedAt": "2026-01-01T08:02:25+08:00",
+      "source": "test_fixture",
+      "type": "前车停驻",
+      "status": "cleared",
+      "estimatedDistanceM": null,
+      "riskLevel": "none"
+    }
+  ]
+}

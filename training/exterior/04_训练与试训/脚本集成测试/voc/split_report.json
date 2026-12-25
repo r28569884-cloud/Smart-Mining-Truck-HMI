@@ -1,0 +1,63 @@
+{
+  "schema": "mine_road",
+  "classNames": [
+    "pedestrian",
+    "motorcycle",
+    "bicycle",
+    "animal",
+    "pothole",
+    "roadblock",
+    "vehicle",
+    "speed_breaker",
+    "left_hand_curve",
+    "right_hand_curve",
+    "bridge_ahead",
+    "name_board"
+  ],
+  "seed": 42,
+  "ratios": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "totalImages": 7,
+  "imagesPerSplit": {
+    "train": 4,
+    "val": 2,
+    "test": 1
+  },
+  "groupsTotal": 4,
+  "groupsPerSplit": {
+    "train": 2,
+    "val": 1,
+    "test": 1
+  },
+  "instancesPerClass": {
+    "train": {
+      "pedestrian": 2,
+      "vehicle": 1,
+      "speed_breaker": 1,
+      "motorcycle": 1,
+      "bicycle": 1,
+      "bridge_ahead": 1,
+      "roadblock": 1
+    },
+    "val": {
+      "pedestrian": 1,
+      "vehicle": 1,
+      "pothole": 1
+    },
+    "test": {
+      "left_hand_curve": 1,
+      "right_hand_curve": 1,
+      "name_board": 1
+    }
+  },
+  "missingLabel": [],
+  "groupLeakage": [],
+  "checks": {
+    "noGroupAcrossSplits": true,
+    "allSplitsNonEmpty": true
+  },
+  "note": "分组按文件名尾部数字剥离；若文件名规则特殊，请用 --groups-csv 显式指定后重跑。"
+}

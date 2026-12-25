@@ -1,0 +1,43 @@
+{
+  "src": "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\voc_src",
+  "schema": "mine_road",
+  "classNames": [
+    "pedestrian",
+    "motorcycle",
+    "bicycle",
+    "animal",
+    "pothole",
+    "roadblock",
+    "vehicle",
+    "speed_breaker",
+    "left_hand_curve",
+    "right_hand_curve",
+    "bridge_ahead",
+    "name_board"
+  ],
+  "xmlTotal": 8,
+  "converted": 7,
+  "missingImage": [
+    "C:\\Users\\<user>\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\.sessions\\38461970818151170\\agents\\m_0cwrsd1n2wK\\conv_test\\voc_src\\Annotations\\sceneX_missing.xml"
+  ],
+  "emptyLabel": [],
+  "unmapped": {
+    "unknown_thing": 1
+  },
+  "clamped": 3,
+  "skippedBoxes": 0,
+  "boxesPerClass": {
+    "pedestrian": 3,
+    "vehicle": 2,
+    "speed_breaker": 1,
+    "motorcycle": 1,
+    "bicycle": 1,
+    "pothole": 1,
+    "bridge_ahead": 1,
+    "roadblock": 1,
+    "left_hand_curve": 1,
+    "right_hand_curve": 1,
+    "name_board": 1
+  },
+  "nameCollisions": []
+}

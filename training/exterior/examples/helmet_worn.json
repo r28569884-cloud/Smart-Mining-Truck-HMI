@@ -1,0 +1,42 @@
+{
+  "_说明": "三个连续独立采样帧（sampleSeq 1/2/3）结论一致才上报稳定结论；本文件是请求样例（test_fixture），不是真机实测。 已佩戴：头盔框覆盖头部或位于人员框上部 35% 区域，无裸头/多余头盔框。",
+  "method": "POST",
+  "path": "/api/mine/vision-events",
+  "requests": [
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "checkId": "CHECK-A01",
+      "sampleSeq": 1,
+      "source": "test_fixture",
+      "result": "WORN",
+      "capturedAt": "2026-01-01T08:01:00+08:00"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "checkId": "CHECK-A01",
+      "sampleSeq": 2,
+      "source": "test_fixture",
+      "result": "WORN",
+      "capturedAt": "2026-01-01T08:01:01+08:00"
+    },
+    {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "checkId": "CHECK-A01",
+      "sampleSeq": 3,
+      "source": "test_fixture",
+      "result": "WORN",
+      "capturedAt": "2026-01-01T08:01:02+08:00"
+    }
+  ],
+  "expected": {
+    "accepted": true,
+    "stableResult": "WORN",
+    "note": "同 checkId 下重复 sampleSeq 只记一次；切换来源须另开 checkId；旧轮次在新生效轮次之后到达应被丢弃"
+  }
+}
