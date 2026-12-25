@@ -1,0 +1,39 @@
+{
+  "method": "GET",
+  "path": "/api/hmi/latest",
+  "request": null,
+  "http": 200,
+  "response": {
+    "deviceId": "DEMO-DEVICE-01",
+    "vehicleId": "TRUCK-01",
+    "source": "test_fixture",
+    "online": false,
+    "sampleTime": "2026-12-24T19:04:20.186+08:00",
+    "stale": true,
+    "cached": true,
+    "properties": {
+      "Temp": 21,
+      "Humi": 41,
+      "Lumi": 6,
+      "carSpd": 0,
+      "btrNum": 75,
+      "egnSt": "OFF",
+      "lampSt": "OFF"
+    },
+    "units": {
+      "Temp": "℃",
+      "Humi": "%RH",
+      "Lumi": "Nits",
+      "carSpd": "km/h",
+      "btrNum": "%",
+      "egnSt": "ON/OFF",
+      "lampSt": "ON/OFF"
+    },
+    "state": "offline",
+    "serverTime": "2026-12-24T19:04:20.283+08:00",
+    "ttlSeconds": 60,
+    "verifySeconds": 2.5,
+    "lastCommand": null,
+    "error": null
+  }
+}

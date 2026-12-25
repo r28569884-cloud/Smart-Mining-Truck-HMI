@@ -1,0 +1,46 @@
+{
+  "method": "POST",
+  "path": "/api/mine/vision-events",
+  "request": {
+    "runId": "DEMO-01",
+    "taskId": "HAUL-01",
+    "vehicleId": "TRUCK-01",
+    "checkId": "CHECK-01",
+    "sampleSeq": 3,
+    "source": "test_fixture",
+    "result": "WORN",
+    "capturedAt": "2026-01-01T08:01:04+08:00"
+  },
+  "http": 201,
+  "response": {
+    "accepted": true,
+    "replayed": false,
+    "seq": 3,
+    "simulationOnly": true,
+    "task": {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "revision": 2,
+      "stage": "待确认",
+      "channel": "占用",
+      "driverConfirmed": false,
+      "checkId": "CHECK-01",
+      "inputSource": "test_fixture",
+      "vision": {
+        "runId": "DEMO-01",
+        "taskId": "HAUL-01",
+        "vehicleId": "TRUCK-01",
+        "checkId": "CHECK-01",
+        "sampleSeq": 3,
+        "source": "test_fixture",
+        "result": "WORN",
+        "capturedAt": "2026-01-01T08:01:04+08:00"
+      },
+      "loadZone": "采场",
+      "unloadZone": "破碎站",
+      "openedAt": "2026-12-24T19:04:24.490+08:00",
+      "checkSeconds": 45
+    }
+  }
+}

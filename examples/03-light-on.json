@@ -1,0 +1,42 @@
+{
+  "method": "POST",
+  "path": "/api/hmi/command",
+  "request": {
+    "vehicleId": "TRUCK-01",
+    "requestId": "LIGHT-01",
+    "client": "android",
+    "command": {
+      "service_id": "SmartCockpit",
+      "command_name": "Light",
+      "paras": {
+        "Light": "ON"
+      }
+    }
+  },
+  "http": 200,
+  "response": {
+    "deviceId": "DEMO-DEVICE-01",
+    "vehicleId": "TRUCK-01",
+    "source": "test_fixture",
+    "requestId": "LIGHT-01",
+    "client": "android",
+    "target": "ON",
+    "requestedAt": "2026-12-24T19:04:20.303+08:00",
+    "sentAt": "2026-12-24T19:04:20.313+08:00",
+    "previousSampleTime": "2026-12-24T19:04:20.300+08:00",
+    "cloudAccepted": true,
+    "acceptedObservedAt": "2026-12-24T19:04:20.320+08:00",
+    "deviceAckObservedAt": "2026-12-24T19:04:20.320+08:00",
+    "deviceResultCode": 0,
+    "boardExecutedAt": null,
+    "lastReportTime": "2026-12-24T19:04:21.053+08:00",
+    "observedLamp": "ON",
+    "confirmedSampleTime": "2026-12-24T19:04:21.053+08:00",
+    "finishedAt": "2026-12-24T19:04:21.058+08:00",
+    "status": "confirmed",
+    "error": null,
+    "message": null,
+    "httpStatus": 200,
+    "replayed": false
+  }
+}

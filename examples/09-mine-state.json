@@ -1,0 +1,407 @@
+{
+  "method": "GET",
+  "path": "/api/mine/state",
+  "request": null,
+  "http": 200,
+  "response": {
+    "vehicleId": "TRUCK-01",
+    "source": "simulation",
+    "simulationOnly": true,
+    "task": {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "revision": 8,
+      "stage": "完成",
+      "channel": "清空",
+      "driverConfirmed": true,
+      "checkId": null,
+      "inputSource": null,
+      "vision": null,
+      "loadZone": "采场",
+      "unloadZone": "破碎站",
+      "openedAt": "2026-12-24T19:04:24.499+08:00",
+      "checkSeconds": 45,
+      "checkActive": false
+    },
+    "activeRisks": [],
+    "events": [
+      {
+        "seq": 1,
+        "kind": "tasks",
+        "receivedAt": "2026-12-24T19:04:24.487+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01"
+        },
+        "stage": "装载",
+        "checkId": null,
+        "revision": 1
+      },
+      {
+        "seq": 2,
+        "kind": "progress",
+        "receivedAt": "2026-12-24T19:04:24.490+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 1,
+          "stage": "待确认",
+          "channel": "占用"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-01",
+        "revision": 2
+      },
+      {
+        "seq": 3,
+        "kind": "vision",
+        "receivedAt": "2026-12-24T19:04:24.492+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "checkId": "CHECK-01",
+          "sampleSeq": 3,
+          "source": "test_fixture",
+          "result": "WORN",
+          "capturedAt": "2026-01-01T08:01:04+08:00"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-01",
+        "revision": 2
+      },
+      {
+        "seq": 4,
+        "kind": "checks",
+        "receivedAt": "2026-12-24T19:04:24.496+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 2,
+          "source": "test_fixture"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-02",
+        "revision": 3
+      },
+      {
+        "seq": 5,
+        "kind": "vision",
+        "receivedAt": "2026-12-24T19:04:24.498+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "checkId": "CHECK-02",
+          "sampleSeq": 3,
+          "source": "test_fixture",
+          "result": "SUSPECTED_NO_HELMET",
+          "capturedAt": "2026-01-01T08:01:08+08:00"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-02",
+        "revision": 3
+      },
+      {
+        "seq": 6,
+        "kind": "checks",
+        "receivedAt": "2026-12-24T19:04:24.499+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 3,
+          "source": "test_fixture"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-03",
+        "revision": 4
+      },
+      {
+        "seq": 7,
+        "kind": "vision",
+        "receivedAt": "2026-12-24T19:04:24.500+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "checkId": "CHECK-03",
+          "sampleSeq": 3,
+          "source": "test_fixture",
+          "result": "UNKNOWN",
+          "capturedAt": "2026-01-01T08:01:12+08:00"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-03",
+        "revision": 4
+      },
+      {
+        "seq": 8,
+        "kind": "progress",
+        "receivedAt": "2026-12-24T19:04:24.513+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 4,
+          "stage": "待确认",
+          "channel": "清空"
+        },
+        "stage": "待确认",
+        "checkId": "CHECK-03",
+        "revision": 5
+      },
+      {
+        "seq": 9,
+        "kind": "departure",
+        "receivedAt": "2026-12-24T19:04:24.515+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 5,
+          "driverConfirmed": true
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 10,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.516+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "PED-01",
+          "capturedAt": "2026-01-01T08:02:00+08:00",
+          "source": "test_fixture",
+          "type": "行人横穿",
+          "status": "active",
+          "estimatedDistanceM": 5.2,
+          "riskLevel": "warning"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 11,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.533+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "PED-01",
+          "capturedAt": "2026-01-01T08:02:05+08:00",
+          "source": "test_fixture",
+          "type": "行人横穿",
+          "status": "cleared",
+          "estimatedDistanceM": null,
+          "riskLevel": "none"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 12,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.548+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "ROCK-01",
+          "capturedAt": "2026-01-01T08:03:00+08:00",
+          "source": "test_fixture",
+          "type": "落石占道",
+          "status": "active",
+          "estimatedDistanceM": null,
+          "riskLevel": "warning"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 13,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.551+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "ROCK-01",
+          "capturedAt": "2026-01-01T08:03:05+08:00",
+          "source": "test_fixture",
+          "type": "落石占道",
+          "status": "cleared",
+          "estimatedDistanceM": null,
+          "riskLevel": "none"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 14,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.553+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "STOP-01",
+          "capturedAt": "2026-01-01T08:04:00+08:00",
+          "source": "test_fixture",
+          "type": "前车停驻",
+          "status": "active",
+          "estimatedDistanceM": 9.6,
+          "riskLevel": "warning"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 15,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.555+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "STOP-01",
+          "capturedAt": "2026-01-01T08:04:05+08:00",
+          "source": "test_fixture",
+          "type": "前车停驻",
+          "status": "cleared",
+          "estimatedDistanceM": null,
+          "riskLevel": "none"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 16,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.576+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "FAT-01",
+          "capturedAt": "2026-01-01T08:05:00+08:00",
+          "source": "test_fixture",
+          "type": "疲劳驾驶",
+          "status": "active",
+          "estimatedDistanceM": null,
+          "riskLevel": "warning"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 17,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.578+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "FAT-01",
+          "capturedAt": "2026-01-01T08:05:05+08:00",
+          "source": "test_fixture",
+          "type": "疲劳驾驶",
+          "status": "cleared",
+          "estimatedDistanceM": null,
+          "riskLevel": "none"
+        },
+        "stage": "运输",
+        "checkId": null,
+        "revision": 6
+      },
+      {
+        "seq": 18,
+        "kind": "progress",
+        "receivedAt": "2026-12-24T19:04:24.580+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 6,
+          "stage": "卸料"
+        },
+        "stage": "卸料",
+        "checkId": null,
+        "revision": 7
+      },
+      {
+        "seq": 19,
+        "kind": "progress",
+        "receivedAt": "2026-12-24T19:04:24.588+08:00",
+        "body": {
+          "vehicleId": "TRUCK-01",
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "revision": 7,
+          "stage": "完成"
+        },
+        "stage": "完成",
+        "checkId": null,
+        "revision": 8
+      },
+      {
+        "seq": 20,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.589+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "BAG-01",
+          "capturedAt": "2026-01-01T08:08:00+08:00",
+          "source": "test_fixture",
+          "type": "交班遗留背包",
+          "status": "active",
+          "estimatedDistanceM": null,
+          "riskLevel": "warning"
+        },
+        "stage": "完成",
+        "checkId": null,
+        "revision": 8
+      },
+      {
+        "seq": 21,
+        "kind": "hazard",
+        "receivedAt": "2026-12-24T19:04:24.605+08:00",
+        "body": {
+          "runId": "DEMO-01",
+          "taskId": "HAUL-01",
+          "vehicleId": "TRUCK-01",
+          "eventId": "BAG-01",
+          "capturedAt": "2026-01-01T08:08:05+08:00",
+          "source": "test_fixture",
+          "type": "交班遗留背包",
+          "status": "cleared",
+          "estimatedDistanceM": null,
+          "riskLevel": "none"
+        },
+        "stage": "完成",
+        "checkId": null,
+        "revision": 8
+      }
+    ],
+    "cursor": 21,
+    "historyGap": false
+  }
+}

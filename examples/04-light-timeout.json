@@ -1,0 +1,42 @@
+{
+  "method": "POST",
+  "path": "/api/hmi/command",
+  "request": {
+    "vehicleId": "TRUCK-01",
+    "requestId": "LIGHT-03",
+    "client": "android",
+    "command": {
+      "service_id": "SmartCockpit",
+      "command_name": "Light",
+      "paras": {
+        "Light": "ON"
+      }
+    }
+  },
+  "http": 504,
+  "response": {
+    "deviceId": "DEMO-DEVICE-01",
+    "vehicleId": "TRUCK-01",
+    "source": "test_fixture",
+    "requestId": "LIGHT-03",
+    "client": "android",
+    "target": "ON",
+    "requestedAt": "2026-12-24T19:04:21.147+08:00",
+    "sentAt": "2026-12-24T19:04:21.157+08:00",
+    "previousSampleTime": "2026-12-24T19:04:21.131+08:00",
+    "cloudAccepted": true,
+    "acceptedObservedAt": "2026-12-24T19:04:21.162+08:00",
+    "deviceAckObservedAt": "2026-12-24T19:04:21.162+08:00",
+    "deviceResultCode": 0,
+    "boardExecutedAt": null,
+    "lastReportTime": "2026-12-24T19:04:21.131+08:00",
+    "observedLamp": "ON",
+    "confirmedSampleTime": null,
+    "finishedAt": "2026-12-24T19:04:23.673+08:00",
+    "status": "timeout",
+    "error": "readback_timeout",
+    "message": "尚未读到更新且一致的灯光状态，请先刷新车况。",
+    "httpStatus": 504,
+    "replayed": false
+  }
+}

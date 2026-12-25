@@ -1,0 +1,39 @@
+{
+  "method": "POST",
+  "path": "/api/mine/hazard-events",
+  "request": {
+    "runId": "DEMO-01",
+    "taskId": "HAUL-01",
+    "vehicleId": "TRUCK-01",
+    "eventId": "PED-01",
+    "capturedAt": "2026-01-01T08:02:05+08:00",
+    "source": "test_fixture",
+    "type": "行人横穿",
+    "status": "cleared",
+    "estimatedDistanceM": null,
+    "riskLevel": "none"
+  },
+  "http": 201,
+  "response": {
+    "accepted": true,
+    "replayed": false,
+    "seq": 11,
+    "simulationOnly": true,
+    "task": {
+      "runId": "DEMO-01",
+      "taskId": "HAUL-01",
+      "vehicleId": "TRUCK-01",
+      "revision": 6,
+      "stage": "运输",
+      "channel": "清空",
+      "driverConfirmed": true,
+      "checkId": null,
+      "inputSource": null,
+      "vision": null,
+      "loadZone": "采场",
+      "unloadZone": "破碎站",
+      "openedAt": "2026-12-24T19:04:24.499+08:00",
+      "checkSeconds": 45
+    }
+  }
+}
