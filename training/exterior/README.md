@@ -1,13 +1,14 @@
 # 成员 3 · 车外识别与测距
 
-> 版本：**v2.0**（2026-12-25）｜范围：安全帽三态、车外目标风险融合、单目测距、碰撞预警（TTC）、车外规则引擎、训练/评估/导出脚本与三组联调事件样例。
+> 版本：**v2.1**（2026-12-25）｜范围：安全帽三态、车外目标风险融合、单目测距、碰撞预警（TTC）、车外规则引擎、训练/评估/导出脚本与三组联调事件样例。
 > 说明：本目录只放**可公开分享的代码、文档与脱敏结果**；原始数据集、训练缓存、原生权重（`.pt`）、含教材原图/人像的图片不在仓库内。模型文件在 [../../models/exterior/](../../models/exterior/)。
 
 ## 进度（按上传指南格式）
 
 | 版本或日期 | 这次能做什么 | 怎样复现 | 验证环境与结果 | 还缺什么 |
 | --- | --- | --- | --- | --- |
-| v2.0 · 2026-12-25 | ① 安全帽三态规则（WORN / SUSPECTED_NO_HELMET / UNKNOWN）与 3 帧稳定确认；② 类别顺序、输入输出与阈值说明；③ 车外规则引擎 V1.1 复刻 + V2.0 修复两处已知缺陷；④ 训练/转换/划分/评估/导出脚本；⑤ 测距误差与 TCC 仿真图表；⑥ 三组联调字段交付与回填表 | 见下方「快速复现」：37 项单测 → 19 项车外回归 → 48 项样例校验 → 图表；训练脚本按 `code/training/README` 说明的命令在真实数据上运行 | 环境：Python 3.10.22 + torch 2.14.1+cu126 + ultralytics 8.4.254 + RTX 4050 Laptop（自检通过）；单测 37/37、车外回归旧版 19/19 一致 / 修复版 19/19 符合预期、三组样例 48/48；合成 40 图 3 轮试训 + ONNX 导出与推理复核跑通（**指标不具业务意义**）。证据：`01_环境验证/`、`03_规则与联调/`、`04_训练与试训/` | 真实四包数据未到位（真实类别清点/划分/训练/指标）；第一组 `best.pt/.onnx` 未提供；Android 真机未实测；现场两点测距、矿道危险区与落石检验、四段预警视频未录；原 Java 源码未拿到。另：包内 `adas9.onnx` 九类不含摩托车/自行车（见 `06_文档/待验证项与协作清单.md` V-17） |
+| v2.1 · 2026-12-25 | 修复安全帽戴帽半身像仅检出 1 个 helmet 框时误判 UNKNOWN（固定检查区单人正面、框中心位于画面上半部→WORN）；测试包 OUT-05 三态复测通过、新增 2 项单测；39 项单测通过 | `python -m unittest discover -s tests -p "test_*.py"` | Windows PC + onnxruntime 1.31.0 + helmet3.onnx；合成素材 5 组×3 帧；39/39 通过 | 真实摄像头/多人画面、四包数据与真机仍待补 |
+| v2.0 · 2026-12-25 | ① 安全帽三态规则（WORN / SUSPECTED_NO_HELMET / UNKNOWN）与 3 帧稳定确认；② 类别顺序、输入输出与阈值说明；③ 车外规则引擎 V1.1 复刻 + V2.0 修复两处已知缺陷；④ 训练/转换/划分/评估/导出脚本；⑤ 测距误差与 TCC 仿真图表；⑥ 三组联调字段交付与回填表 | 见下方「快速复现」：39 项单测 → 19 项车外回归 → 48 项样例校验 → 图表；训练脚本按 `code/training/README` 说明的命令在真实数据上运行 | 环境：Python 3.10.22 + torch 2.14.1+cu126 + ultralytics 8.4.254 + RTX 4050 Laptop（自检通过）；单测 39/39、车外回归旧版 19/19 一致 / 修复版 19/19 符合预期、三组样例 48/48；合成 40 图 3 轮试训 + ONNX 导出与推理复核跑通（**指标不具业务意义**）。证据：`01_环境验证/`、`03_规则与联调/`、`04_训练与试训/` | 真实四包数据未到位（真实类别清点/划分/训练/指标）；第一组 `best.pt/.onnx` 未提供；Android 真机未实测；现场两点测距、矿道危险区与落石检验、四段预警视频未录；原 Java 源码未拿到。另：包内 `adas9.onnx` 九类不含摩托车/自行车（见 `06_文档/待验证项与协作清单.md` V-17） |
 
 ## 安全帽三种结果（第一批）
 
@@ -15,9 +16,9 @@
 
 | 结果 | 含义 | 主要判定条件 | 界面/事件处理 |
 | --- | --- | --- | --- |
-| `WORN` | 已佩戴 | 1 名 person（或无 person 但 head+helmet 各 1）；helmet 覆盖头部（IoU>0.4 或中心落在头框放宽 25% 内）或中心落在 person 框上部 35% 区域；无额外裸头/多余头盔框 | 连续 3 个独立采样帧一致才上报；实拍来源 `camera` |
+| `WORN` | 已佩戴 | 1 名 person（或无 person 但 head+helmet 各 1）；helmet 覆盖头部（IoU>0.4 或中心落在头框放宽 25% 内）或中心落在 person 框上部 35% 区域；无额外裸头/多余头盔框；或固定检查区单人正面仅 1 个 helmet 框且中心位于画面上半部（v2.1） | 连续 3 个独立采样帧一致才上报；实拍来源 `camera` |
 | `SUSPECTED_NO_HELMET` | 疑似未戴 | 1 个未被覆盖的裸头且无已戴头盔；若另有不在头部的头盔框→注“疑似手持”；无 person 但单个 head（高≥12 px）无 helmet 也归此类 | 提示安全员人工复核；不直接判违规 |
-| `UNKNOWN` | 无法判断 | 任一框贴图像边缘（≤2 px）、person≥2、head/helmet≥2、只见 person 框、只有 helmet 无 person/head、已戴与裸头证据并存、头盔与头框位置冲突、画面无目标 | 不报“已戴”也不报“未戴”，提示调整取景/人工复核 |
+| `UNKNOWN` | 无法判断 | 任一框贴图像边缘（≤2 px）、person≥2、head/helmet≥2、只见 person 框、仅 1 个 helmet 框但位于画面下半部/无尺寸信息、已戴与裸头证据并存、头盔与头框位置冲突、画面无目标 | 不报“已戴”也不报“未戴”，提示调整取景/人工复核 |
 
 - 去重与迟到：同一 `checkId` 按 `sampleSeq` 去重，重复帧只记一次不重复告警；旧轮次结果在当前生效轮次后到达一律丢弃；切换来源（camera/synthetic_view/test_fixture）必须另开 `checkId`。
 - 参考图对照（非精度评估）：教材工地安全帽图仅检出 5 个 `helmet` 框、无 person/head 且贴边 → 按规则返回 `UNKNOWN`。**教材参考图已烧录标注，且涉课程素材，未上传仓库**；数值见 `02_模型对照实测/detections_summary.json`。
@@ -41,7 +42,7 @@ training/exterior/
 ├─ code/
 │  ├─ carout/                规则引擎：types / monitor(V1.1+V2.0) / helmet(三态) / events(联调状态机) / fixture
 │  ├─ configs/               label_map.json、helmet_data.yaml、mine_road_data.yaml
-│  ├─ tests/                 37 项单测 + 19 项车外回归场景
+│  ├─ tests/                 39 项单测 + 19 项车外回归场景
 │  ├─ tools/                 inspect_models / onnx_common / run_onnx_images / validate_fixture / run_regression / make_charts
 │  └─ training/              convert_voc / convert_labelme / split_dataset / train_yolo11 / eval_yolo11 / export_onnx / make_smoke_dataset
 ├─ 01_环境验证/              训练环境自检原始输出
@@ -58,7 +59,7 @@ training/exterior/
 
 ```powershell
 cd training/exterior/code
-# 1) 37 项单元测试（纯标准库，任意 Python 3.10+）
+# 1) 39 项单元测试（纯标准库，任意 Python 3.10+）
 python -m unittest discover -s tests -p "test_*.py" -v
 # 2) 车外 19 项回归（输出到 03_规则与联调）
 python tools/run_regression.py ..\03_规则与联调

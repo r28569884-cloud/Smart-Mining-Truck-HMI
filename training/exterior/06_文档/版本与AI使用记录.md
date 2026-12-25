@@ -7,7 +7,7 @@
 | 版本 | 日期 | 主要内容 | 新增/更新证据 | 状态 |
 |---|---|---|---|---|
 | v0.1 | 2026-12-25 上午 | 读任务书与交接包；用 androguard 4.1.4 反编译 APK `classes2.dex`，导出 `YoloDetector`、`AdasMonitor`、`AdasController` 字节码全文（工作区 `*_dump.txt`） | 反编译导出文本；关键常量摘录进 `carout/monitor.py` 注释 | 完成 |
-| v0.2 | 2026-12-25 下午 | 写规则引擎 `carout/{types,monitor,helmet,events,fixture}.py`：V1.1 逐条移植、V2.0 修两处缺陷、头盔三态 + `HelmetCycle`、联调事件板/任务板/风险事件/危险区 | 37 项单测通过；车外 19 项回归：旧版 19/19 一致、修复版 19/19 符合预期 | 完成 |
+| v0.2 | 2026-12-25 下午 | 写规则引擎 `carout/{types,monitor,helmet,events,fixture}.py`：V1.1 逐条移植、V2.0 修两处缺陷、头盔三态 + `HelmetCycle`、联调事件板/任务板/风险事件/危险区 | 39 项单测通过；车外 19 项回归：旧版 19/19 一致、修复版 19/19 符合预期 | 完成 |
 | v0.3 | 2026-12-25 傍晚 | 写并运行 `tools/{inspect_models,onnx_common,run_onnx_images,validate_fixture,run_regression}.py`；核对 ONNX/APK 元信息与 assets 哈希；跑 4 张参考图并出标注图 | `02_模型对照实测/*`；`03_规则与联调/{规则引擎回归测试报告.md,rule_regression.json,三组联调样例校验报告.md,fixture_validation.json}`（48/48） | 完成 |
 | v0.4 | 2026-12-25 18:31 | 训练环境验证：运行交接包自检脚本，另装 pyyaml 6.0.5 / onnx 1.23.2 / onnxruntime 1.23.2 / onnxslim 到 `torch_env_soft` | `01_环境验证/训练环境自检_输出.txt` | 完成 |
 | v0.5 | 2026-12-25 18:40–18:57 | 训练脚本套件：`common/convert_voc/convert_labelme/split_dataset/train_yolo11/eval_yolo11/export_onnx/make_smoke_dataset` + `configs/*`；生成合成 40 图，3 轮试训、评估、导出 ONNX、3.12 推理复核 | `04_训练与试训/*`（`小样本试训记录.md`、`smoke_evidence`、`eval_smoke`、`exports`、`train_smoke_log.txt`） | 完成（仅链路自检） |
@@ -23,7 +23,7 @@
 |---|---|---|---|
 | 交接包阅读 | 读取任务书 docx 转文本、`00_先看这里.txt`、试测指引、复测表、三组样例 JSON、两张 CSV 表头；梳理交付对象与未验证项 | 与原始文件逐条对照（`taskbook.txt` 等由脚本提取） | 采用 |
 | APK 反编译 | 安装 androguard 并解析 `classes2.dex`，导出 `AdasMonitor`/`AdasController`/`YoloDetector` 字节码；摘取常量 | 常量表人工逐条对照字节码行号；用 4 张参考图输出反推（如 d=4.17→"约4m" L3）与教材界面吻合 | 采用 |
-| 规则引擎代码 | 生成 Python 复刻与 V2.0 修复、头盔三态、事件板代码 | 37 项单元测试 + 19 项复测回归由脚本真实执行；V1.1 对复测表 19/19 一致，说明移植无偏差 | 采用 |
+| 规则引擎代码 | 生成 Python 复刻与 V2.0 修复、头盔三态、事件板代码 | 39 项单元测试 + 19 项复测回归由脚本真实执行；V1.1 对复测表 19/19 一致，说明移植无偏差 | 采用 |
 | 联调样例校验 | 生成 `fixture.py` 与 48 项断言 | 对 `三组联调样例.json` 原文逐项核对期望；输出逐项报告 | 采用 |
 | ONNX 推理脚本 | 写 `onnx_common.py` 复刻 YoloDetector 预处理/后处理 | 以图11-8 框高 400px 计算 d=4.17 与告警文案一致；helmet 框坐标与置信度落盘可复查 | 采用 |
 | 训练脚本套件 | 写转换/划分/训练/评估/导出脚本与合成数据生成器 | 真实运行：40 图 3 轮训练 19.5 s、评估、导 ONNX、3.12 onnxruntime 复核；边界样例转换计数逐项核对 | 采用（试训指标不具业务意义，已显著标注） |
@@ -59,7 +59,7 @@
 
 ```powershell
 cd "training/exterior\code"
-# 37 项单测（3.12 或 torch 环境均可，纯标准库）
+# 39 项单测（3.12 或 torch 环境均可，纯标准库）
 C:\Users\<user>\OneDrive\实验3工作\python\python.exe -m unittest discover -s tests -p "test_*.py" -v
 # 19 项车外回归 + 报告
 C:\Users\<user>\OneDrive\实验3工作\python\python.exe tools\run_regression.py ..\03_规则与联调

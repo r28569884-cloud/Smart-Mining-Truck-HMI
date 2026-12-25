@@ -132,6 +132,12 @@ def decide_helmet(dets, img_size=None, cfg: HelmetConfig | None = None) -> Helme
             return HelmetDecision(UNKNOWN, "头部框过小，无法判断", ev)
         return HelmetDecision(SUSPECTED_NO_HELMET, "检出裸露头部框且无安全帽框（未见人员框，建议复核）", ev)
     if len(heads) == 0 and len(helmets) == 1:
+        # 测试包 OUT-05 实测发现：固定检查区正面戴帽半身像时 helmet3 可能只输出 1 个 helmet 框
+        # （不输出 head/person）。在已提供图像尺寸、且头盔框中心位于画面上半部（头肩区域）时，
+        # 可按固定检查区“一人入镜”的前提判定 WORN；画面下半部或缺少尺寸时仍保守返回 UNKNOWN。
+        hm = helmets[0]
+        if img_size is not None and hm.cy() <= 0.5 * img_size[1]:
+            return HelmetDecision(WORN, "固定检查区内仅检出 1 个位于画面上部的安全帽框，无裸头/多余头盔证据，判定已佩戴", ev)
         return HelmetDecision(UNKNOWN, "仅检出安全帽框，缺少人员/头部对应关系，无法确认佩戴", ev)
     if len(heads) == 1 and len(helmets) == 1:
         if _covers_head(helmets[0], heads[0], cfg):

@@ -57,6 +57,15 @@ class TestHelmetThreeState(unittest.TestCase):
     def test_helmet_only_unknown(self):
         self.assertEqual(decide_helmet([D("helmet", 320, 105, 400, 190)]).state, UNKNOWN)
 
+    def test_helmet_only_upper_region_with_image_is_worn(self):
+        # 测试包 OUT-05 实测：戴帽半身像 helmet3 仅检出 1 个 helmet 框（y 87~388 / 图高 720）
+        r = decide_helmet([D("helmet", 370.03, 87.18, 608.5, 388.17)], img_size=(960, 720))
+        self.assertEqual(r.state, WORN)
+
+    def test_helmet_only_lower_region_with_image_is_unknown(self):
+        r = decide_helmet([D("helmet", 370, 420, 608, 650)], img_size=(960, 720))
+        self.assertEqual(r.state, UNKNOWN)
+
     def test_head_helmet_overlap_is_worn(self):
         dets = [D("person", 300, 100, 420, 460), D("head", 320, 105, 400, 190),
                 D("helmet", 322, 107, 398, 192)]
