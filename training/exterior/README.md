@@ -1,8 +1,10 @@
 # 成员 3 · 车外识别与测距（训练与评估）
 
+**v3.2 安卓实测更新（2026-12-26）**　在成员1 `CarInfoPhone` 基线上完成三个自训 ONNX 接入、`ExteriorReporter` 本机后台上报（`hazard-events` / `vision-events`）和合成回放联调，实测记录、截图与源码改动见 [08_安卓接入实测](08_安卓接入实测/README.md)。原模型权重保持 v3.0，未改训练。
+
 **v3.1 接入更新**　原模型权重保持 v3.0。新增 [AdasMonitorV30](code/carout/monitor.py)、[安卓预警模块](../../models/exterior/android/java/) 和 [合成回放测试](../../models/exterior/android/samples/)。使用 `events_by_model(users, hazards, width, height, ts_ms)` 获取去重后的道路事件，空列表表示未检出，`None` 表示本次没有运行该模型。旧版逐帧 `update` 接口保留作对照，不用于重复播报。安全帽连续采样调用 `HelmetCycle`。下方为成员 3 原始训练交付记录。
 
-[安卓模型下载与接入](../../models/exterior/android/) · [类别编号和逐类指标](../../models/exterior/android/classes.csv) · [训练参数汇总](04_训练与试训/训练参数汇总.csv) · [训练数据配置](04_训练与试训/data_yaml/) · [依赖版本记录](01_环境验证/requirements_torch_env_soft.txt) · [已知问题和复测分工](06_文档/车外模型联调清单.md)
+[安卓模型下载与接入](../../models/exterior/android/) · [安卓接入实测（v3.2）](08_安卓接入实测/README.md) · [类别编号和逐类指标](../../models/exterior/android/classes.csv) · [训练参数汇总](04_训练与试训/训练参数汇总.csv) · [训练数据配置](04_训练与试训/data_yaml/) · [依赖版本记录](01_环境验证/requirements_torch_env_soft.txt) · [已知问题和复测分工](06_文档/车外模型联调清单.md)
 
 训练参数汇总中的 `data.yaml` 列指向对应的配置模板。复现时请将模板里的 `<work>` 改为自己的数据工作目录，按实际位置指定预训练权重。依赖列表记录了训练机的软件包版本，安卓接入只需要模型与调用说明。
 
@@ -13,6 +15,7 @@
 
 | 版本或日期 | 这次能做什么 | 怎样复现 | 验证环境与结果 | 还缺什么 |
 | --- | --- | --- | --- | --- |
+| **v3.2 · 2026-12-26** | 在成员1 `CarInfoPhone` 中接入 `helmet11` / `road_user11` / `road_hazard11`；新增 `ExteriorReporter` 顺序上报 `hazard-events` / `vision-events`，ROAD L2/L3 升级与 cleared、HELMET 三态逐帧上报；新增合成回放联调页 | 本机后台 `M3_Alerts_Local/run_local.py --no-browser`（5080）；模拟器 `adb reverse tcp:5080 tcp:5080`，安装合并 `源码改动/` 后的 APK，`adb shell am start ... --ez openReplay true` 进入回放页点 ROAD/HELMET；详见 `08_安卓接入实测/成员1_合并说明.md` | **Android x86_64 API30 软件模拟器 + 本机后台 + 合成样例（不是真机）**：Gradle 6.1.1 构建成功；`HelmetTest: 83 checks passed`；后台最终 `cursor=27`、`activeRisks=[]`：摩托车 L2→L3 同 eventId、行人 L3（1.54 m）/cleared、摩托车停止补发 cleared 均 201；HELMET 两轮共 16 条 vision-events（含 WORN / SUSPECTED_NO_HELMET / UNKNOWN）均 201；截图 9 张见 `08_安卓接入实测/测试截图/` | 真机/实车/华为云未接；真实相机只验证预览与 `camera` 轮次建立，未完成相机推理；官方 `replay.mp4` A01–C03 回传模板未做；无实距测距；道路解除轮次到期修复需真机复跑空路解除 |
 | **v3.0 · 2026-12-25** | 用四包真实数据完成清点（47,825 图 / 95,946 框）、转换与防泄漏划分（MD5+dHash 近重簇，组泄漏 0）、训练 helmet11 / road_user11 / road_hazard11 三个 YOLO11n、test 集评估（逐类 P/R/mAP + 漏检误检清单）、ONNX 导出与 80 图 PT 一致性抽检、真实测试图规则证据；测试包重建 | `python code/training/prepare_real_datasets.py --raw <四包解压目录> --out <工作目录>` → `split_dataset.py --groups-csv ...` → `train_yolo11.py` → `eval_yolo11.py` → `export_onnx.py`；详细命令见 `README` 与报告 | RTX 4050 Laptop + torch 2.14.1+cu126 + ultralytics 8.4.254；helmet11 test P/R/mAP50=0.948/0.565/0.615，road_user11=0.810/0.500/0.556（bicycle 0.706、motorcycle 0.868、pedestrian 0.343），road_hazard11=0.753/0.568/0.636（交通锥 0.844、pothole 0.428）；ONNX 与 PT 匹配 99.13%/99.19%/100% | 落石 0 样本（roadblock 全为交通锥）、无矿卡专用样本、无手持帽/遮挡标注；pedestrian 召回仅 26.6%、pothole 33.8%、animal 0%、helmet person 0%；无安卓真机、无实距测距、无四段视频、无成员2后台联调 |
 | v2.1 · 2026-12-25 | 修复安全帽戴帽半身像仅 1 个 helmet 框误判 UNKNOWN；测试包回归说明 | `python -m unittest discover -s tests -p "test_*.py"` | 39 项单测通过、车外 19 项回归通过 | 已被 v3.0 真实数据结果替代（规则未变） |
 | v2.0 · 2026-12-25 | 安全帽三态与 3 帧确认、车外规则引擎 V1.1 复刻+V2.0 修复、转换/划分/评估/导出脚本、TTC/测距图表、三组联调字段交付 | 见「快速复现」 | 39 单测 + 19 回归 + 48 样例校验通过 | 第一组 best 模型、真机、现场测距、四段视频 |
@@ -106,6 +109,7 @@ training/exterior/
 ├─ 05_图表/                     测距误差、TTC 仿真、真实训练曲线、真实逐类指标、真实划分分布 + ttc_simulation.json
 ├─ 06_文档/                     设计章节、给成员1/2/组长、待验证项、环境/模型报告、版本与 AI 记录
 ├─ 07_回填表格/                 训练数据清单（已按真实数据回填）、联调记录、距离实测模板、四段预警素材清单
+├─ 08_安卓接入实测/             v3.2：成员1工程接入改动源码、合并说明、测试结果/截图、后台 state/日志证据
 └─ examples/                    给后台/安卓的车外事件请求样例（安全帽三态 + 3 类矿道风险触发/解除）
 ```
 

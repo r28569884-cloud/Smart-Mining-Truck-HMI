@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.chongqing.carinfo">
+
+    <!-- 矿卡 HMI 需要访问成员 2 的车况 / 灯控 HTTP 服务；默认仍为本地模拟。 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+
+    <!-- 车内安全监测需要摄像头实时取流 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" tools:node="remove" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/applogo1"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_car_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CarInfo.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".mine.MineTruckActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.CarInfo.Mine">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".mine.SafetyActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.CarInfo.NoActionBar" />
+
+        <!-- 成员3 合成回放联调页：仅由安全驾驶页内按钮启动，非导出 -->
+        <activity
+            android:name=".dms.ExteriorReplayActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.CarInfo.NoActionBar" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+    </application>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+
+
+</manifest>

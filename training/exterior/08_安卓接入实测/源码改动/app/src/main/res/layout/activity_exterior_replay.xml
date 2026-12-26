@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/sd_bg"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <!-- 左：合成回放画面 + 检测框叠加 + 告警条 -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:background="@drawable/sd_card"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/replay_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="合成回放画面"
+            android:scaleType="fitCenter" />
+
+        <com.chongqing.carinfo.dms.OverlayView
+            android:id="@+id/replay_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/replay_alarm_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="6dp"
+            android:background="@drawable/sd_alarm_bar_ok"
+            android:maxLines="2"
+            android:padding="8dp"
+            android:text="合成回放待开始"
+            android:textColor="#D6E7FF"
+            android:textSize="12sp" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="8dp"
+        android:layout_height="match_parent" />
+
+    <!-- 右：联调信息与按钮（状态区可滚动，按钮固定可见） -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/sd_card"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="车外预警 · 合成回放联调"
+            android:textColor="@color/sd_text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="成员3 · synthetic_view · 合成素材回放（非实拍）"
+            android:textColor="@color/sd_text_muted"
+            android:textSize="9sp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/replay_segment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/sd_stat_box"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="5dp"
+                    android:text="当前片段：--"
+                    android:textColor="#7FE3F2"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/replay_diag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/sd_stat_box"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="5dp"
+                    android:text="识别状态：--"
+                    android:textColor="@color/sd_text_primary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/replay_helmet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/sd_stat_box"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="5dp"
+                    android:text="安全帽三态：--"
+                    android:textColor="#F0BE6B"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/replay_risk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/sd_stat_box"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="5dp"
+                    android:text="活动风险：--"
+                    android:textColor="#FFD3D3"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/replay_sync"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/sd_stat_box"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="5dp"
+                    android:text="联调上报：待启动"
+                    android:textColor="#8CF0C4"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/replay_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text=""
+                    android:textColor="#FFD3D3"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/btn_replay_road"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/sd_chip_amber"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="▶ 开始 ROAD 回放（synthetic_view）"
+            android:textColor="#F0BE6B"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btn_replay_helmet"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/sd_chip_cyan"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="▶ 开始 HELMET 回放（固定单人）"
+            android:textColor="#7FE3F2"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btn_replay_stop"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/sd_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="■ 停止并复位"
+            android:textColor="@color/sd_text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>
