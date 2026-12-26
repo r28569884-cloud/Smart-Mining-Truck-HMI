@@ -1,4 +1,20 @@
-# 第二组后台接口与安卓调用 v2.0
+# 第二组后台接口与安卓调用
+
+## 后台 2.1 · 安卓车况与车灯
+
+按[实训板部署步骤](../../backend/MineTruck-Backend/BENCH.md)启动，在已配对手机上设置 `http://电脑的IPv4:5082`。默认车辆编号为 `TRUCK-01`。车速展示模式只读，双向灯控模式只允许已配对的手机发起车灯请求。
+
+| 请求 | 用途 |
+| --- | --- |
+| `GET /healthz` | 检查本机服务和运行模式。车辆是否在线请查车况 |
+| `GET /api/vehicle/state?vehicle_id=TRUCK-01` | 核对 `online`、`stale`、`sample_time` 及 `properties` 中的七项车况，离线或过期时属性为空 |
+| `POST /api/light` | 发送 JSON，示例为 `{"vehicle_id":"TRUCK-01","Light":"ON","request_id":"req-77829fca-71d8-4bd5-a1a5-d473c36b039b"}` |
+
+开关灯分别使用 `ON`、`OFF`。每次新操作用 `req-` 加一个全新的小写 UUID v4，同一次重试保留原编号。HTTP 202 表示已受理。等待新的有效采样，并检查 `lampSt` 与本次目标一致后，再显示成功。手机确认超时建议设为 25 秒。
+
+5082 不提供 `/api/mine` 预警接口。成员 3 和 4 调试时另用[本机 5080](../../backend/local-alerts/)。以下示例沿用 v2.0 接口格式。
+
+## v2.0 · 双客户端和场景接口
 
 下载仓库 ZIP 并解压后，用浏览器打开 [首交四例](../../examples/member2/cases.html)，再取 [JSON](../../examples/member2/initial.json)。关灯、拒绝和故障恢复见[补充记录](../../examples/member2/extra.json)。这些记录来自两个本机 HTTP 客户端。组内[后台联调样例](../../backend/MineTruck-Backend/examples/team_fixture.json)保留了最初的虚构时间线，可另行离线回放。
 

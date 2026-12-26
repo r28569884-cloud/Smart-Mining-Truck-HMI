@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车内安全 · 成员 4 联调</title>
+<link href="/m4.css" rel="stylesheet"><script src="/m4.js" defer></script></head>
+<body>
+<header><div class="w"><div><small>智驭矿卡　 /　成员 4　 /　IN-10</small><h1>车内预警联调</h1></div>
+<div class="env">本机仿真　·　不连接云端或设备</div></div></header>
+<main class="w">
+<div class="strip"><span id="conn" role="status">正在连接本机服务…</span><code id="task"></code></div>
+<p class="hint">先点下方按钮核对接口，再用安卓程序上报。按钮只发测试样例，无法验证模型是否识别正确。</p>
+<div class="cards">
+<section><small>01　驾驶员状态</small><h2>疲劳驾驶</h2><p class="rule">眨眼作对照，持续闭眼触发，恢复正常后解除。</p>
+<div class="status" id="fat">等待同步</div><div class="row"><button id="fat-on" disabled>触发测试</button><button class="alt" id="fat-off" disabled>解除测试</button></div></section>
+<section><small>02　停车交班</small><h2>交班遗留背包</h2><p class="rule">先有人和包，随后人走包留，达到门限后提醒，取回后解除。</p>
+<div class="status" id="bag">等待同步</div><div class="row"><button id="bag-on" disabled>触发测试</button><button class="alt" id="bag-off" disabled>解除测试</button></div></section>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<section class="events">
+<div class="row spread"><h2>事件与回执</h2><div class="row"><button id="export" disabled>导出 JSON</button><button id="table" class="alt" disabled>导出 CSV</button></div></div>
+<p id="overview"></p>
+<div class="clip"><table><thead><tr><th>接收时间</th><th>来源</th><th>类型</th><th>状态</th><th>HTTP</th><th>事件编号</th></tr></thead><tbody id="history"></tbody></table></div>
+<details><summary>查看当前任务、活动预警和完整回执</summary><pre id="raw"></pre></details>
+<p class="note">仅保留最近 200 次请求回执与最近 200 条场景变更。请在关闭后台前导出。来源由客户端声明，摄像头识别还需安卓界面佐证。</p></section>
+</main></body></html>

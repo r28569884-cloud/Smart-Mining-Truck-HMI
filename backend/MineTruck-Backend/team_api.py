@@ -62,6 +62,7 @@ def install_team(app,car,store,gateway,team):
     app.extensions['scene']=scene
     origin='test_fixture' if mock else ('cloud_simulator' if getattr(gateway,'simulation_only',False) else 'iotda')
     identity=dict(deviceId=device,vehicleId=vehicle,source=origin)
+    app.extensions['team_identity']=identity
     def commands():
         return [command_view(r) for r in store.commands(100)
                 if r['vehicle_alias']==vehicle and r['device_alias']==device and r['link']==gateway.source][:20]
@@ -78,6 +79,8 @@ def install_team(app,car,store,gateway,team):
         stamp=snapshot['last_valid_time'] if stale else snapshot['sample_time']
         recent=commands()
         return {**identity,'online':snapshot['online'],'sampleTime':stamp,'stale':stale,
+                **({'telemetryOnly': True} if getattr(gateway, 'telemetry_only', False) is True else {}),
+                **({'mockFault':snapshot.get('mock_fault')} if mock else {}),
                 'cached':bool(stale and stamp),'properties':{k:props.get(k) for k in FIELDS} if props else None,
                 'units':UNITS,'state':snapshot['state'],'serverTime':snapshot['server_time'],
                 'ttlSeconds':car.ttl,'verifySeconds':gateway.verify_seconds,

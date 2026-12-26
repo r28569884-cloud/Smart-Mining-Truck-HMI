@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智驭矿卡 · 车外预警联调</title><link href="/m3.css" rel="stylesheet"><script src="/m3.js" defer></script></head>
+<body><header><div><span>智驭矿卡　 /　成员 3　 /　TRUCK-01</span><h1>车外预警联调</h1><p>本地场景模拟　·　只收检测结果　·　不连接华为云或实训板</p></div></header>
+<main>
+<p id="conn" role="status">正在读取后台…</p>
+<section><h2>安全帽检查</h2><p id="round"></p><strong id="helmet">等待上报</strong>
+<div class="row"><button data-round="test_fixture">新开测试轮次</button><button data-round="camera">新开摄像头轮次</button><button data-round="synthetic_view">新开合成画面轮次</button></div>
+<p>只有测试轮次可用下方按钮注入样例。摄像头和合成画面轮次等安卓提交。每轮 10 分钟。</p>
+<div class="row"><button data-result="WORN">已佩戴</button><button data-result="SUSPECTED_NO_HELMET">疑似未佩戴</button><button data-result="UNKNOWN">无法判断</button></div>
+</section>
+<section><h2>道路风险</h2><strong id="road">等待上报</strong><p>下方按钮注入摩托车测试事件。依次点击，核对同一个事件的变化。其他来源的事件由安卓端自行解除。</p>
+<div class="row"><button id="on">1　触发 L2</button><button id="up">2　升级 L3</button><button id="off">3　解除</button></div></section>
+<p id="msg" role="alert"></p>
+<section><div class="row spread"><h2>当前任务与最近事件</h2><button id="save">导出测试记录</button></div>
+<p id="task"></p><pre id="history"></pre><details><summary>展开查看完整 JSON 与当前任务 ID</summary><pre id="raw"></pre></details>
+<p>记录只留在当前进程，最多保留最近 200 个事件。关闭服务前请先导出。测试注入的结果不能作为模型识别的实测证据。</p></section></main></body></html>

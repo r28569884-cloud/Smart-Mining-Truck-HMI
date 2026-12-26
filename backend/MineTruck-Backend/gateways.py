@@ -51,7 +51,7 @@ class MockGateway:
             self.pending = (time.monotonic() + self.delay, target)
 
     def configure(self, body, ttl):
-        require(set(body) <= {'vehicle_id','online','stage','fault','Temp','Humi'}
+        require(set(body) <= {'vehicle_id','online','stage','fault','Temp','Humi','carSpd'}
                 and len(body) > 1, '请提供模拟车的有效配置项。')
         if 'online' in body:
             require(type(body['online']) is bool, 'online 必须是布尔值。')
@@ -62,11 +62,17 @@ class MockGateway:
         for key in ('Temp', 'Humi'):
             if key in body:
                 require(type(body[key]) is int and 0 <= body[key] <= 100, '温湿度需为 0 至 100 的整数。')
+        if 'carSpd' in body:
+            require(type(body['carSpd']) is int and 0 <= body['carSpd'] <= 300,
+                    '模拟车速须为 0 至 300 的整数。')
         with self.lock:
+            if 'carSpd' in body:
+                require(body.get('online', self.online) and body.get('fault',self.fault) != 'stale',
+                        '请先将模拟车恢复在线并刷新采样。')
             self.online = body.get('online', self.online)
             self.fault = body.get('fault', self.fault)
             self.stage = body.get('stage', self.stage)
-            self.values.update({k: body[k] for k in ('Temp','Humi') if k in body})
+            self.values.update({k: body[k] for k in ('Temp','Humi','carSpd') if k in body})
             self.pending = None
             if self.online:
                 self.sample_time = now()

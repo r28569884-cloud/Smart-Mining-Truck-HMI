@@ -4,16 +4,26 @@
 
 [第二组技术文档](docs/) · [接口说明](docs/member2/interface.md) · [模拟样例](examples/) · [上传指南](CONTRIBUTING.md) · [下载本组仓库 ZIP](https://github.com/r28569884-cloud/Smart-Mining-Truck-HMI/archive/refs/heads/main.zip)
 
-**成员 1 接入车外识别**　[安卓交接包 v3.1](models/exterior/android/) 包含三个 ONNX 的下载入口、五个 Java 类、复制脚本及接入示例。先用 [48 秒合成回放](models/exterior/android/samples/) 核对预警，安卓真机联调待完成。
+## 下载后从哪里开始
+
+请先解压完整仓库，保留 `backend` 下各目录的相对位置。
+
+| 目标 | 入口 | 验证内容 |
+| --- | --- | --- |
+| 安卓接入实训板 | [后台 2.1 部署步骤](backend/MineTruck-Backend/BENCH.md) · [现场记录](docs/member2/bench-20261226.md) | 手机用 5082。车速展示和双向灯控分两轮运行 |
+| 车外预警 | [成员 3 联调页](backend/local-alerts/exterior/) · [安卓交接包 v3.1](models/exterior/android/) | 双击 `backend/local-alerts/01_exterior.cmd`，核对安全帽三态、道路风险升级和解除 |
+| 车内预警 | [成员 4 联调页](backend/local-alerts/interior/) · [安卓上报示例](backend/local-alerts/interior/android/) | 双击 `backend/local-alerts/02_interior.cmd`，核对疲劳驾驶和交班遗留背包 |
+
+两个[预警测试页](backend/local-alerts/)使用本机 5080，同一台电脑一次启动一个。它们接收事件，模型推理在安卓端完成。可先用[车外合成回放](models/exterior/android/samples/)核对预警规则。
 
 ## 成员分工与交付
 
 | 负责人 | 工作目录 | 仓库现有内容 | 后续补充 |
 | --- | --- | --- | --- |
-| 成员 1 · 安卓车机 | [Android](android/) | 车机交付说明 | 首页设计、工程、APK、接口和模型集成实测 |
-| 成员 2 · 华为云与后台 | [后台工程](backend/) | v2.0 后台、IoTDA 模拟器、配置模板及离线测试 | 实车回读、换机验证及问题复测 |
-| 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型下载与接入](models/exterior/android/) | 三个 YOLO11n 模型、安卓预警适配与合成回放 | 安卓真机联调、两点测距、动物误判和行人漏检复测 |
-| 成员 4 · 车内安全预警 | [训练与评估](training/interior/) · [模型说明](models/interior/) | 疲劳与遗留物品交付说明 | 训练评估、模型导出、正常与异常片段对照 |
+| 成员 1 · 安卓车机 | [Android](android/) | 车机接入说明、车况与灯控联调记录 | 最终版本说明、七项车况逐项核对、模型集成实测 |
+| 成员 2 · 华为云与后台 | [后台工程](backend/) | 2.1 实训板网关、IoTDA 模拟器、配置模板及离线测试 | 整合版换机复测、目标板实体灯与异常恢复验证 |
+| 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型下载与接入](models/exterior/android/) | 三个 YOLO11n 模型、安卓预警适配、合成回放与本机联调工具 | 安卓真机联调、两点测距、动物误判和行人漏检复测 |
+| 成员 4 · 车内安全预警 | [训练与评估](training/interior/) · [模型说明](models/interior/) | 车内事件联调工具与安卓上报代码 | 对齐模型版本、核对真机上的正常与异常片段 |
 
 ## 本组自测
 

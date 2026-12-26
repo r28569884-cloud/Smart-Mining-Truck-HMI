@@ -15,3 +15,13 @@ evidence/
 captures/
 device-key*
 accessKeys*
+.runtime/
+wheels/
+*.whl
+*.dll
+*.exe
+*.flag
+*.local.json
+credentials*.csv
+IN10_*.json
+exterior_RUN-*.json

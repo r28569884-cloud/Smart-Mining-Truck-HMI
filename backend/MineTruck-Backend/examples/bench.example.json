@@ -1,0 +1,10 @@
+{
+  "host": "",
+  "instance_id": "",
+  "project_id": "",
+  "device_id": "",
+  "node": "",
+  "iam_user": "",
+  "vehicleId": "TRUCK-01",
+  "deviceAlias": "LAB-TRUCK-01"
+}

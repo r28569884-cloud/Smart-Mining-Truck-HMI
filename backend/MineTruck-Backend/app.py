@@ -106,7 +106,7 @@ def create_app(*, gateway=None, db_path=None, token='', listen='127.0.0.1', ttl=
     def body():
         data = request.get_json()
         require(isinstance(data, dict), '请求体须为 JSON 对象。')
-        if data.get('vehicle_id') != VEHICLE:
+        if data.get('vehicle_id') != meta['vehicle_id']:
             raise Problem(400, 'wrong_vehicle', '必须传入正确的 vehicle_id。')
         return data
 
@@ -188,6 +188,7 @@ def create_app(*, gateway=None, db_path=None, token='', listen='127.0.0.1', ttl=
 
     if not observer:
         install_team(app, car, store, gateway, team)
+        meta['vehicle_id'] = app.extensions['team_identity']['deviceId']
         meta['team_version'] = '2.0'
     return app
 

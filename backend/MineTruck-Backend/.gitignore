@@ -6,6 +6,11 @@ __pycache__/
 .env*
 DEVICES-KEY*
 *private*.json
+*.local.json
+*.flag
+*.dll
+.runtime/
+wheels/
 cloud.json
 *.log
 *.csv

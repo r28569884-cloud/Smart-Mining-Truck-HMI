@@ -1,0 +1,40 @@
+成员 4　|　安卓可选上报示例
+
+使用范围
+本类只负责将车内预警变化发给本机后台。模型推理、持续闭眼与恢复、人员离座和物品取回判定仍由安卓模块负责。模拟接口不需要云账号。
+把 InteriorEventClient.java 放进成员 1 项目的 app/src/main/java/com/chongqing/carinfo/dms/ 目录。只在调试构建试用。无需额外引入 JSON 库。
+成员 1 原 2.0-mine 工程已启用 Java 8，最低 API 30，有 INTERNET 权限，并允许调试所用的 HTTP。新工程请在调试环境确认回环地址可访问，勿为正式版全局放宽网络限制。
+
+在仓库的 backend/local-alerts 目录双击 02_interior.cmd，等本机自检通过并启动。在已授权的安卓测试机上单独建立 USB 端口反向映射，在 Android SDK 的 platform-tools 目录运行
+.\adb.exe reverse tcp:5080 tcp:5080
+手机浏览器打开 http://127.0.0.1:5080/m4 查看页面。不要改动原有车况和灯控的服务器地址。测试结束后运行
+.\adb.exe reverse --remove tcp:5080
+
+首次接口试验
+放在接入类中，按一次测试按钮调用以下方法。这里是测试注入，不能当作识别结果。不要把网络请求放在 UI 或相机推理线程上。
+
+private final java.util.concurrent.ExecutorService alerts =
+        java.util.concurrent.Executors.newSingleThreadExecutor();
+
+private void testInterior() {
+    final long t = System.currentTimeMillis();
+    alerts.execute(() -> {
+        InteriorEventClient event = new InteriorEventClient("疲劳驾驶", "test_fixture");
+        try {
+            long a = event.update("warning", t - 5000);
+            long b = event.update("none", t);
+            android.util.Log.i("M4", event.eventId + " 触发和解除已上报 " + a + "/" + b);
+        } catch (Exception ex) {
+            android.util.Log.w("M4", event.eventId + " 未确认 " + ex.getMessage());
+        }
+    });
+}
+
+两条测试消息间隔很短，请从事件历史核对。只想看持续预警时用页面的分步按钮。结束此模块后调用 alerts.shutdown()，避免重复创建线程池。
+
+接真实判断时
+1. 对每个独立事件创建并保留一个实例。例如 new InteriorEventClient("交班遗留背包", "camera")。同一时刻的疲劳和背包使用两个不同实例。其他可用类型为“疲劳驾驶”“遗忘物品”。来源仅按实际情况使用 camera、synthetic_view 或 test_fixture。
+2. 仅在告警状态变化时发送。触发时 update("warning", t)，高风险用 update("danger", t)，恢复或取回时用同一对象 update("none", t)。解除后再次触发要新建对象。t 是该次事件发生时的 System.currentTimeMillis()，在入队前记录。同一事件各次 t 须严格递增，不能直接传帧号或视频时间。UI 更新要切回主线程。
+3. 使用同一串行工作队列。客户端首次更新时自动读本机任务的三个 ID。它固定发送 estimatedDistanceM 为 null，自动维持 eventId、任务和来源。同一事件的返回值是后台确认序号。
+4. 失败时显示“未同步”，本地告警逻辑照常工作。先核对事件编号和后台记录。hasPending() 为 true 且上次消息结果不明时，只在原任务、仍有效且网络恢复后用 retryPending() 重送原消息。未确认前勿发同一事件的下一步。若出现 400、403、409，先查字段、权限、设备时钟和任务是否已更换，不要循环重试。发生断线时请在业务层保留待处理变化，示例类没有持久化队列。
+5. 本类固定检查本机模拟环境、车号 TRUCK-01 和任务 ID。不要直接用于正式公网。只上报判断结果，不传原始图像和人员身份。

@@ -29,7 +29,7 @@ async function call(path,body){
 function paintVehicle(v){
  vehicle=v;
  const source={test_fixture:'本机模拟',cloud_simulator:'真实 IoTDA 通信，车端为模拟器',iotda:'华为云 IoTDA，须另核实板'}[v.source];
- show('source',source);show('vehicle',v.vehicleId);show('device','设备别名　'+v.deviceId);
+ show('source',v.telemetryOnly?'华为云 IoTDA · 只展示车况，灯控已关闭':source);show('vehicle',v.vehicleId);show('device','设备别名　'+v.deviceId);
  show('stamp','最后采样　'+(v.sampleTime||'未知')+'　有效期 '+v.ttlSeconds+' 秒');
  show('fresh',v.stale?((statusName[v.state]||'无有效数据')+(v.cached?'，以下为过期缓存':'，无缓存')):'在线，采样有效',v.stale);
  $('fields').classList.toggle('stale',v.stale);
@@ -39,7 +39,7 @@ function paintVehicle(v){
    number.textContent=v.properties?.[k]??'—'; box.append(number);return box
  }));
  $('faultBox').hidden=v.source!=='test_fixture';
- const stopped=v.stale||!v.online||!v.properties?.lampSt||v.lastCommand?.status==='pending';
+ const stopped=v.telemetryOnly||v.stale||!v.online||!v.properties?.lampSt||v.lastCommand?.status==='pending';
  $('on').disabled=$('off').disabled=stopped||writing;
 }
 function paintScene(s){
