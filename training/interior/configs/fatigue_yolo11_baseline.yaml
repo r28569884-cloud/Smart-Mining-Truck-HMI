@@ -1,0 +1,14 @@
+# Recorded baseline parameters. The README passes these to the training CLI.
+model: yolo11n.pt
+data: datasets/smok_phone_andsono/data.yaml
+project: runs
+name: fatigue_yolo11_baseline
+epochs: 30
+imgsz: 320
+batch: 8
+device: "0"
+workers: 2
+patience: 10
+seed: 42
+optimizer: auto
+cache: false

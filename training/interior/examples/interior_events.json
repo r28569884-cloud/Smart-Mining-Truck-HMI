@@ -1,0 +1,50 @@
+[
+  {
+    "runId": "<RUN_ID>",
+    "taskId": "<TASK_ID>",
+    "vehicleId": "<VEHICLE_ID>",
+    "eventId": "M4-FAT-EXAMPLE",
+    "type": "疲劳驾驶",
+    "source": "test_fixture",
+    "capturedAt": "2026-01-01T08:05:00+08:00",
+    "status": "active",
+    "riskLevel": "warning",
+    "estimatedDistanceM": null
+  },
+  {
+    "runId": "<RUN_ID>",
+    "taskId": "<TASK_ID>",
+    "vehicleId": "<VEHICLE_ID>",
+    "eventId": "M4-FAT-EXAMPLE",
+    "type": "疲劳驾驶",
+    "source": "test_fixture",
+    "capturedAt": "2026-01-01T08:05:05+08:00",
+    "status": "cleared",
+    "riskLevel": "none",
+    "estimatedDistanceM": null
+  },
+  {
+    "runId": "<RUN_ID>",
+    "taskId": "<TASK_ID>",
+    "vehicleId": "<VEHICLE_ID>",
+    "eventId": "M4-BAG-EXAMPLE",
+    "type": "交班遗留背包",
+    "source": "test_fixture",
+    "capturedAt": "2026-01-01T08:05:10+08:00",
+    "status": "active",
+    "riskLevel": "warning",
+    "estimatedDistanceM": null
+  },
+  {
+    "runId": "<RUN_ID>",
+    "taskId": "<TASK_ID>",
+    "vehicleId": "<VEHICLE_ID>",
+    "eventId": "M4-BAG-EXAMPLE",
+    "type": "交班遗留背包",
+    "source": "test_fixture",
+    "capturedAt": "2026-01-01T08:05:15+08:00",
+    "status": "cleared",
+    "riskLevel": "none",
+    "estimatedDistanceM": null
+  }
+]

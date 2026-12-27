@@ -1,0 +1,12 @@
+# Dataset layout template. Prepare the data to generate a local data.yaml,
+# or set path to the absolute root of an authorized copy before using this file.
+path: /path/to/processed/smok_phone_andsono
+train: train/images
+val: valid/images
+test: test/images
+names:
+  0: Open Eye
+  1: Closed Eye
+  2: Cigarette
+  3: Phone
+  4: Seatbelt
