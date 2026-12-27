@@ -1,0 +1,2 @@
+rootProject.name = "CarInfoPhone"
+include ':app'

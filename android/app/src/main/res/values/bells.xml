@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="bellname">
+    <item>影视</item>
+    <item>海阔天空</item>
+     <item>志愿军</item>
+    <item>少林足球</item>
+     <item>抗美援朝</item>
+        <item>朗读者</item>
+    </array>
+</resources>

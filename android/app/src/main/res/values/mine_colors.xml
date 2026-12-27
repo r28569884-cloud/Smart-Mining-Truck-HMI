@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mine_bg">#050D14</color>
+    <color name="mine_bg2">#07141D</color>
+    <color name="mine_panel">#0C1C27</color>
+    <color name="mine_panel2">#0A1821</color>
+    <color name="mine_line">#173544</color>
+    <color name="mine_line2">#214B5C</color>
+    <color name="mine_text">#E9F5F8</color>
+    <color name="mine_muted">#7E9CAB</color>
+    <color name="mine_dim">#4E6D7D</color>
+    <color name="mine_cyan">#31D7F2</color>
+    <color name="mine_cyan2">#129DB8</color>
+    <color name="mine_teal">#22DCB4</color>
+    <color name="mine_amber">#FFBE4D</color>
+    <color name="mine_red">#FF6666</color>
+    <color name="mine_green">#42E6A4</color>
+    <color name="mine_nav">#9CB8C5</color>
+</resources>

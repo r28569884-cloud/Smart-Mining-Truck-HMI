@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    主框架：左侧彩色导航标签 + 右侧内容区。
+    每个导航项都是同样大小的圆角标签（不再出现首项方形、其他项椭圆的情况），
+    颜色由 NavTabsStyler 按“选中 / 按下 / 默认”三种状态统一着色。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#08111F"
+    android:orientation="horizontal"
+    tools:context=".MainActivity">
+
+    <!-- 左侧功能导航 -->
+    <RadioGroup
+        android:id="@+id/tabs_rg"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/bg_nav_bar"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <RadioButton
+            android:id="@+id/tab_rb_main"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:checked="true"
+            android:drawableTop="@drawable/ic_nav_dashboard"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="主页面"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_a"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:checked="false"
+            android:drawableTop="@drawable/ic_env_thermo"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="温湿度监控"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_b"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_snow"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="空调管理"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_c"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_door"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="车门管理"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_d"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_light"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="车灯管理"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_e"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_main_speed"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="车速管理"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_g"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_play"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="多媒体"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_h"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_tire"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="胎压管理"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_i"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_shield"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="安全驾驶"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+
+        <RadioButton
+            android:id="@+id/tab_rb_j"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:button="@null"
+            android:drawableTop="@drawable/ic_nav_antenna"
+            android:drawablePadding="4dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="V2X通信"
+            android:textColor="#B9CBDD"
+            android:textSize="15sp" />
+    </RadioGroup>
+
+    <!-- 右侧内容区：导航栏占 1/9，比之前略窄 -->
+    <FrameLayout
+        android:id="@+id/tab_content"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="8"
+        android:background="#0B1626" />
+
+</LinearLayout>

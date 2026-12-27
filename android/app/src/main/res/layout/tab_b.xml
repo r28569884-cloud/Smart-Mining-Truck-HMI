@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    空调管理页。
+    原来所有控件都用 layout_x / layout_y 钉死坐标；
+    现在改为上下两段：上部留白显示车内背景，下部控制区用 LinearLayout
+    按权重分成“温度 / 前排出风”“车机入口”“湿度 / 后排出风”三块。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bjb"
+    android:orientation="vertical"
+    tools:context=".TabBFm">
+
+    <!-- 上部留白：按权重占 1/3 高度，用来露出车内背景 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 下部控制区：占 2/3 高度，内部再按宽度三等分 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp">
+
+        <!-- 左块：温度 + 前排出风 + 风扇滑条 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="bottom|center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTempb1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Temp1"
+                android:textColor="@color/white"
+                android:textSize="30sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ToggleButton
+                    android:id="@+id/toggle_ac"
+                    android:layout_width="81dp"
+                    android:layout_height="73dp"
+                    android:background="@drawable/b1"
+                    android:text="开"
+                    android:textOff=""
+                    android:textOn="" />
+
+                <ToggleButton
+                    android:id="@+id/toggle_front_frog"
+                    android:layout_width="120dp"
+                    android:layout_height="80dp"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/b3"
+                    android:text="开"
+                    android:textOff=""
+                    android:textOn="" />
+            </LinearLayout>
+
+            <!-- 默认隐藏的风扇档位滑条，点击风扇图标后显示，高度随屏幕自适应 -->
+            <com.chongqing.carinfo.VerticalSeekBar2
+                android:id="@+id/vpb_speedFAN"
+                style="@style/Widget.AppCompat.SeekBar.Discrete"
+                android:layout_width="50dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:background="#8DBAD8"
+                android:max="8"
+                android:progress="0"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/imgb"
+                android:layout_width="69dp"
+                android:layout_height="71dp"
+                android:layout_marginTop="12dp"
+                android:background="#00000000"
+                android:src="@drawable/fen1" />
+        </LinearLayout>
+
+        <!-- 中块：车机（QQ 音乐）入口 -->
+        <ImageButton
+            android:id="@+id/bb"
+            android:layout_width="71dp"
+            android:layout_height="63dp"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:background="#00000000"
+            android:src="@drawable/logo1" />
+
+        <!-- 右块：湿度 + 后排出风 + 温度滑条 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="bottom|center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvHumib1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Humi1"
+                android:textColor="@color/white"
+                android:textSize="30sp" />
+
+            <ToggleButton
+                android:id="@+id/toggle_back_frog"
+                android:layout_width="100dp"
+                android:layout_height="80dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/b2"
+                android:textOff=""
+                android:textOn="" />
+
+            <!-- 默认隐藏的温度滑条，点击温度图标后显示，高度随屏幕自适应 -->
+            <com.chongqing.carinfo.VerticalSeekBar2
+                android:id="@+id/vpb_speedTEMP"
+                style="@style/Widget.AppCompat.SeekBar.Discrete"
+                android:layout_width="50dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:background="#7CA5C1"
+                android:max="8"
+                android:progress="0"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/imgb2"
+                android:layout_width="77dp"
+                android:layout_height="67dp"
+                android:layout_marginTop="12dp"
+                android:background="#00000000"
+                android:src="@drawable/temp1" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
