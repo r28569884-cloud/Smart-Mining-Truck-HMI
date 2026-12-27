@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="red">#EA4141</color>
+    <color name="green">#AEEA00</color>
+    <color name="tab_selected_bg">#C4E1E1</color>
+    <color name="btn_Background">#0000</color>
+    <color name="purple_2001">#85E4FC</color>
+    <color name="purple_5001">#69A39D</color>
+
+    <!-- 安全驾驶页面（车内安全 / 车外安全）配色 -->
+    <color name="sd_text_primary">#F2F6FC</color>
+    <color name="sd_text_secondary">#93A9C6</color>
+    <color name="sd_text_muted">#5F7796</color>
+    <color name="sd_text_dark">#06121F</color>
+    <color name="sd_accent_cyan">#22D3EE</color>
+    <color name="sd_accent_blue">#3B82F6</color>
+    <color name="sd_accent_green">#34D399</color>
+    <color name="sd_accent_violet">#A78BFA</color>
+    <color name="sd_accent_amber">#F5A524</color>
+    <color name="sd_accent_orange">#FB923C</color>
+    <color name="sd_accent_rose">#F87171</color>
+    <color name="sd_accent_teal">#14B8A6</color>
+
+    <!-- 温湿度监控页面配色 -->
+    <color name="env_text_primary">#F5FAFF</color>
+    <color name="env_text_secondary">#9FB6CC</color>
+    <color name="env_text_muted">#6F859C</color>
+    <color name="env_accent_teal">#62E3D8</color>
+    <color name="env_accent_amber">#FFC46B</color>
+    <color name="env_incar_start">#1F4C58</color>
+    <color name="env_incar_end">#0F222C</color>
+    <color name="env_incar_stroke">#3D6E7A</color>
+    <color name="env_outdoor_start">#4A3A24</color>
+    <color name="env_outdoor_end">#201810</color>
+    <color name="env_outdoor_stroke">#7A5F37</color>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 温湿度页背景：深色渐变 + 右上青色光晕 + 左下蓝色光晕，替代原来带固定文字的美术图 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="#0E1F33"
+                android:endColor="#071018"
+                android:startColor="#08111F"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.82"
+                android:centerY="0.05"
+                android:endColor="#00000000"
+                android:gradientRadius="520dp"
+                android:startColor="#3348D1C8"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.1"
+                android:centerY="0.95"
+                android:endColor="#00000000"
+                android:gradientRadius="460dp"
+                android:startColor="#222F6BFF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+</layer-list>

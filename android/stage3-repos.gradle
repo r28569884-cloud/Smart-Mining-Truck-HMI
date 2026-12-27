@@ -1,0 +1,21 @@
+// The Android plugin is already in this workspace's cache.
+def configureSources = { repos ->
+    repos.clear()
+    repos.google {
+        content {
+            includeGroupByRegex 'com[.]android([.].*)?'
+            includeGroupByRegex 'androidx([.].*)?'
+            includeGroup 'com.google.android'
+            includeGroupByRegex 'com[.]google[.]android[.].*'
+            includeGroup 'com.google.testing.platform'
+            includeGroup 'com.google.mediapipe'
+            includeGroup 'com.google.mlkit'
+            includeGroupByRegex 'com[.]google[.]firebase([.].*)?'
+        }
+    }
+    repos.mavenCentral()
+}
+allprojects { prj ->
+    prj.beforeEvaluate { configureSources(prj.buildscript.repositories) }
+    prj.afterEvaluate { configureSources(prj.repositories) }
+}

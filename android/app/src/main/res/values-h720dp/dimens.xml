@@ -1,0 +1,4 @@
+<resources>
+    <!-- 高度 >= 720dp 的平板（横屏 1280x800、1920x1200 等）使用正常字号 -->
+    <dimen name="nav_text_size">20sp</dimen>
+</resources>

@@ -1,0 +1,1452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mine_bg"
+    tools:context=".mine.MineTruckActivity">
+
+    <com.chongqing.carinfo.mine.MineBackdropView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Left rail -->
+        <LinearLayout
+            android:layout_width="106dp"
+            android:layout_height="match_parent"
+            android:background="#E6050F16"
+            android:orientation="vertical"
+            android:paddingStart="7dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:background="@drawable/bg_mine_brand_mark"
+                    android:contentDescription="矿卡"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_mine_logo" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.08"
+                        android:text="MINE HMI"
+                        android:textColor="@color/mine_text"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.12"
+                        android:text="矿卡司机端"
+                        android:textColor="@color/mine_muted"
+                        android:textSize="5.8sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_overview"
+                android:layout_width="match_parent"
+                android:layout_height="39dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_mine_nav_active"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="4dp">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="21dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@color/mine_cyan" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="运营总览"
+                    android:src="@drawable/ic_mine_overview"
+                    android:tint="@color/mine_cyan" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="运营总览"
+                        android:textColor="#E9FCFF"
+                        android:textSize="8.8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.07"
+                        android:text="OVERVIEW"
+                        android:textColor="#3EB9CF"
+                        android:textSize="5.2sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_safety"
+                android:layout_width="match_parent"
+                android:layout_height="39dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_mine_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="4dp">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="21dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="#00000000" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="安全驾驶"
+                    android:src="@drawable/ic_mine_camera"
+                    android:tint="#9CB8C5" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="安全驾驶"
+                        android:textColor="@color/mine_nav"
+                        android:textSize="8.8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="ADAS / DMS"
+                        android:textColor="#58798B"
+                        android:textSize="5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_mission"
+                android:layout_width="match_parent"
+                android:layout_height="39dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_mine_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="4dp">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="21dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="#00000000" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="运输任务"
+                    android:src="@drawable/ic_mine_route"
+                    android:tint="#9CB8C5" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="运输任务"
+                        android:textColor="@color/mine_nav"
+                        android:textSize="8.8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="MISSION"
+                        android:textColor="#58798B"
+                        android:textSize="5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_alerts"
+                android:layout_width="match_parent"
+                android:layout_height="39dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_mine_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="4dp">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="21dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="#00000000" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="告警中心"
+                    android:src="@drawable/ic_mine_alert"
+                    android:tint="#9CB8C5" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="告警中心"
+                        android:textColor="@color/mine_nav"
+                        android:textSize="8.8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="ALERTS"
+                        android:textColor="#58798B"
+                        android:textSize="5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/nav_settings"
+                android:layout_width="match_parent"
+                android:layout_height="39dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_mine_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="4dp">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="21dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="#00000000" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="系统设置"
+                    android:src="@drawable/ic_mine_settings"
+                    android:tint="#9CB8C5" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="系统设置"
+                        android:textColor="@color/mine_nav"
+                        android:textSize="8.8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="SETTINGS"
+                        android:textColor="#58798B"
+                        android:textSize="5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="3dp">
+
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="4dp"
+                    android:background="@drawable/bg_mine_dot_online" />
+
+                <TextView
+                    android:id="@+id/version_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:text="v3.2-final"
+                    android:textColor="#5F7F8E"
+                    android:textSize="6sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="#102935" />
+
+        <!-- Main content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="8dp"
+            android:paddingTop="9dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="9dp">
+
+            <!-- Top bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="43dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="25dp"
+                    android:layout_marginEnd="9dp"
+                    android:background="@drawable/bg_mine_title_rule" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="露天矿山运石车"
+                        android:textColor="@color/mine_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="TRUCK-01 · 2号采场 · 宽体自卸车 / 司机端"
+                        android:textColor="@color/mine_muted"
+                        android:textSize="7.2sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/source_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_mine_pill_sim"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="● 模拟数据"
+                    android:textColor="#FFD68F"
+                    android:textSize="7.2sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical|end"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/clock_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.04"
+                        android:text="18:42:07"
+                        android:textColor="@color/mine_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/date_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:includeFontPadding="false"
+                        android:text="2026-12-25 · 周五"
+                        android:textColor="#658595"
+                        android:textSize="5.8sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/settings_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_mine_ghost_button"
+                    android:clickable="true"
+                    android:contentDescription="连接与演示设置"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_mine_settings"
+                    android:tint="#9AB9C7" />
+            </LinearLayout>
+
+            <!-- Dashboard cards -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="7dp"
+                android:layout_weight="1"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Vehicle card -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.07"
+                    android:background="@drawable/bg_mine_card"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.08"
+                            android:text="车辆状态 / VEHICLE"
+                            android:textColor="#6F90A0"
+                            android:textSize="6.8sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:id="@+id/online_dot"
+                            android:layout_width="4dp"
+                            android:layout_height="4dp"
+                            android:background="@drawable/bg_mine_dot_online" />
+
+                        <TextView
+                            android:id="@+id/online_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:includeFontPadding="false"
+                            android:text="在线"
+                            android:textColor="#8EF1D0"
+                            android:textSize="7sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/vehicle_id"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.05"
+                        android:text="TRUCK-01"
+                        android:textColor="@color/mine_text"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/vehicle_subline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/device_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:text="DEMO-DEVICE-01"
+                            android:textColor="#5D7D8C"
+                            android:textSize="6.2sp" />
+
+                        <TextView
+                            android:id="@+id/sample_time"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed"
+                            android:includeFontPadding="false"
+                            android:text="上报 18:42:07"
+                            android:textColor="#9DB8C4"
+                            android:textSize="6.5sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:background="#122F3B" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.05"
+                            android:text="当前作业阶段"
+                            android:textColor="#6F90A0"
+                            android:textSize="6.5sp" />
+
+                        <TextView
+                            android:id="@+id/stage_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mine_badge_amber"
+                            android:includeFontPadding="false"
+                            android:paddingStart="4dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="2dp"
+                            android:text="模拟"
+                            android:textColor="#FFD391"
+                            android:textSize="5.5sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/stage_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="运输"
+                        android:textColor="#DFF8FF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <View android:id="@+id/stage_dot_0" android:layout_width="5dp" android:layout_height="5dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_mine_dot_off" />
+                        <View android:id="@+id/stage_dot_1" android:layout_width="5dp" android:layout_height="5dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_mine_dot_off" />
+                        <View android:id="@+id/stage_dot_2" android:layout_width="5dp" android:layout_height="5dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_mine_dot_off" />
+                        <View android:id="@+id/stage_dot_3" android:layout_width="5dp" android:layout_height="5dp" android:layout_marginEnd="4dp" android:background="@drawable/bg_mine_dot_off" />
+                        <View android:id="@+id/stage_dot_4" android:layout_width="5dp" android:layout_height="5dp" android:background="@drawable/bg_mine_dot_off" />
+                    </LinearLayout>
+
+                    <com.chongqing.carinfo.mine.MineStageBarView
+                        android:id="@+id/stage_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="3dp"
+                        android:layout_marginTop="5dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/speed_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="-0.03"
+                            android:text="18"
+                            android:textColor="@color/mine_text"
+                            android:textSize="38sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginBottom="3dp"
+                            android:includeFontPadding="false"
+                            android:text="km/h"
+                            android:textColor="#5B8293"
+                            android:textSize="7sp" />
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="2dp"
+                            android:gravity="end"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:text="限速 30 km/h"
+                                android:textColor="#A5C1CD"
+                                android:textSize="6.5sp" />
+
+                            <TextView
+                                android:id="@+id/speed_note"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:includeFontPadding="false"
+                                android:text="当前车速正常"
+                                android:textColor="#668897"
+                                android:textSize="5.8sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/hvac_summary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="空调 未知"
+                        android:textColor="#8FB0BE"
+                        android:textSize="6.2sp" />
+
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:id="@+id/risk_box"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_mine_risk"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="7dp"
+                        android:paddingEnd="7dp">
+
+                        <ImageView
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:contentDescription="风险"
+                            android:src="@drawable/ic_mine_alert"
+                            android:tint="@color/mine_amber" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:letterSpacing="0.03"
+                                android:text="最高风险提示"
+                                android:textColor="#B79A6F"
+                                android:textSize="5.8sp" />
+
+                            <TextView
+                                android:id="@+id/risk_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="行人接近 · 估算 5.2 m"
+                                android:textColor="#FFE3B1"
+                                android:textSize="8.4sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/risk_level"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:includeFontPadding="false"
+                            android:text="中风险"
+                            android:textColor="@color/mine_amber"
+                            android:textSize="6sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Telemetry card -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="0.92"
+                    android:background="@drawable/bg_mine_card"
+                    android:orientation="vertical"
+                    android:padding="9dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.07"
+                            android:text="环境与能源 / TELEMETRY"
+                            android:textColor="#6F90A0"
+                            android:textSize="6.6sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/runtime_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mine_badge_cyan"
+                            android:includeFontPadding="false"
+                            android:paddingStart="4dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="2dp"
+                            android:text="实时"
+                            android:textColor="#8DB3C1"
+                            android:textSize="5.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_weight="1"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <!-- Temp tile -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_mine_tile"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:background="@drawable/bg_mine_metric_icon"
+                                android:contentDescription="温度"
+                                android:padding="3dp"
+                                android:src="@drawable/ic_mine_temp"
+                                android:tint="#5ED7EC" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:includeFontPadding="false"
+                                android:text="驾驶室温度"
+                                android:textColor="#7695A4"
+                                android:textSize="6sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="bottom"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/temp_value"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:includeFontPadding="false"
+                                    android:text="22"
+                                    android:textColor="@color/mine_text"
+                                    android:textSize="19sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:layout_marginBottom="2dp"
+                                    android:includeFontPadding="false"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:text="°C"
+                                    android:textColor="#6C8B9B"
+                                    android:textSize="5.5sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="较上次采样 +0.4"
+                                android:textColor="#52717F"
+                                android:textSize="5.4sp" />
+
+                            <Space
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <com.chongqing.carinfo.mine.MineSparkView
+                                android:id="@+id/spark_temp"
+                                android:layout_width="42dp"
+                                android:layout_height="14dp"
+                                android:layout_gravity="end" />
+                        </LinearLayout>
+
+                        <!-- Humidity tile -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_mine_tile"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:background="@drawable/bg_mine_metric_icon"
+                                android:contentDescription="湿度"
+                                android:padding="3dp"
+                                android:src="@drawable/ic_mine_hum"
+                                android:tint="#5ED7EC" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:includeFontPadding="false"
+                                android:text="驾驶室湿度"
+                                android:textColor="#7695A4"
+                                android:textSize="6sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="bottom"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/humi_value"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:includeFontPadding="false"
+                                    android:text="45"
+                                    android:textColor="@color/mine_text"
+                                    android:textSize="19sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:layout_marginBottom="2dp"
+                                    android:includeFontPadding="false"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:text="%RH"
+                                    android:textColor="#6C8B9B"
+                                    android:textSize="5.5sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="舒适区间 · 44–46"
+                                android:textColor="#52717F"
+                                android:textSize="5.4sp" />
+
+                            <Space
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <com.chongqing.carinfo.mine.MineSparkView
+                                android:id="@+id/spark_humi"
+                                android:layout_width="42dp"
+                                android:layout_height="14dp"
+                                android:layout_gravity="end" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_weight="1"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <!-- Luminance tile -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_mine_tile"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:background="@drawable/bg_mine_metric_icon_amber"
+                                android:contentDescription="亮度"
+                                android:padding="3dp"
+                                android:src="@drawable/ic_mine_sun"
+                                android:tint="#FFC665" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:includeFontPadding="false"
+                                android:text="环境亮度"
+                                android:textColor="#7695A4"
+                                android:textSize="6sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="bottom"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/lumi_value"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:includeFontPadding="false"
+                                    android:text="860"
+                                    android:textColor="@color/mine_text"
+                                    android:textSize="19sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:layout_marginBottom="2dp"
+                                    android:includeFontPadding="false"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:text="Nits"
+                                    android:textColor="#6C8B9B"
+                                    android:textSize="5.5sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="采场日间 · 屏幕可读"
+                                android:textColor="#52717F"
+                                android:textSize="5.4sp" />
+
+                            <Space
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <com.chongqing.carinfo.mine.MineSparkView
+                                android:id="@+id/spark_lumi"
+                                android:layout_width="42dp"
+                                android:layout_height="14dp"
+                                android:layout_gravity="end" />
+                        </LinearLayout>
+
+                        <!-- Battery tile -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_mine_tile"
+                            android:orientation="vertical"
+                            android:padding="6dp">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:background="@drawable/bg_mine_metric_icon_teal"
+                                android:contentDescription="电量"
+                                android:padding="3dp"
+                                android:src="@drawable/ic_mine_battery"
+                                android:tint="#63EFC6" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:includeFontPadding="false"
+                                android:text="动力电池"
+                                android:textColor="#7695A4"
+                                android:textSize="6sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:gravity="bottom"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/battery_value"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:includeFontPadding="false"
+                                    android:text="72"
+                                    android:textColor="@color/mine_text"
+                                    android:textSize="19sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="2dp"
+                                    android:layout_marginBottom="2dp"
+                                    android:includeFontPadding="false"
+                                    android:fontFamily="sans-serif-condensed"
+                                    android:text="%"
+                                    android:textColor="#6C8B9B"
+                                    android:textSize="5.5sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="预计剩余 4.6 h"
+                                android:textColor="#52717F"
+                                android:textSize="5.4sp" />
+
+                            <Space
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <com.chongqing.carinfo.mine.MineSparkView
+                                android:id="@+id/spark_battery"
+                                android:layout_width="42dp"
+                                android:layout_height="14dp"
+                                android:layout_gravity="end" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Light control card -->
+                <LinearLayout
+                    android:id="@+id/light_card"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1.2"
+                    android:background="@drawable/bg_mine_card"
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.07"
+                            android:text="车灯控制 / LIGHT"
+                            android:textColor="#6F90A0"
+                            android:textSize="6.6sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mine_badge_cyan"
+                            android:includeFontPadding="false"
+                            android:paddingStart="4dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="2dp"
+                            android:text="Light · ON/OFF"
+                            android:textColor="#6F94A3"
+                            android:textSize="5.3sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingTop="2dp">
+
+                        <TextView
+                            android:id="@+id/lamp_caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.06"
+                            android:text="车端当前回报"
+                            android:textColor="#557584"
+                            android:textSize="6sp" />
+
+                        <com.chongqing.carinfo.mine.MineLampView
+                            android:id="@+id/lamp_view"
+                            android:layout_width="74dp"
+                            android:layout_height="74dp"
+                            android:layout_marginTop="1dp" />
+
+                        <TextView
+                            android:id="@+id/lamp_state"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:fontFamily="sans-serif-condensed"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.12"
+                            android:text="OFF"
+                            android:textColor="#90AAB6"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:includeFontPadding="false"
+                            android:text="灯态 lampSt"
+                            android:textColor="#5E7E8D"
+                            android:textSize="5.8sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/lamp_report_time"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:text="本次回报时间 18:42:07"
+                            android:textColor="#5D7F8E"
+                            android:textSize="6sp" />
+
+                        <TextView
+                            android:id="@+id/lamp_request_time"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:includeFontPadding="false"
+                            android:lineSpacingExtra="1dp"
+                            android:maxLines="2"
+                            android:text="未发送请求"
+                            android:textColor="#5D7F8E"
+                            android:textSize="5.6sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/light_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_mine_light_button"
+                        android:clickable="true"
+                        android:enabled="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.05"
+                        android:text="请求开灯"
+                        android:textColor="@color/mine_button_text"
+                        android:textSize="9.2sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:minHeight="18dp"
+                        android:orientation="horizontal">
+
+                        <ProgressBar
+                            android:id="@+id/light_progress"
+                            style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="11dp"
+                            android:layout_height="11dp"
+                            android:layout_marginEnd="4dp"
+                            android:indeterminate="true"
+                            android:indeterminateTint="@color/mine_amber"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/light_message"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:includeFontPadding="false"
+                            android:lineSpacingExtra="1dp"
+                            android:maxLines="2"
+                            android:text="就绪 · 收到本次请求之后的新 lampSt 才确认"
+                            android:textColor="#648392"
+                            android:textSize="6sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Bottom strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_mine_bottom"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="8dp">
+
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:contentDescription="告警"
+                    android:src="@drawable/ic_mine_alert"
+                    android:tint="@color/mine_amber" />
+
+                <TextView
+                    android:id="@+id/alert_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:includeFontPadding="false"
+                    android:text="当前告警 1"
+                    android:textColor="#FFD4A1"
+                    android:textSize="7sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="#183541" />
+
+                <TextView
+                    android:id="@+id/alert_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="PED-01 行人接近 · 估算 5.2 m"
+                    android:textColor="#BAD3DD"
+                    android:textSize="7.2sp" />
+
+                <TextView
+                    android:id="@+id/alert_source"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:includeFontPadding="false"
+                    android:text="来源：模拟数据"
+                    android:textColor="#5E7F8F"
+                    android:textSize="6sp" />
+
+                <TextView
+                    android:id="@+id/control_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_mine_ghost_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="车辆控制"
+                    android:textColor="#8FB0BE"
+                    android:textSize="6.8sp" />
+
+                <TextView
+                    android:id="@+id/alert_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_mine_ghost_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="告警列表"
+                    android:textColor="#8FB0BE"
+                    android:textSize="6.8sp" />
+
+                <TextView
+                    android:id="@+id/demo_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_mine_ghost_button"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="演示场景"
+                    android:textColor="#8FB0BE"
+                    android:textSize="6.8sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
