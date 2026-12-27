@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "model_version": "fatigue_yolo11_baseline_2026-12-25",
+  "architecture": "YOLO11n",
+  "file": "fatigue_yolo11_baseline_best.onnx",
+  "sha256": "2729a6123f2db33cd18360859503c50bf94296e88360369148a654806a6b69a8",
+  "size_bytes": 10541095,
+  "export": {
+    "format": "ONNX",
+    "opset": 17,
+    "ultralytics_version": "8.4.257",
+    "dynamic": false,
+    "simplified": true,
+    "license_metadata": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "original_onnx_sha256": "704a6e48d6ebed549352d16e1e657a6f73df9503e14033c4a09e7392f6538acd",
+    "publication_change": "Replaced the local dataset configuration path in the ONNX description with the dataset name. The inference graph and weights are unchanged."
+  },
+  "input": {
+    "name": "images",
+    "shape": [1, 3, 320, 320],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color_order": "RGB",
+    "preprocessing": {
+      "resize": "letterbox",
+      "padding_rgb": [114, 114, 114],
+      "pixel_divisor": 255.0
+    }
+  },
+  "output": {
+    "name": "output0",
+    "shape": [1, 9, 2100],
+    "dtype": "float32",
+    "box_format": ["cx", "cy", "w", "h"],
+    "box_units": "input_image_pixels",
+    "objectness_channel": false,
+    "embedded_nms": false
+  },
+  "classes": [
+    {"id": 0, "name": "Open Eye"},
+    {"id": 1, "name": "Closed Eye"},
+    {"id": 2, "name": "Cigarette"},
+    {"id": 3, "name": "Phone"},
+    {"id": 4, "name": "Seatbelt"}
+  ],
+  "android_reference": {
+    "scope": "Member 4 standalone test build; merged v3.2 settings unverified",
+    "confidence_min": 0.35,
+    "nms_iou": 0.45,
+    "nms_class_aware": true,
+    "fatigue": {
+      "ear_enter_below": 0.21,
+      "ear_exit_above": 0.26,
+      "mar_enter_above": 0.5,
+      "mar_exit_frames": 3,
+      "head_deviation_above": 0.20,
+      "head_baseline_valid_frames": 40,
+      "min_eye_ms": 200,
+      "min_yawn_ms": 1000,
+      "min_head_ms": 600,
+      "eye_l2_after_ms": 500,
+      "eye_l3_after_ms": 1500,
+      "l2_count_to_l3": 3,
+      "l2_window_ms": 60000,
+      "short_signal_hold_ms": 250,
+      "ui_alarm_hold_ms": 4000,
+      "clear_rule": "When the fatigue conditions recover and the last alarm hold expires, the UI alert clears. See the integration notes about the episode end."
+    },
+    "left_items": {
+      "roi_normalized_xyxy": [0.34, 0.20, 0.98, 0.96],
+      "person_class_id": 0,
+      "backpack_class_id": 24,
+      "instant_bottle_class_id": 39,
+      "item_class_ids": [24, 25, 26, 28, 39, 41, 63, 67, 73],
+      "item_hold_ms": 2000,
+      "absence_trigger_ms": 10000,
+      "clear_rule": "A person is detected in the ROI again or the item has not been detected for more than 2000 ms."
+    }
+  },
+  "referenced_assets": [
+    {
+      "file": "yolov8n.onnx",
+      "role": "COCO object detection for left-item rules",
+      "source": "Existing Android assets, object detection reference for exercise 9-4",
+      "version": "YOLOv8n COCO 80 classes, exported with Ultralytics 8.4.82, ONNX opset 12",
+      "input_shape": [1, 3, 320, 320],
+      "output_shape": [1, 84, 2100],
+      "sha256": "bff9451e222d2e31cfd6d08334a32af228b440926a3fb4926308be14799b608c"
+    },
+    {
+      "file": "face_landmarker.task",
+      "role": "Face landmarks for EAR, MAR and head pose features",
+      "source": "MediaPipe official Face Landmarker bundle; matches the Android asset by SHA-256",
+      "source_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "version": "Face Landmarker float16/1; MediaPipe Tasks Vision 0.10.14 in the Android reference",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    }
+  ]
+}
