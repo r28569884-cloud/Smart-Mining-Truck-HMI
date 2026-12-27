@@ -18,9 +18,12 @@ class MockGateway:
         self.online = True
         self.stage = STAGES[0]
         self.sample_time = now()
-        self.values = dict(Temp=21, Humi=41, Lumi=6, carSpd=0, btrNum=75, egnSt='OFF', lampSt='OFF')
+        self.values = dict(Temp=21, Humi=41, Lumi=6, carSpd=0, btrNum=75,
+                           egnSt='OFF', lampSt='OFF', condiStr='OFF',
+                           tempDegree='24', fenDegree='1')
         self.fault = 'normal'
         self.pending = None
+        self.pending_control = None
 
     def _advance(self):
         if not self.online:
@@ -28,6 +31,11 @@ class MockGateway:
         if self.pending and time.monotonic() >= self.pending[0]:
             self.values['lampSt'] = self.pending[1]
             self.pending = None
+            self.sample_time = now()
+        if self.pending_control and time.monotonic() >= self.pending_control[0]:
+            key, value = self.pending_control[1], self.pending_control[2]
+            self.values[key] = value
+            self.pending_control = None
             self.sample_time = now()
         if self.fault not in ('stale','timeout') and (now() - self.sample_time).total_seconds() >= 10:
             self.sample_time = now()
@@ -49,6 +57,33 @@ class MockGateway:
             if self.fault == 'timeout':
                 return  # 模拟命令已应答，但没有新的状态回读
             self.pending = (time.monotonic() + self.delay, target)
+
+    def send_command(self, command_name, paras):
+        spec = {'enGin': ('engin', 'egnSt', 'ON', 'OFF', None),
+                'ACon': ('AC', 'condiStr', 'ON', 'OFF', None),
+                'Temp': ('degree', 'tempDegree', None, None, (16, 30)),
+                'Fen': ('degree', 'fenDegree', None, None, (0, 8))}.get(command_name)
+        if spec is None:
+            raise Problem(400, 'invalid_command', '不支持的车辆控制命令。')
+        param_name, readback_key, low, high, span = spec
+        require(set(paras) == {param_name}, '控制参数不匹配。')
+        value = paras[param_name]
+        if command_name in ('enGin', 'ACon'):
+            require(value in ('ON', 'OFF'), '开关量只能是 ON 或 OFF。')
+            stored = value
+        else:
+            require(type(value) is int and span[0] <= value <= span[1], '数值参数超出范围。')
+            stored = str(value)
+        with self.lock:
+            if not self.online:
+                raise Problem(409, 'offline', '模拟车已离线。')
+            if self.fault == 'refuse':
+                raise Problem(502, 'cloud_rejected', '模拟云端未受理，未向车端下发。')
+            if self.fault == 'reject':
+                raise Problem(502, 'device_rejected', '模拟设备拒绝了指令。')
+            if self.fault == 'timeout':
+                return
+            self.pending_control = (time.monotonic() + self.delay, readback_key, stored)
 
     def configure(self, body, ttl):
         require(set(body) <= {'vehicle_id','online','stage','fault','Temp','Humi','carSpd'}
@@ -74,6 +109,7 @@ class MockGateway:
             self.stage = body.get('stage', self.stage)
             self.values.update({k: body[k] for k in ('Temp','Humi','carSpd') if k in body})
             self.pending = None
+            self.pending_control = None
             if self.online:
                 self.sample_time = now()
                 if self.fault == 'stale':

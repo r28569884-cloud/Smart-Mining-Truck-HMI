@@ -1,0 +1,26 @@
+{
+  "services": [
+    {
+      "service_id": "SmartCockpit",
+      "properties": {
+        "Temp": 23,
+        "Humi": 44,
+        "Lumi": 56,
+        "carSpd": 0,
+        "btrNum": 81,
+        "elecST": 12,
+        "doorSt": "OFF",
+        "egnSt": "OFF",
+        "lampSt": "OFF",
+        "condiStr": "OFF",
+        "demiStr": "OFF",
+        "faceStr": "OFF",
+        "wheelSt": "0000000",
+        "fenDegree": "0",
+        "tempDegree": "24",
+        "carstaStr": "0",
+        "traffic": "ENGIN"
+      }
+    }
+  ]
+}

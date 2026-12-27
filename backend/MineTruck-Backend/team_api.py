@@ -3,8 +3,17 @@ from flask import request, send_from_directory
 from domain import ID, VEHICLE, Problem, require, parse_time, iso, now
 from scene import Scene, keys, ident
 
-FIELDS = ('Temp','Humi','Lumi','carSpd','btrNum','egnSt','lampSt')
-UNITS = dict(zip(FIELDS,('℃','%RH','Nits','km/h','%','ON/OFF','ON/OFF')))
+FIELDS = ('Temp','Humi','Lumi','carSpd','btrNum','egnSt','lampSt',
+          'condiStr','tempDegree','fenDegree')
+UNITS = dict(zip(FIELDS,('℃','%RH','Nits','km/h','%','ON/OFF','ON/OFF',
+                         'ON/OFF','℃','档')))
+# command_name -> (物模型参数名, 允许值/范围)
+CONTROL_COMMANDS = {
+    'enGin': ('engin', ('ON', 'OFF')),
+    'ACon': ('AC', ('ON', 'OFF')),
+    'Temp': ('degree', (16, 30)),
+    'Fen': ('degree', (0, 8)),
+}
 
 def decide(case,device,vehicle):
     """按公共样例复核最终状态。没有新回报时应等到约定时限再返回 timeout。"""
@@ -42,6 +51,32 @@ def command_view(record):
                 confirmedSampleTime=record['new_report_at'],finishedAt=record['finished_at'],
                 status=state,error=err,message=record['message'],httpStatus=record['http_status'])
 
+def control_view(record):
+    err = record['error']
+    state = record['status']
+    if err in ('readback_timeout', 'cloud_timeout'):
+        state = 'timeout'
+    elif err in ('offline', 'lost_connection'):
+        state = 'offline'
+    elif err in ('cloud_error','cloud_auth','cloud_throttled','cloud_target',
+                 'cloud_unavailable','control_unsupported'):
+        state = 'unavailable'
+    elif err in ('stale','clock_error','missing','readback_missing'):
+        state = 'stale'
+    return dict(deviceId=record['device_alias'], vehicleId=record['vehicle_alias'],
+                requestId=record['request_id'], client=record['client'],
+                commandName=record['command_name'], parameter=record['param_name'],
+                target=record['target_value'], requestedAt=record['requested_at'],
+                sentAt=record['sent_at'], previousSampleTime=record['baseline_at'],
+                cloudAccepted={'1': True, '0': False}.get(record['accepted']),
+                acceptedObservedAt=record['accepted_at'],
+                deviceAckObservedAt=record['ack_at'],
+                deviceResultCode=0 if record['ack_code'] == '0' else None,
+                boardExecutedAt=None, lastReportTime=record['sample_time'],
+                observed=record['observed'], confirmedSampleTime=record['new_report_at'],
+                finishedAt=record['finished_at'], status=state, error=err,
+                message=record['message'], httpStatus=record['http_status'])
+
 def install_team(app,car,store,gateway,team):
     team={} if team is None else team
     if not isinstance(team,dict) or set(team)-{'vehicleId','deviceId','checkSeconds'}:
@@ -65,6 +100,10 @@ def install_team(app,car,store,gateway,team):
     app.extensions['team_identity']=identity
     def commands():
         return [command_view(r) for r in store.commands(100)
+                if r['vehicle_alias']==vehicle and r['device_alias']==device and r['link']==gateway.source][:20]
+
+    def controls():
+        return [control_view(r) for r in store.controls(100)
                 if r['vehicle_alias']==vehicle and r['device_alias']==device and r['link']==gateway.source][:20]
 
     @app.get('/team')
@@ -96,16 +135,38 @@ def install_team(app,car,store,gateway,team):
         reqid=ident(data['requestId'])
         cmd=data['command']
         keys(cmd,{'service_id','command_name','paras'})
-        keys(cmd['paras'],{'Light'})
-        target=cmd['paras']['Light']
-        require(cmd['service_id']=='SmartCockpit' and cmd['command_name']=='Light' and target in ('ON','OFF'),
-                '仅接受 SmartCockpit 的 Light 命令和同名参数 ON 或 OFF。')
-        record,repeated=car.light(reqid,target,data['client'],device,vehicle)
-        return {**identity,**command_view(record),'replayed':repeated},record['http_status'] or 202
+        name=cmd['command_name']
+        require(cmd['service_id']=='SmartCockpit',
+                '仅接受 SmartCockpit 服务命令。')
+        if name=='Light':
+            keys(cmd['paras'],{'Light'})
+            target=cmd['paras']['Light']
+            require(target in ('ON','OFF'),'Light 参数只能是 ON 或 OFF。')
+            record,repeated=car.light(reqid,target,data['client'],device,vehicle)
+            return {**identity,**command_view(record),'replayed':repeated},record['http_status'] or 202
+        spec=CONTROL_COMMANDS.get(name)
+        require(spec is not None,
+                '仅接受 Light、enGin、ACon、Temp、Fen 命令。')
+        param_name,allowed=spec
+        keys(cmd['paras'],{param_name})
+        value=cmd['paras'][param_name]
+        if name in ('enGin','ACon'):
+            require(value in ('ON','OFF'), name+' 参数只能是 ON 或 OFF。')
+            target=value
+        else:
+            require(type(value) is int and allowed[0] <= value <= allowed[1],
+                    name+' degree 超出范围。')
+            target=str(value)
+        record,repeated=car.control(reqid,name,target,data['client'],device,vehicle)
+        return {**identity,**control_view(record),'replayed':repeated},record['http_status'] or 202
 
     @app.get('/api/hmi/commands')
     def history():
         return {**identity,'items':commands()}
+
+    @app.get('/api/hmi/controls')
+    def control_history():
+        return {**identity,'items':controls()}
 
     @app.get('/api/mine/state')
     def mine_state():

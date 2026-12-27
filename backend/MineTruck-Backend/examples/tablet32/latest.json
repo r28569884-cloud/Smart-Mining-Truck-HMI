@@ -1,0 +1,40 @@
+{
+  "deviceId": "DEMO-DEVICE-01",
+  "vehicleId": "TRUCK-01",
+  "source": "iotda",
+  "online": true,
+  "sampleTime": "2000-01-01T08:00:00.000+08:00",
+  "stale": false,
+  "telemetryOnly": true,
+  "cached": false,
+  "properties": {
+    "Temp": 23,
+    "Humi": 44,
+    "Lumi": 56,
+    "carSpd": 0,
+    "btrNum": 81,
+    "egnSt": "OFF",
+    "lampSt": "OFF",
+    "condiStr": "OFF",
+    "tempDegree": "24",
+    "fenDegree": "0"
+  },
+  "units": {
+    "Temp": "℃",
+    "Humi": "%RH",
+    "Lumi": "Nits",
+    "carSpd": "km/h",
+    "btrNum": "%",
+    "egnSt": "ON/OFF",
+    "lampSt": "ON/OFF",
+    "condiStr": "ON/OFF",
+    "tempDegree": "℃",
+    "fenDegree": "档"
+  },
+  "state": "fresh",
+  "serverTime": "2000-01-01T08:00:02.000+08:00",
+  "ttlSeconds": 20,
+  "verifySeconds": 10,
+  "lastCommand": null,
+  "error": null
+}

@@ -1,5 +1,7 @@
 # 第二组技术文档与联调记录
 
+[12 月 27 日第一组对接与 v3.2 平板实测](member2/bench-20261227.md) · [主板、云端与平板报文对照](../backend/MineTruck-Backend/examples/tablet32/)
+
 [12 月 26 日实训板与安卓联调记录](member2/bench-20261226.md) · [后台 2.1 部署](../backend/MineTruck-Backend/BENCH.md) · [车外和车内预警测试](../backend/local-alerts/)
 
 | 模块 | 资料 | 本组核对项 |

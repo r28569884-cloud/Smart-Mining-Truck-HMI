@@ -27,6 +27,17 @@ class Journal:
             conn.execute("""UPDATE commands SET status='unconfirmed', finished_at=?,
                 http_status=504, error='interrupted', message='服务重启，原命令结果未知。'
                 WHERE status='pending'""", (iso(),))
+            conn.execute('''CREATE TABLE IF NOT EXISTS controls (
+                seq INTEGER PRIMARY KEY AUTOINCREMENT, request_id TEXT UNIQUE NOT NULL,
+                command_name TEXT NOT NULL, param_name TEXT NOT NULL, target_value TEXT NOT NULL,
+                readback_key TEXT NOT NULL, requested_at TEXT NOT NULL, finished_at TEXT,
+                status TEXT NOT NULL, observed TEXT, sample_time TEXT, http_status INTEGER,
+                error TEXT, message TEXT, client TEXT, device_alias TEXT, vehicle_alias TEXT,
+                baseline_at TEXT, sent_at TEXT, accepted_at TEXT, ack_at TEXT, ack_code TEXT,
+                accepted TEXT, link TEXT, new_report_at TEXT)''')
+            conn.execute("""UPDATE controls SET status='unconfirmed', finished_at=?,
+                http_status=504, error='interrupted', message='服务重启，原控制结果未知。'
+                WHERE status='pending'""", (iso(),))
 
     @contextmanager
     def db(self, write=False):
@@ -80,6 +91,53 @@ class Journal:
     def commands(self, limit=10):
         with self.db() as db:
             return [dict(r) for r in db.execute('SELECT * FROM commands ORDER BY seq DESC LIMIT ?', (limit,))]
+
+    def controls(self, limit=20):
+        with self.db() as db:
+            return [dict(r) for r in db.execute('SELECT * FROM controls ORDER BY seq DESC LIMIT ?', (limit,))]
+
+    def begin_control(self, request_id, command_name, param_name, target, readback_key,
+                      client='legacy', device_alias=None, vehicle_alias=None, link=None):
+        with self.db(write=True) as db:
+            old = db.execute('SELECT * FROM controls WHERE request_id=?', (request_id,)).fetchone()
+            if old:
+                if (command_name != old['command_name'] or param_name != old['param_name']
+                        or target != old['target_value'] or readback_key != old['readback_key']
+                        or (old['client'] or 'legacy') != client
+                        or old['device_alias'] != device_alias or old['vehicle_alias'] != vehicle_alias
+                        or (old['link'] and old['link'] != link)):
+                    raise Problem(409, 'request_conflict', '该 request_id 已用于另一条控制指令。')
+                return dict(old)
+            db.execute('''INSERT INTO controls(request_id,command_name,param_name,target_value,
+                          readback_key,requested_at,status,client,device_alias,vehicle_alias,link)
+                          VALUES (?,?,?,?,?,?,?,?,?,?,?)''',
+                       (request_id, command_name, param_name, target, readback_key, iso(),
+                        'pending', client, device_alias, vehicle_alias, link))
+            return None
+
+    def mark_control(self, request_id, **changes):
+        if not changes or not set(changes) <= {'baseline_at','sent_at','accepted_at','ack_at',
+                                               'ack_code','accepted'}:
+            raise ValueError('无效的控制时间线字段')
+        with self.db(write=True) as db:
+            sql = ','.join(k+'=?' for k in changes)
+            db.execute(f'UPDATE controls SET {sql} WHERE request_id=?', (*changes.values(), request_id))
+
+    def finish_control(self, request_id, sample, readback_key, problem=None):
+        status = 'confirmed'
+        if problem:
+            status = 'unconfirmed' if problem.http >= 500 else 'rejected'
+            if problem.code in ('cloud_rejected','device_rejected','cloud_auth','cloud_target','cloud_throttled'):
+                status = 'rejected'
+        observed = (sample.get('properties') or {}).get(readback_key)
+        with self.db(write=True) as db:
+            db.execute("""UPDATE controls SET finished_at=?, status=?, observed=?, sample_time=?,
+                http_status=?, error=?, message=?, new_report_at=? WHERE request_id=?""",
+                       (iso(), status, observed, sample.get('sample_time'),
+                        problem.http if problem else 200, problem.code if problem else None,
+                        problem.message if problem else None,
+                        sample.get('sample_time') if not problem else None, request_id))
+            return dict(db.execute('SELECT * FROM controls WHERE request_id=?', (request_id,)).fetchone())
 
     def begin(self, request_id, target, client='legacy', device_alias=None, vehicle_alias=None, link=None):
         with self.db(write=True) as db:

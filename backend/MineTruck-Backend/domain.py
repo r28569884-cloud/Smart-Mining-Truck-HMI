@@ -73,6 +73,15 @@ def normalize(raw):
         result['egnSt'] = raw['egnSt'] if raw['egnSt'] in LIGHTS else None
     value = raw.get('lampSt')  # LampST 是另一个属性，禁止用它兜底
     result['lampSt'] = value if value in LIGHTS else None
+    if 'condiStr' in raw:
+        result['condiStr'] = raw['condiStr'] if raw['condiStr'] in LIGHTS else None
+    for key in ('tempDegree', 'fenDegree'):
+        if key in raw:
+            value = raw.get(key)
+            if isinstance(value, str) and re.fullmatch(r'[0-9]{1,3}', value.strip()):
+                result[key] = value.strip()
+            else:
+                result[key] = str(value) if type(value) is int and 0 <= value <= 999 else None
     return result
 
 

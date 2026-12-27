@@ -20,7 +20,10 @@
           "carSpd": 0,
           "btrNum": 75,
           "egnSt": "OFF",
-          "lampSt": "OFF"
+          "lampSt": "OFF",
+          "condiStr": "OFF",
+          "tempDegree": "24",
+          "fenDegree": "1"
         }
       },
       "expected": "按上报时间和单位显示"
@@ -41,7 +44,10 @@
           "carSpd": 0,
           "btrNum": 75,
           "egnSt": "OFF",
-          "lampSt": "OFF"
+          "lampSt": "OFF",
+          "condiStr": "OFF",
+          "tempDegree": "24",
+          "fenDegree": "1"
         }
       },
       "expected": "保留最后一次更新时间并标过期，禁止把缓存当作新回报"
@@ -87,7 +93,10 @@
           "carSpd": 0,
           "btrNum": 75,
           "egnSt": "OFF",
-          "lampSt": "ON"
+          "lampSt": "ON",
+          "condiStr": "OFF",
+          "tempDegree": "24",
+          "fenDegree": "1"
         }
       },
       "expected": "confirmed"
@@ -118,7 +127,10 @@
           "carSpd": 0,
           "btrNum": 75,
           "egnSt": "OFF",
-          "lampSt": "OFF"
+          "lampSt": "OFF",
+          "condiStr": "OFF",
+          "tempDegree": "24",
+          "fenDegree": "1"
         }
       },
       "expected": "confirmed"
@@ -149,7 +161,10 @@
           "carSpd": 0,
           "btrNum": 75,
           "egnSt": "OFF",
-          "lampSt": "ON"
+          "lampSt": "ON",
+          "condiStr": "OFF",
+          "tempDegree": "24",
+          "fenDegree": "1"
         }
       },
       "expected": "timeout"
@@ -180,7 +195,10 @@
           "carSpd": 0,
           "btrNum": 75,
           "egnSt": "OFF",
-          "lampSt": "OFF"
+          "lampSt": "OFF",
+          "condiStr": "OFF",
+          "tempDegree": "24",
+          "fenDegree": "1"
         }
       },
       "expected": "rejected"

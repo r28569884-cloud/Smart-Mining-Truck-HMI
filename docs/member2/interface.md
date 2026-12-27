@@ -1,5 +1,13 @@
 # 第二组后台接口与安卓调用
 
+## v3.2 平板 · 5080
+
+按[配对步骤](bench-20261227.md)启动 `run_tablet.py`。请求携带 `Authorization: Bearer <临时令牌>`。真实车况仅开放 `GET /api/hmi/latest`，使用 `telemetryOnly=true`。核对 `sampleTime` 与 `state`，不要将旧值当成新采样。
+
+- 主板串口的 [17 项原始字符串](../../backend/MineTruck-Backend/examples/tablet32/uart.txt) 解析为 [SmartCockpit 上报对象](../../backend/MineTruck-Backend/examples/tablet32/report.json)。大小写严格一致。
+- [安卓响应](../../backend/MineTruck-Backend/examples/tablet32/latest.json) 的 properties 包含 Temp、Humi、Lumi、carSpd、btrNum、egnSt、lampSt、condiStr、tempDegree、fenDegree。缺失值保持 null。三个样例均为虚构数据。
+- 平板模拟入口使用 `source=test_fixture`。仅此入口开放平板控制 `POST /api/hmi/command` 以及本地任务状态和视觉事件。命令与参数名分别为 Light / Light、enGin / engin、ACon / AC、Temp / degree、Fen / degree。实际确认以较新的同值回报为准。
+
 ## 后台 2.1 · 安卓车况与车灯
 
 按[实训板部署步骤](../../backend/MineTruck-Backend/BENCH.md)启动，在已配对手机上设置 `http://电脑的IPv4:5082`。默认车辆编号为 `TRUCK-01`。车速展示模式只读，双向灯控模式只允许已配对的手机发起车灯请求。

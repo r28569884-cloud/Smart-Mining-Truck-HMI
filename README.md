@@ -10,7 +10,8 @@
 
 | 目标 | 入口 | 验证内容 |
 | --- | --- | --- |
-| 安卓接入实训板 | [后台 2.1 部署步骤](backend/MineTruck-Backend/BENCH.md) · [现场记录](docs/member2/bench-20261226.md) | 手机用 5082。车速展示和双向灯控分两轮运行 |
+| 第一组实板与 v3.2 平板 | [本次接入和实测记录](docs/member2/bench-20261227.md) · [三种报文样例](backend/MineTruck-Backend/examples/tablet32/) | 5080 配对，真实云端只读 10 项车况。模拟控制单独测试 |
+| 旧版手机接入实训板 | [后台 2.1 部署步骤](backend/MineTruck-Backend/BENCH.md) · [现场记录](docs/member2/bench-20261226.md) | 手机用 5082。车速展示和双向灯控分两轮运行 |
 | 车外预警 | [成员 3 联调页](backend/local-alerts/exterior/) · [安卓交接包 v3.1](models/exterior/android/) | 双击 `backend/local-alerts/01_exterior.cmd`，核对安全帽三态、道路风险升级和解除 |
 | 车内预警 | [成员 4 联调页](backend/local-alerts/interior/) · [安卓上报示例](backend/local-alerts/interior/android/) | 双击 `backend/local-alerts/02_interior.cmd`，核对疲劳驾驶和交班遗留背包 |
 
@@ -21,7 +22,7 @@
 | 负责人 | 工作目录 | 仓库现有内容 | 后续补充 |
 | --- | --- | --- | --- |
 | 成员 1 · 安卓车机 | [Android](android/) | 车机接入说明、车况与灯控联调记录 | 最终版本说明、七项车况逐项核对、模型集成实测 |
-| 成员 2 · 华为云与后台 | [后台工程](backend/) | 2.1 实训板网关、IoTDA 模拟器、配置模板及离线测试 | 整合版换机复测、目标板实体灯与异常恢复验证 |
+| 成员 2 · 华为云与后台 | [后台工程](backend/) | v3.2 平板配对、实板上云和模拟控制，保留 2.1 手机接口 | 第一组实板适配、平板云端下发与异常恢复验证 |
 | 成员 3 · 车外识别与测距 | [训练与评估](training/exterior/) · [模型下载与接入](models/exterior/android/) | 三个 YOLO11n 模型、安卓预警适配、合成回放与本机联调工具 | 安卓真机联调、两点测距、动物误判和行人漏检复测 |
 | 成员 4 · 车内安全预警 | [训练与评估](training/interior/) · [模型说明](models/interior/) | 车内事件联调工具与安卓上报代码 | 对齐模型版本、核对真机上的正常与异常片段 |
 

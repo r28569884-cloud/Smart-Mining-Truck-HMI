@@ -51,7 +51,7 @@ class ThreeTeam(TestCase):
             bad=dict(cases[0],lastReport=dict(cases[0]['lastReport'],**delta))
             self.assertEqual(decide(bad,'DEMO-DEVICE-01','TRUCK-01'),'timeout')
 
-    def test_same_vehicle_and_all_seven(self):
+    def test_same_vehicle_and_all_telemetry_fields(self):
         a=self.a.get(STATUS).json
         b=self.b.get(STATUS).json
         for k,v in sample['telemetryCases'][0]['state'].items():

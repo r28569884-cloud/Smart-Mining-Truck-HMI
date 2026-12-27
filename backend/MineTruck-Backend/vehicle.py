@@ -4,6 +4,14 @@ import time
 
 from domain import Problem, iso, now, parse_time
 
+# command_name -> (物模型参数名, 回读属性名)
+CONTROL_SPECS = {
+    'enGin': ('engin', 'egnSt'),
+    'ACon': ('AC', 'condiStr'),
+    'Temp': ('degree', 'tempDegree'),
+    'Fen': ('degree', 'fenDegree'),
+}
+
 
 class Vehicle:
     def __init__(self, gateway, journal, ttl=60):
@@ -65,6 +73,83 @@ class Vehicle:
             raise Problem(409, sample['state'], '车辆离线或没有新鲜的车况，未下发命令。')
         if sample['properties']['lampSt'] is None:
             raise Problem(409, 'lamp_missing', '没有有效的 lampSt 回读，未下发命令。')
+
+    @staticmethod
+    def ensure_control_ready(sample, readback_key):
+        if sample.get('error'):
+            raise Problem(503, sample['error'], sample['message'])
+        if sample['state'] != 'fresh':
+            raise Problem(409, sample['state'], '车辆离线或没有新鲜的车况，未下发控制指令。')
+        if sample['properties'].get(readback_key) is None:
+            raise Problem(409, 'readback_missing', '没有有效的 ' + readback_key + ' 回读，未下发控制指令。')
+
+    def control(self, request_id, command_name, target, client='legacy',
+                device_alias=None, vehicle_alias=None):
+        """下发 enGin/ACon/Temp/Fen，并等待晚于发令的新回读。"""
+        if self.gateway.source != 'mock':
+            raise Problem(403, 'simulation_only', '本版引擎和空调控制仅支持本机模拟。')
+        spec = CONTROL_SPECS.get(command_name)
+        if spec is None:
+            raise Problem(400, 'invalid_command', '不支持的车辆控制命令。')
+        param_name, readback_key = spec
+        send_value = int(target) if command_name in ('Temp', 'Fen') else target
+        if not self.command_lock.acquire(blocking=False):
+            raise Problem(409, 'busy', '上一条控制还在等待回读。')
+        try:
+            sender = getattr(self.gateway, 'send_command', None)
+            if sender is None:
+                raise Problem(501, 'control_unsupported', '当前网关暂不支持引擎/空调控制。')
+            previous = self.journal.begin_control(
+                request_id, command_name, param_name, str(target), readback_key,
+                client, device_alias, vehicle_alias, self.gateway.source)
+            if previous:
+                return previous, True
+            current = {}
+            try:
+                current = self.read(force=True)
+                self.ensure_control_ready(current, readback_key)
+                baseline = current['sample_time']
+                sent_at = iso()
+                self.journal.mark_control(request_id, baseline_at=baseline, sent_at=sent_at)
+                try:
+                    sender(command_name, {param_name: send_value})
+                except Problem as exc:
+                    if exc.code == 'device_rejected':
+                        self.journal.mark_control(request_id, accepted='1', accepted_at=iso(),
+                                                  ack_at=iso(), ack_code='rejected')
+                    elif exc.code in ('cloud_rejected','cloud_auth','cloud_target',
+                                      'cloud_throttled','offline','simulator_unverified'):
+                        self.journal.mark_control(request_id, accepted='0')
+                    raise
+                observed_at = iso()
+                self.journal.mark_control(request_id, accepted='1', accepted_at=observed_at,
+                                          ack_at=observed_at, ack_code='0')
+                deadline = time.monotonic() + self.gateway.verify_seconds
+                interval = 0.12 if self.gateway.source == 'mock' else 0.8
+                while time.monotonic() < deadline:
+                    time.sleep(min(interval, max(0, deadline - time.monotonic())))
+                    if time.monotonic() >= deadline:
+                        break
+                    current = self.read(force=True)
+                    if current.get('error'):
+                        raise Problem(502, current['error'],
+                                      '控制指令可能已执行，暂时无法回读，请查询车况。')
+                    if not current['online']:
+                        raise Problem(502, 'lost_connection', '下发后设备离线，结果未知。')
+                    if (current['state'] == 'fresh' and current['sample_time'] > baseline
+                            and current['sample_time'] > sent_at
+                            and time.monotonic() <= deadline
+                            and current['properties'].get(readback_key) == str(target)):
+                        return self.journal.finish_control(request_id, current, readback_key), False
+                raise Problem(504, 'readback_timeout',
+                              '尚未读到更新且一致的引擎/空调状态，请先刷新车况。')
+            except Problem as exc:
+                return self.journal.finish_control(request_id, current, readback_key, exc), False
+            except Exception:
+                fault = Problem(500, 'unexpected', '控制处理异常，请先核对回读。')
+                return self.journal.finish_control(request_id, current, readback_key, fault), False
+        finally:
+            self.command_lock.release()
 
     def light(self, request_id, target, client='legacy', device_alias=None, vehicle_alias=None):
         if not self.command_lock.acquire(blocking=False):

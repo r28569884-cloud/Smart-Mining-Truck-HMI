@@ -60,7 +60,7 @@ def read_config(path=CONFIG):
     return validate(cfg)
 
 
-def configure():
+def configure(*, config=CONFIG, alias="LAB-TRUCK-01", hint="下一步可运行 04 检查或 05 联调。"):
     import tkinter as tk
     from tkinter import ttk, messagebox, filedialog
     root = tk.Tk()
@@ -78,13 +78,13 @@ def configure():
         values[name] = var
         ttk.Entry(box, textvariable=var, width=48).grid(row=row, column=1, sticky='ew')
     values['vehicleId'].set('TRUCK-01')
-    values['deviceAlias'].set('LAB-TRUCK-01')
+    values['deviceAlias'].set(alias)
     def fill(data):
         for field, value in data.items():
             values[field].set(value)
-    if CONFIG.is_file():
+    if config.is_file():
         try:
-            fill(read_config())
+            fill(read_config(config))
         except ValueError:
             messagebox.showwarning('本机配置', '上次配置无法使用，请重新填写。', parent=root)
     def load_ids():
@@ -106,14 +106,14 @@ def configure():
     def save():
         try:
             data = validate({k:v.get().strip() for k,v in values.items()})
-            HOME.mkdir(parents=True, exist_ok=True)
-            temp = CONFIG.with_suffix('.tmp')
+            config.parent.mkdir(parents=True, exist_ok=True)
+            temp = config.with_suffix('.tmp')
             temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf8')
-            temp.replace(CONFIG)
+            temp.replace(config)
         except (ValueError,OSError) as exc:
             return messagebox.showerror('未保存', str(exc) if isinstance(exc,ValueError)
                                         else '无法写入本机设置。', parent=root)
-        messagebox.showinfo('已保存', '标识已保存在本机用户目录。下一步可运行 04 检查或 05 联调。', parent=root)
+        messagebox.showinfo('已保存', '标识已保存在本机用户目录。' + hint, parent=root)
         root.destroy()
     ttk.Button(box, text='导入无密钥 JSON…', command=load_ids).grid(row=11,column=0,pady=(18,0),sticky='w')
     ttk.Button(box, text='保存到本机', command=save).grid(row=11,column=1,pady=(18,0),sticky='e')
@@ -129,7 +129,7 @@ def local_clients(cfg, csv_path):
     return HuaweiGateway(auth), HuaweiGateway(auth)
 
 
-def login(cfg, probe=False):
+def login(cfg, probe=False, *, shadow_only=False):
     import tkinter as tk
     from tkinter import filedialog, simpledialog
     root = tk.Tk()
@@ -145,6 +145,8 @@ def login(cfg, probe=False):
         print('应用侧查询成功。设备状态', snap['connection'], '最近采样', snap.get('sample_time') or '暂无')
         if probe:
             return True
+        if shadow_only:
+            return reader
         if snap['connection'] != 'OFFLINE':
             raise RuntimeError('设备不是离线状态。请核实其他实板和模拟器已退出，不抢占同一设备。')
         key = simpledialog.askstring('设备侧授权', '请输入当前设备已保存的辅密钥。仅本次运行使用。'
