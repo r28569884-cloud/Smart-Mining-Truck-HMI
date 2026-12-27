@@ -1,0 +1,14 @@
+编号,类别,测试项,来源,设备/模式,输入/过程,实测结果,预警触发,升级/持续,解除/恢复,后台/本地受理,结论,证据/备注
+H1,安全帽,已佩戴 WORN,合成回放（Android 模拟器）,x86_64 API30 软件模拟器 / HELMET / 固定单人模式(true),空路1帧 -> 07-helmet 3帧,前2帧UNKNOWN；第3帧WORN，已戴头盔87%；告警条未发现异常,显示已佩戴（待复核）；不触发未戴告警,持续WORN;后台每帧上报,空路1帧后恢复UNKNOWN,vision-events seq4 201（第二轮seq23 201）,通过（仅模拟器合成回放）；平板后摄拍屏、矿区实拍未测,08_安卓接入实测/测试截图/06_安全帽_已佩戴WORN_87pct_已上报seq4.png；后台state cursor27
+H2,安全帽,疑似未佩戴 SUSPECTED_NO_HELMET,合成回放（Android 模拟器）,x86_64 API30 软件模拟器 / HELMET / 固定单人模式(true),10-worker 3帧,前2帧UNKNOWN；第3帧SUSPECTED_NO_HELMET，裸头76%,第3帧确认后告警条【警告】疑似未佩戴安全帽，请复核,持续显示待复核,空路1帧后恢复UNKNOWN,vision-events seq7 201（第二轮seq26 201）,通过（仅模拟器合成回放）；平板后摄拍屏、矿区实拍未测,08_安卓接入实测/测试截图/07_安全帽_疑似未佩戴_76pct_已上报seq7.png
+H3,安全帽,无法判断 UNKNOWN,合成回放（Android 模拟器）,x86_64 API30 软件模拟器 / HELMET / 固定单人模式(true),空路 / 确认前 / 空路恢复,显示无法判断；无未戴告警,不触发,—,自身为恢复态,vision-events seq1-3、5-6、8 均201（两轮共16条）,通过（仅模拟器合成回放）,08_安卓接入实测/测试截图/08_安全帽_无法判断UNKNOWN_已上报seq8.png
+H4,安全帽,后摄拍屏（平板/真机）,后摄拍屏,平板/真机后摄对准屏幕播放 replay.mp4,—,—,—,—,—,—,未测（本次无平板真机/后摄拍屏记录）,缺平板机时与后摄拍屏记录
+H5,安全帽,矿区实拍,矿区实拍,现场实拍,—,—,—,—,—,—,未测（无授权现场素材）,缺素材，找组长
+R1,摩托车,L2触发、L3升级、解除,合成回放（Android 模拟器）,x86_64 API30 软件模拟器 / ROAD,12-motorcycle-far x2 -> 03-motorcycle x1 -> 09-empty x3,远摩托92%第2次命中；近景95%；告警条由【警告】摩托车L2升为【强警告】摩托车L3,第2次有效命中触发L2 warning,同一eventId=motorcycle-1500升级L3 danger；无重复告警,本地空路连续3帧后解除；后台空路cleared在该次600秒检查窗口到期边界未送达；停止并复位补发cleared成功,hazard-events L2 seq4 201；L3 seq5 201；停止补发cleared seq9 201,触发/升级通过（仅模拟器合成回放）；空路后台上报待平板/真机复测（ExteriorReporter已修为道路事件不依赖检查轮次并编译进最终APK，未重跑完整ROAD）,08_安卓接入实测/测试截图/01、02、05；后台state cursor27
+R2,行人,L3触发、估距、空路解除,合成回放（Android 模拟器）,x86_64 API30 软件模拟器 / ROAD,01-pedestrian x2 -> 09-empty x3,行人74%第2次命中；估距1.54m（界面1.5m）；告警条【强警告】行人L3,第2次有效命中触发L3 danger,同eventId=pedestrian-4500保持L3,空路3帧后本地解除，活动风险无，告警条恢复未发现异常,hazard-events active seq7 201（estimatedDistanceM=1.54）；cleared seq8 201,触发与解除通过（仅模拟器合成回放）；估距未与真实距离对照,08_安卓接入实测/测试截图/03、04
+R3,自行车,预警触发与解除,PC 规则回放,电脑 replay.csv / 合成replay.mp4,02-bicycle 段（视频2-6秒）,samples/README：2.5秒L3，5秒解除,PC规则回放已触发,持续到空路,PC规则回放5秒解除,PC离线规则，无后台,PC规则回放已有记录；v3.2 Android/平板实测未测,models/exterior/android/samples/README.md、replay.csv
+R4,路障（交通锥）,预警触发与解除,PC 规则回放,电脑 replay.csv / 合成replay.mp4,05-roadblock 段（视频20-24秒）,samples/README：20.5秒L3，23秒解除；模型类别为交通锥，不能识别落石,PC规则回放已触发,持续到空路,PC规则回放23秒解除,Android端实现为仅本地提示不上报；本轮未在设备实测,Android/平板实测未测；不能作为落石识别结果,samples/README.md；v3.0评估roadblock为traffic_cone
+R5,野兽（动物）,预警触发与解除,PC 规则回放,电脑 replay.csv / 合成replay.mp4,13-animal 段（视频44-48秒）,samples/README：野猪误判为行人，44.5秒触发，47秒解除,误报为行人触发,同一次误报,PC规则回放47秒解除,animal test mAP50 0.023/召回0%；v3.2 Android/平板未测,动物检测未通过（PC回放误判为行人）；Android/平板与矿区实测未测,samples/README.md；04_训练与试训/真实数据训练与评估报告.md
+R6,全部道路目标,后摄拍屏（平板/真机）,后摄拍屏,平板/真机后摄对准屏幕播放replay.mp4,—,—,—,—,—,—,未测,缺平板真机后摄拍屏记录
+R7,全部道路目标,矿区实拍,矿区实拍,现场实拍,—,—,—,—,—,—,未测,缺授权现场素材与实际距离
+N1,模型/通知,是否有新版模型,—,—,—,本版未训练、未替换模型；仍为v3.0 helmet11/road_user11/road_hazard11,—,—,—,—,无新版模型，无需通知成员1改类别表,models/exterior/ README与SHA256SUMS
